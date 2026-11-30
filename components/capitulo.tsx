@@ -24,7 +24,7 @@ export function Capitulo({
       <span
         data-no
         aria-hidden
-        className={`absolute left-[10px] top-[7.25rem] z-10 -ml-1.5 -mt-1.5 h-3 w-3 rounded-full bg-vinho ring-4 md:left-[3%] md:top-[11.25rem] ${
+        className={`absolute left-[10px] top-[7.25rem] z-10 -ml-1.5 -mt-1.5 h-3 w-3 rounded-full ${escuro ? "bg-areia" : "bg-vinho"} ring-4 md:left-[3%] md:top-[11.25rem] ${
           escuro ? "ring-carvao" : "ring-off-white"
         }`}
       />

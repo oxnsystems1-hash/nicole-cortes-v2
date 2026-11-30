@@ -19,8 +19,8 @@ export function FaixaTrabalho({
   escuro?: boolean;
 }) {
   const botao = escuro
-    ? "border-off-white hover:bg-off-white hover:text-carvao disabled:hover:bg-transparent disabled:hover:text-off-white"
-    : "border-carvao hover:bg-carvao hover:text-off-white disabled:hover:bg-transparent disabled:hover:text-carvao";
+    ? "border-off-white hover:bg-off-white hover:text-carvao aria-disabled:hover:bg-transparent aria-disabled:hover:text-off-white"
+    : "border-carvao hover:bg-carvao hover:text-off-white aria-disabled:hover:bg-transparent aria-disabled:hover:text-carvao";
   const faixa = useRef<HTMLDivElement>(null);
   const [inicio, setInicio] = useState(true);
   const [fim, setFim] = useState(false);
@@ -66,24 +66,27 @@ export function FaixaTrabalho({
           <p className="mt-1 text-xs">{creditos.join(" · ")}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
+          <p className="sr-only" aria-live="polite">
+            Imagem {atual} de {midia.length}
+          </p>
           <span aria-hidden className="hidden text-xs tracking-widest sm:inline">
             {atual} / {midia.length}
           </span>
           <button
             type="button"
             aria-label={`Imagem anterior de ${titulo}`}
-            onClick={() => mover(-1)}
-            disabled={inicio}
-            className={`flex h-11 w-11 items-center justify-center rounded-full border text-lg disabled:opacity-30 ${botao}`}
+            onClick={() => !inicio && mover(-1)}
+            aria-disabled={inicio}
+            className={`flex h-11 w-11 items-center justify-center rounded-full border text-lg aria-disabled:opacity-50 aria-disabled:cursor-default ${botao}`}
           >
             <span aria-hidden>←</span>
           </button>
           <button
             type="button"
             aria-label={`Próxima imagem de ${titulo}`}
-            onClick={() => mover(1)}
-            disabled={fim}
-            className={`flex h-11 w-11 items-center justify-center rounded-full border text-lg disabled:opacity-30 ${botao}`}
+            onClick={() => !fim && mover(1)}
+            aria-disabled={fim}
+            className={`flex h-11 w-11 items-center justify-center rounded-full border text-lg aria-disabled:opacity-50 aria-disabled:cursor-default ${botao}`}
           >
             <span aria-hidden>→</span>
           </button>
@@ -95,7 +98,7 @@ export function FaixaTrabalho({
         role="group"
         tabIndex={0}
         aria-label={`Imagens do projeto ${titulo}`}
-        className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 [scroll-snap-type:x_proximity] scroll-px-5 md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
+        className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 focus-visible:outline-offset-[-3px] [scroll-snap-type:x_proximity] scroll-px-5 md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
       >
         <ul className="flex items-start gap-3 md:gap-4">
           {midia.map((m) => {
