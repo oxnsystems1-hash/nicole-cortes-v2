@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description: site.frase,
     locale: "pt_BR",
     type: "website",
-    images: [{ url: site.fotoOriginal, width: 1920, height: 1080, alt: site.fotoAbertura.alt }],
+    images: [{ url: site.fotoAbertura.src, width: 1920, height: 1080, alt: site.fotoAbertura.alt }],
   },
 };
 

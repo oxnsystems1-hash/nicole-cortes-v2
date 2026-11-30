@@ -52,24 +52,20 @@ export function Abertura() {
 
       <div
         data-anim="foto"
-        className="relative col-span-4 mt-10 aspect-square bg-off-white md:col-span-5 md:col-start-8 md:row-span-2 md:mt-16"
+        className="relative col-span-3 mt-10 aspect-square w-full overflow-hidden rounded-full bg-areia md:col-span-5 md:col-start-8 md:mt-16"
       >
-        <span
-          aria-hidden
-          className="absolute left-[46%] top-[4%] aspect-square w-[62%] -translate-x-1/2 rounded-full border border-vinho/40"
-        />
         <Image
           src={site.fotoAbertura.src}
           alt={site.fotoAbertura.alt}
           width={site.fotoAbertura.largura}
           height={site.fotoAbertura.altura}
           priority
-          sizes="(min-width: 768px) 40vw, 100vw"
-          className="relative h-full w-full object-cover object-center mix-blend-multiply"
+          sizes="(min-width: 768px) 40vw, 75vw"
+          className="h-full w-full object-cover object-[47%_center]"
         />
       </div>
 
-      <p className="col-span-4 mt-10 self-end border-t border-areia pt-3 text-sm uppercase tracking-widest md:col-span-7">
+      <p className="col-span-full mt-10 self-end border-t border-areia pt-3 text-sm uppercase tracking-widest md:mt-16">
         Role para continuar
       </p>
     </header>
