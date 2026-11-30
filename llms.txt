@@ -1,0 +1,10 @@
+# Portfólio Nicole Côrtes (v2)
+> Portfólio web com motion guiado por scroll. Repositório de trabalho para IAs e pessoas.
+
+Leia nesta ordem:
+- CLAUDE.md: stack, comandos e regras inegociáveis
+- docs/contexto.md: quem é a Nicole, conteúdo aprovado, papéis nos cases, pendências (fonte de verdade)
+- docs/decisoes.md: decisões de design e produto
+- docs/referencias.pdf: referências estéticas (v1; novas virão da Nicole)
+- content/: todo o conteúdo do site em arquivos de dados
+- .claude/: subagentes revisores, hooks e skills de GSAP

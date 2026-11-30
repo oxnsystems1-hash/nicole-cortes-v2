@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Tokens provisórios; direção de arte será definida com as referências da Nicole. */
+:root {
+  --background: #561c24;
+  --foreground: #e8d8c4;
+}
+body { background: var(--background); color: var(--foreground); }
