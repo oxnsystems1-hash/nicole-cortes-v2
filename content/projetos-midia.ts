@@ -962,8 +962,8 @@ export const videosCasaMada: Video[] = [
       "Vídeo vertical de 52 segundos com o depoimento da proprietária, que fala da Casa Madá como uma casa onde se come bem, com legendas na tela.",
     credito: "Vídeo: Nicole Côrtes",
     autorizacaoImagem: "confirmada",
-    largura: 720,
-    altura: 1280,
+    largura: 1080,
+    altura: 1920,
   },
   {
     src: "/videos/casa-mada/video-01.mp4",
@@ -973,8 +973,8 @@ export const videosCasaMada: Video[] = [
       "Vídeo vertical de 25 segundos que mostra a massa sobre uma bancada de aço, ao lado de uma balança e de potes, e a equipe trabalhando na cozinha.",
     credito: "Vídeo: Nicole Côrtes",
     autorizacaoImagem: "confirmada",
-    largura: 720,
-    altura: 1280,
+    largura: 1080,
+    altura: 1920,
   },
 ];
 

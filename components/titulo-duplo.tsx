@@ -29,7 +29,7 @@ export function TituloDuplo({
     </span>
   );
   const naSerifa = (
-    <span className={`block font-titulo font-semibold ${cor} ${serifaPrimeiro ? "" : "-mt-[0.15em] ml-[0.5em]"}`}>
+    <span className={`block text-balance font-titulo font-semibold ${cor} ${serifaPrimeiro ? "" : "-mt-[0.15em] ml-[0.5em]"}`}>
       {serifa}
     </span>
   );

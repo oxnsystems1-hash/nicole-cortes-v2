@@ -90,7 +90,7 @@ export function CartaoSlides({
                     preload="none"
                     poster={sl.video.poster}
                     aria-label={sl.video.titulo}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full bg-black object-contain"
                   >
                     <source src={sl.video.src} type="video/mp4" />
                     {sl.video.descricao}
