@@ -1,7 +1,7 @@
 // Páginas e vídeos dos cases (exceto Fotografia, em content/fotografia.ts).
 // Páginas: JPGs renderizados dos PDFs do Drive da Nicole, em public/images/projetos/.
 // Uso de imagem e de marcas autorizado: Brenno, 2026-11-30 (docs/decisoes.md). Registro por escrito fica fora do git.
-import type { Ensaio, Video } from "./cases";
+import type { Ensaio, TextoCompleto, Video } from "./cases";
 
 export const ensaiosCasaMada: Ensaio[] = [
   {
@@ -181,7 +181,7 @@ export const ensaiosCapivarinha: Ensaio[] = [
       },
       {
         src: "/images/projetos/capivarinha/02.jpg",
-        alt: "Slide “Apresentação”: planejamento de estratégia de mídia paga para a Capivarinha, com duração de 30 dias, orçamento de R$ 10.000,00 e foco em mídia paga.",
+        alt: "Slide “Apresentação”: planejamento de estratégia de mídia paga para a Capivarinha, com duração de 30 dias, orçamento simulado de R$ 10.000,00 e foco em mídia paga.",
         credito: "Material: Nicole Côrtes · ilustrações e marca: Capivarinha",
         autorizacaoImagem: "confirmada",
         largura: 1600,
@@ -253,7 +253,7 @@ export const ensaiosCapivarinha: Ensaio[] = [
       },
       {
         src: "/images/projetos/capivarinha/11.jpg",
-        alt: "Slide “Investimentos simulados”: R$ 10.000,00 em 30 dias, divididos em Meta Ads (65%), TikTok Ads (20%) e Google Ads (15%).",
+        alt: "Slide “Investimentos simulados”: orçamento simulado de R$ 10.000,00 em 30 dias, divididos em Meta Ads (65%), TikTok Ads (20%) e Google Ads (15%).",
         credito: "Material: Nicole Côrtes · ilustrações e marca: Capivarinha",
         autorizacaoImagem: "confirmada",
         largura: 1600,
@@ -546,7 +546,7 @@ export const ensaiosFword: Ensaio[] = [
       },
       {
         src: "/images/projetos/fword-transicao-bianca-mei/04.jpg",
-        alt: "Post com tópicos: protestos na entrada, questionamentos sobre ausências estratégicas e US$ 10 milhões por exclusividade.",
+        alt: "Post com tópicos: protestos na entrada, questionamentos sobre ausências estratégicas e $10M por exclusividade.",
         credito: "Texto: Bianca Mei · criação do post: Nicole Côrtes",
         autorizacaoImagem: "confirmada",
         largura: 1200,
@@ -806,5 +806,20 @@ export const videosCasaMada: Video[] = [
     autorizacaoImagem: "confirmada",
     largura: 720,
     altura: 1280,
+  },
+];
+
+/** Texto integral do artigo da Nicole (documento do Drive), para existir como texto real no HTML. */
+export const textosFword: TextoCompleto[] = [
+  {
+    titulo: "Brasil: mercado de moda sem identidade?",
+    credito: "Texto: Nicole Côrtes",
+    paragrafos: [
+      "A moda brasileira não sofre pela falta de identidade, mas pela dificuldade de valorizar e consolidar sua própria diversidade cultural em um mercado globalizado dominado por referências estrangeiras e pelo consumo acelerado das tendências digitais.",
+      "A moda é a nossa primeira forma de comunicação visual, ela funciona como uma ferramenta de expressão que traduz quem somos. Lá nos anos de 1500 com a chegada nas américas, os países da América Latina sofreram muito da influência dos países Europeus, principalmente no mundo da moda. As formas de vestir, comer, falar da população nativa, foram totalmente moldas as formas que os Europeus queriam, a ideia do “embranquecimento” da época. Uma nação que é rica em diversidade, cultura e belezas naturais e vive uma estrutura de desigualdade e descaso imposta por suas elites. Como disse o filósofo Darcy ribeiro “ O povo brasileiro não está preparado para tanta beleza”.",
+      "Olhando por esse ponto, o Brasil talvez tenha identidade demais, mas pouca valorização dela dentro da própria indústria. A “falta de identidade” no mercado de moda brasileiro é uma crítica comum, mas que esconde uma indústria de R$265,8 bilhões dividida entre o uso da criatividade e a dependência de tendências globais. A moda nacional sofre influência direta do mercado internacional, principalmente europeu e norte-americano, mas também utiliza elementos culturais nacionais como estratégia de diferenciação. A moda contemporânea vive uma crise de originalidade causada pela velocidade das tendências, influência dos algoritmos e consumo visual das redes sociais. Em vez de estilos duradouros e identidades próprias, surgem “microtendências” que viralizam rapidamente e desaparecem em poucas semanas.",
+      "A moda é um dos setores mais influenciados pela globalização. Com o avanço da internet, das redes sociais e das grandes marcas internacionais, tendências produzidas em outros países chegam rapidamente ao Brasil e influenciam o comportamento dos consumidores. Dessa forma, o mercado da moda nacional sofre impactos econômicos, culturais e sociais causados pela forte presença da moda internacional. No ano de 2018, Jorge Grimberg, jornalista de tendências, escreveu para o Business of Fashion “Os jornalistas internacionais amavam vir pro brasil, eles adoravam nossa cultura, energia, as pessoas, mas quando os desfiles começavam eles reconheciam referências demais e tinham dificuldade de entender porque fazer um desfile tão grandioso para apresentar uma moda que já tinha sido mostrada fora do brasil.” E desde então a moda brasileira vem se moldando e aos pouco criando sua própria identidade, e grandes designers começaram a surgir, Airon Martin, fundador da Misci, ganha seu destaque trazendo referências da cultura brasileira para o mercado de luxo tradicional. Hisan Silva e Pedro Batalha, fundadores da Dendezeiro, transformaram elementos da cultura popular nordestina em moda conceitual. Patricia Bonaldi, fundadora da Patbo, começou com foco em bordados artesanais e vestidos sofisticados e se tornou referência no mercado de luxo feminino.",
+      "A moda brasileira possui características próprias que se destacam internacionalmente, como o uso de cores vibrantes, estampas tropicais e referências culturais nacionais. Assim, mesmo sofrendo influência externa, o Brasil também contribui para a diversidade da moda mundial. A crise da originalidade não significa o fim da criatividade, mas a transformação da moda em um sistema acelerado de referências, pertencimento e repetição digital.",
+    ],
   },
 ];

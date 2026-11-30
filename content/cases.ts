@@ -9,6 +9,7 @@ import {
   ensaiosOtherside,
   ensaiosPoster,
   ensaiosFword,
+  textosFword,
   videosCasaMada,
 } from "./projetos-midia";
 
@@ -30,6 +31,13 @@ export type Ensaio = {
   /** Imagens com texto (páginas, posts): cada uma abre em tamanho maior. */
   ampliar?: boolean;
   midia: Midia[];
+};
+
+/** Texto integral publicado em HTML (artigos, documentos). */
+export type TextoCompleto = {
+  titulo: string;
+  credito: string;
+  paragrafos: string[];
 };
 
 /** Vídeo comprimido, com poster e sem autoplay. */
@@ -65,6 +73,7 @@ export type Case = {
   /** Galerias agrupadas por ensaio (cases de fotografia). */
   ensaios?: Ensaio[];
   videos?: Video[];
+  textos?: TextoCompleto[];
   pendencias: string[];
 };
 
@@ -214,6 +223,7 @@ export const cases: Case[] = [
     },
     midia: [],
     ensaios: ensaiosFword,
+    textos: textosFword,
     pendencias: [
       "Confirmar o link de publicação do artigo da Nicole antes de citá-lo.",
     ],

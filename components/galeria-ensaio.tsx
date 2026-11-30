@@ -36,7 +36,7 @@ export function GaleriaEnsaio({
       <div
         id={faixaId}
         role="group"
-        tabIndex={rolavel ? 0 : undefined}
+        tabIndex={rolavel && !ensaio.ampliar ? 0 : undefined}
         aria-label={`Fotos: ${ensaio.titulo}`}
         className="-mx-5 mt-5 overflow-x-auto overscroll-x-contain px-5 pb-4 [scroll-snap-type:x_proximity] scroll-px-5 focus-visible:outline-offset-[-3px] md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
       >
@@ -67,8 +67,7 @@ export function GaleriaEnsaio({
                       href={m.src}
                       target="_blank"
                       rel="noopener"
-                      title="Abrir em tamanho maior"
-                      className="absolute inset-0 block"
+                                      className="absolute inset-0 block focus-visible:outline-offset-[-4px]"
                     >
                       {imagem}
                       <span className="sr-only"> (abre em tamanho maior, em nova aba)</span>

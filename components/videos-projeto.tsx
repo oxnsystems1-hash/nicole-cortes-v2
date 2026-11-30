@@ -17,7 +17,7 @@ export function VideosProjeto({ videos }: { videos: Video[] }) {
               width={v.largura}
               height={v.altura}
               aria-label={v.titulo}
-              className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full bg-areia"
+              className="mx-auto block h-auto w-full max-w-[calc(70vh*9/16)] bg-areia"
               style={{ aspectRatio: `${v.largura} / ${v.altura}` }}
             >
               <source src={v.src} type="video/mp4" />

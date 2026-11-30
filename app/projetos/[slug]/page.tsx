@@ -119,6 +119,22 @@ export default async function PaginaProjeto({
         </section>
       </div>
 
+      {c.textos && c.textos.length > 0 && (
+        <div className="grid-editorial pt-24">
+          {c.textos.map((t) => (
+            <article key={t.titulo} className="col-span-4 md:col-span-7 md:col-start-3">
+              <h2 className="titulo-secao">{t.titulo}</h2>
+              <p className="mt-3 text-xs uppercase tracking-widest">{t.credito}</p>
+              <div className="mt-8 space-y-5">
+                {t.paragrafos.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
       <div className="grid-editorial pb-40 pt-24">
         <Link
           href="/#projetos"
