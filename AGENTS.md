@@ -64,6 +64,7 @@ Depois de editar, rode `npm run build` para conferir e envie para o GitHub (`git
 ## Mapa dos documentos (leia na ordem que precisar)
 - `README.md` — visão geral.
 - `INSTALACAO.md` — instalação rápida, variáveis e problemas comuns.
+- `PROMPT-PARA-CHATGPT.md` — texto para a Nicole colar numa conversa com a IA dela.
 - `docs/entrega-para-nicole.md` — passo a passo para publicar na conta dela.
 - `docs/canva-nicole.md` — a estrutura, os textos e a tipografia do Canva dela (a fonte da verdade do visual).
 - `docs/decisoes.md` — decisões tomadas e o porquê (histórico).
