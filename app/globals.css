@@ -1,8 +1,52 @@
 @import "tailwindcss";
 
-/* Tokens provisórios; direção de arte será definida com as referências da Nicole. */
-:root {
-  --background: #561c24;
-  --foreground: #e8d8c4;
+/* Tokens da direção de arte (docs/direcao-de-arte.md). Vinho só como acento (~2%). */
+@theme {
+  --color-off-white: #f2f0ea;
+  --color-carvao: #242321;
+  --color-areia: #d8d3c9;
+  --color-vinho: #722f3d;
+  --font-titulo: var(--font-bodoni), Georgia, serif;
+  --font-texto: var(--font-manrope), system-ui, sans-serif;
 }
-body { background: var(--background); color: var(--foreground); }
+
+html { background: var(--color-off-white); color: var(--color-carvao); }
+body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.6; }
+
+@media (min-width: 768px) { body { font-size: 1.0625rem; } }
+
+/* Grid editorial: 4 colunas no celular, 12 no desktop. */
+.grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .grid-editorial {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-inline: 6%;
+  }
+}
+
+/* Título principal: 48-64px no celular, 100-140px no desktop. */
+.titulo-principal {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-size: clamp(3rem, 14vw, 4rem);
+}
+@media (min-width: 768px) {
+  .titulo-principal { font-size: clamp(6.25rem, 9vw, 8.75rem); }
+}
+
+.titulo-secao {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  line-height: 1.05;
+}
+
+:focus-visible { outline: 2px solid var(--color-vinho); outline-offset: 3px; }

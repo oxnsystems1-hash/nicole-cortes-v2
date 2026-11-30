@@ -1,0 +1,13 @@
+# Nicole Côrtes
+> Portfólio de Nicole de Souza Côrtes, de Brasília, DF: criação de conteúdo, redes sociais, branding e direção criativa. Contato: WhatsApp (61) 99237-3663, Instagram @nic_cortes_, nicoledscortes@gmail.com.
+
+Páginas:
+- Página inicial: abertura, sobre, projetos e contato.
+
+Leia nesta ordem (repositório de trabalho):
+- CLAUDE.md: stack, comandos e regras inegociáveis
+- docs/contexto.md: quem é a Nicole, conteúdo aprovado, papéis nos cases, pendências (fonte de verdade)
+- docs/decisoes.md: decisões de design e produto
+- docs/direcao-de-arte.md e docs/motion.md: direção de arte e motion vigentes
+- content/: todo o conteúdo do site em arquivos de dados
+- .claude/: subagentes revisores, hooks e skills de GSAP
