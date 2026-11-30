@@ -1,12 +1,14 @@
 # Envios e pendências por case (Fase 2)
 
+**Atualização 2026-11-30:** o Brenno confirmou que tudo o que está no Drive foi autorizado (ver `docs/decisoes.md`). Todo o material do Drive entrou no site: páginas dos PDFs (Casa Madá 19, Capivarinha 13, Otherside 19, pôster 1, F-word 5 posts e artigo), 2 vídeos da Casa Madá comprimidos, 50 fotos de Fotografia e 6 fotos pessoais no Sobre. Os itens de autorização abaixo ficam como histórico; o que ainda depende de gente está marcado **CONFIRMAR** ou **ENVIAR**.
+
 Os textos dos cases vêm dos PDFs do Drive. As imagens e vídeos pesados não dá para baixar pela sessão: o que está marcado **ENVIAR** precisa ser mandado no chat (JPG comprimido, de preferência com a ordem em que devem aparecer). Cases sem imagem mostram o espaço "PENDENTE: imagens do projeto".
 
 Itens marcados **CONFIRMAR** dependem da Nicole.
 
 ## Casa Madá
 - Confirmado (Brenno): projeto acadêmico feito para cliente real; todos os vídeos são da Nicole; ano 2026. Já está no site.
-- ENVIAR: os vídeos `.mov` em versão curta (até ~20 MB cada) e o restante do material que você ainda vai mandar.
+- Vídeos `.mov` do Drive entraram comprimidos (2,7 MB e 5,2 MB, 720p, com poster, sem autoplay).
 - CONFIRMAR: autorização da Casa Madá (proprietária) para usar logo, mascotes, fotos do espaço, imagem da proprietária no depoimento e o nome da marca como cliente.
 - CONFIRMAR por escrito, se quiserem publicar: que a cliente ficou satisfeita e pediu ajuda em desenvolvimentos futuros. Por enquanto essa frase não está no site.
 - Páginas do PDF que dá para usar sem imagem de terceiros: diagnóstico (pontos fortes e fracos), "Qual estratégia?" e posicionamento. As páginas com referências de outras marcas e prints de plataformas ficam de fora.

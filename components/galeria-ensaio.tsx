@@ -51,14 +51,32 @@ export function GaleriaEnsaio({
                 className="relative h-[320px] shrink-0 snap-start overflow-hidden bg-areia md:h-[480px]"
                 style={{ aspectRatio: `${m.largura} / ${m.altura}` }}
               >
-                <Image
-                  src={m.src}
-                  alt={m.alt}
-                  fill
-                  sizes={`(min-width: 768px) ${larguraDesk}px, ${larguraCel}px`}
-                  priority={primeira && i === 0}
-                  className="object-cover"
-                />
+                {(() => {
+                  const imagem = (
+                    <Image
+                      src={m.src}
+                      alt={m.alt}
+                      fill
+                      sizes={`(min-width: 768px) ${larguraDesk}px, ${larguraCel}px`}
+                      priority={primeira && i === 0}
+                      className="object-cover"
+                    />
+                  );
+                  return ensaio.ampliar ? (
+                    <a
+                      href={m.src}
+                      target="_blank"
+                      rel="noopener"
+                      title="Abrir em tamanho maior"
+                      className="absolute inset-0 block"
+                    >
+                      {imagem}
+                      <span className="sr-only"> (abre em tamanho maior, em nova aba)</span>
+                    </a>
+                  ) : (
+                    imagem
+                  );
+                })()}
               </li>
             );
           })}

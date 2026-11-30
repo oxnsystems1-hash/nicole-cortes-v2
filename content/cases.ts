@@ -3,6 +3,14 @@
 // `pendencias` é interno (não aparece no site): ver docs/envios-pendentes.md.
 
 import { ensaiosFotografia } from "./fotografia";
+import {
+  ensaiosCasaMada,
+  ensaiosCapivarinha,
+  ensaiosOtherside,
+  ensaiosPoster,
+  ensaiosFword,
+  videosCasaMada,
+} from "./projetos-midia";
 
 export type Midia = {
   src: string;
@@ -19,7 +27,22 @@ export type Ensaio = {
   id: string;
   titulo: string;
   descricao?: string;
+  /** Imagens com texto (páginas, posts): cada uma abre em tamanho maior. */
+  ampliar?: boolean;
   midia: Midia[];
+};
+
+/** Vídeo comprimido, com poster e sem autoplay. */
+export type Video = {
+  src: string;
+  poster: string;
+  titulo: string;
+  /** Descrição em texto do que o vídeo mostra (também para quem não assiste). */
+  descricao: string;
+  credito: string;
+  autorizacaoImagem: "confirmada" | "pendente";
+  largura: number;
+  altura: number;
 };
 
 export type Case = {
@@ -41,6 +64,7 @@ export type Case = {
   midia: Midia[];
   /** Galerias agrupadas por ensaio (cases de fotografia). */
   ensaios?: Ensaio[];
+  videos?: Video[];
   pendencias: string[];
 };
 
@@ -71,11 +95,10 @@ export const cases: Case[] = [
       ],
     },
     midia: [],
+    ensaios: ensaiosCasaMada,
+    videos: videosCasaMada,
     pendencias: [
-      "Autorização da Casa Madá (proprietária) para usar logo, mascotes, fotos do espaço e imagem da proprietária no depoimento, e para citar o nome da marca como cliente.",
-      "Não publicar a frase de que a cliente ficou satisfeita e pediu ajuda futura sem confirmação por escrito da proprietária.",
-      "Páginas do PDF sem imagens de terceiros (as com referências de outras marcas e prints de plataformas ficam de fora).",
-      "Vídeos (.mov): enviar versões leves.",
+      "Confirmar por escrito, se quiserem publicar, que a cliente ficou satisfeita e pediu ajuda em desenvolvimentos futuros. Por enquanto essa frase não está no site.",
     ],
   },
   {
@@ -104,10 +127,9 @@ export const cases: Case[] = [
       ],
     },
     midia: [],
+    ensaios: ensaiosCapivarinha,
     pendencias: [
-      "Autorização da marca Capivarinha (ilustrações, logo, produtos e fotos de loja) para usar as páginas do PDF e citar o nome.",
-      "Páginas com logos de plataformas (Meta, TikTok, Google), personagens de terceiros e foto de criança ficam de fora.",
-      "No PDF, a página 'Resultado esperado' tem o texto 'Corner Café' quase invisível no canto superior esquerdo (sobra de modelo). Avisar a Nicole.",
+      "Na página 'Resultado esperado' do PDF há o texto 'Corner Café' quase invisível no canto superior esquerdo (sobra de modelo). Avisar a Nicole.",
       "Confirmar se houve outras pessoas na autoria.",
     ],
   },
@@ -152,10 +174,10 @@ export const cases: Case[] = [
       ],
     },
     midia: [],
+    ensaios: ensaiosOtherside,
     pendencias: [
-      "No PDF, o nome de Mariane Teles aparece junto da lâmina de SWOT. Confirmar com a Nicole o crédito da análise antes de publicar mais detalhes.",
-      "Confirmar se é projeto acadêmico e a marca ser real ou criada pela equipe.",
-      "Capa e páginas do PDF em imagem (PDF de 12 MB).",
+      "No PDF, o nome de Mariane Teles aparece junto da lâmina de SWOT. Confirmar com a Nicole o crédito da análise.",
+      "Confirmar se é projeto acadêmico e se a marca é real ou criada pela equipe.",
       "Ano.",
     ],
   },
@@ -166,10 +188,11 @@ export const cases: Case[] = [
     rotulo: "Conteúdo editorial para Instagram (@FWORDBR)",
     papel:
       "Autora do artigo “Brasil: mercado de moda sem identidade?”, publicado, e criadora de todos os posts que foram publicados.",
-    autores: ["Bianca Mei", "Luke Xavier"],
+    autores: ["Bianca Mei", "Duda Lucena", "Luke Xavier"],
     criadoraUnica: false,
     creditos: [
-      "Posts sobre moda e o filme O Diabo Veste Prada 2: texto de Bianca Mei",
+      "Post sobre o Met Gala e O Diabo Veste Prada 2: texto de Bianca Mei",
+      "Post sobre Anitta e a era Equilibrium: texto de Duda Lucena",
       "Post sobre fotografia de moda: texto de Luke Xavier",
     ],
     resumo:
@@ -181,18 +204,18 @@ export const cases: Case[] = [
     destaques: {
       titulo: "Posts",
       itens: [
-        "A moda como instrumento de transição",
-        "Fotografia de moda: nunca foi só sobre roupa",
-        "Brasil: mercado de moda sem identidade?",
+        "A moda como instrumento de posicionamento: Anitta e a era Equilibrium",
+        "A moda virou tabuleiro de interesses financeiros",
+        "Fotografia de moda nunca foi só sobre roupa",
+        "O Brasil tem identidade?",
         "Como acessar o nosso site",
+        "Artigo: Brasil, mercado de moda sem identidade?",
       ],
     },
     midia: [],
+    ensaios: ensaiosFword,
     pendencias: [
-      "Os créditos de texto dos posts seguem como aparecem neles (Bianca Mei, Luke Xavier). A Nicole informou que todos os posts são de autoria dela (criação). Confirmar com ela como creditar os textos de terceiros.",
-      "Existe uma versão de “A moda como instrumento de transição” com crédito de Duda Lucena: decidir se entra.",
-      "O artigo da Nicole está em um documento no Drive: conferir o texto e o link de publicação antes de citar.",
-      "Posts em imagem: PDFs estão no Drive, mas a sessão não baixa arquivos do Drive.",
+      "Confirmar o link de publicação do artigo da Nicole antes de citá-lo.",
     ],
   },
   {
@@ -209,9 +232,9 @@ export const cases: Case[] = [
     ],
     destaques: { titulo: "Peça", itens: ["Pôster de show em vermelho e bege"] },
     midia: [],
+    ensaios: ensaiosPoster,
     pendencias: [
       "Confirmar se partiu de um modelo pronto (o arquivo se chama Red and Beige Bold Simple Music Concert Poster).",
-      "Pôster em imagem: PDF está no Drive, mas a sessão não baixa arquivos do Drive.",
     ],
   },
   {
@@ -242,7 +265,6 @@ export const cases: Case[] = [
     midia: [],
     ensaios: ensaiosFotografia,
     pendencias: [
-      "Autorizações de imagem existem (Brenno, 2026-11-30): registrar por escrito, fora do git, incluindo a dos responsáveis pela criança dos pijamas infantis.",
       "Confirmar com a Nicole o rótulo do case (encomenda, projeto pessoal ou acadêmico).",
       "Vídeo do projeto vela para todos: versão leve.",
       "Halloween 01 é um recorte horizontal baixo (1179x334): confirmar se a Nicole tem a versão inteira.",

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cases, pegarCase } from "@/content/cases";
 import { site } from "@/content/site";
 import { GaleriaEnsaio } from "@/components/galeria-ensaio";
+import { VideosProjeto } from "@/components/videos-projeto";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -68,18 +69,19 @@ export default async function PaginaProjeto({
           <h1 className="titulo-principal mt-4">{c.titulo}</h1>
         </header>
 
-        {c.ensaios && c.ensaios.length > 0 ? (
+        {(c.ensaios && c.ensaios.length > 0) || (c.videos && c.videos.length > 0) ? (
           <section
             aria-labelledby="fotos-titulo"
             className="col-span-4 mt-10 md:col-span-full md:mt-16"
           >
             <h2 id="fotos-titulo" className="titulo-secao">
-              Fotos do projeto
+              {c.slug === "fotografia" ? "Fotos do projeto" : "Material do projeto"}
             </h2>
             <div className="mt-8 grid grid-cols-1">
-              {c.ensaios.map((e, i) => (
+              {c.ensaios?.map((e, i) => (
                 <GaleriaEnsaio key={e.id} ensaio={e} primeira={i === 0} />
               ))}
+              {c.videos && c.videos.length > 0 && <VideosProjeto videos={c.videos} />}
             </div>
           </section>
         ) : (

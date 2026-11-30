@@ -1,7 +1,8 @@
 import { Abertura } from "@/components/abertura";
 import { Projetos } from "@/components/projetos";
 import { site } from "@/content/site";
-import { sobre } from "@/content/sobre";
+import { GaleriaEnsaio } from "@/components/galeria-ensaio";
+import { fotosSobre, sobre } from "@/content/sobre";
 
 export default function Home() {
   return (
@@ -15,6 +16,9 @@ export default function Home() {
             <p key={p}>{p}</p>
           ))}
           <p className="border-t border-areia pt-4 text-sm">{sobre.pendente}</p>
+        </div>
+        <div className="col-span-full mt-16 grid grid-cols-1">
+          <GaleriaEnsaio ensaio={fotosSobre} />
         </div>
       </section>
 
