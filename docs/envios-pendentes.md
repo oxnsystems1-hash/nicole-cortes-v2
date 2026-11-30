@@ -12,8 +12,11 @@ Itens marcados **CONFIRMAR** dependem da Nicole.
 - Páginas do PDF que dá para usar sem imagem de terceiros: diagnóstico (pontos fortes e fracos), "Qual estratégia?" e posicionamento. As páginas com referências de outras marcas e prints de plataformas ficam de fora.
 
 ## Capivarinha
-- ENVIAR: capa e 3 a 6 páginas-chave do PDF `estrategia de marketing capivarinha.pdf` (24 MB).
-- CONFIRMAR: ano e instituição ou disciplina (se quiser citar); se houve outras pessoas na autoria.
+- Confirmado (Brenno): ano 2026, disciplina de tráfego pago. Já está no site. As 13 páginas do PDF chegaram.
+- CONFIRMAR: autorização da marca Capivarinha para usar as páginas (ilustrações, logo, produtos) e citar o nome.
+- Única página sem arte da marca nem logos de terceiros: "Apresentação". As demais têm ilustrações da marca, logos de plataformas (Meta, TikTok, Google), personagens de terceiros ou foto de criança.
+- AVISAR a Nicole: a página "Resultado esperado" tem o texto "Corner Café" quase invisível no canto superior esquerdo.
+- CONFIRMAR: se houve outras pessoas na autoria.
 
 ## Otherside
 - ENVIAR: capa e 3 a 6 páginas-chave do PDF `otherside.pdf` (12 MB). Evitar as páginas com dados de mercado se ela não quiser expor números.

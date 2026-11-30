@@ -66,8 +66,8 @@ export const cases: Case[] = [
   {
     slug: "capivarinha",
     titulo: "Capivarinha",
-    ano: "PENDENTE",
-    rotulo: "Projeto acadêmico",
+    ano: "2026",
+    rotulo: "Projeto acadêmico (disciplina de tráfego pago)",
     papel:
       "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
     creditos: [],
@@ -90,8 +90,9 @@ export const cases: Case[] = [
     },
     midia: [],
     pendencias: [
-      "Capa e páginas do PDF em imagem (PDF de 24 MB).",
-      "Ano e disciplina ou instituição, se ela quiser citar.",
+      "Autorização da marca Capivarinha (ilustrações, logo, produtos e fotos de loja) para usar as páginas do PDF e citar o nome.",
+      "Páginas com logos de plataformas (Meta, TikTok, Google), personagens de terceiros e foto de criança ficam de fora.",
+      "No PDF, a página 'Resultado esperado' tem o texto 'Corner Café' quase invisível no canto superior esquerdo (sobra de modelo). Avisar a Nicole.",
       "Confirmar se houve outras pessoas na autoria.",
     ],
   },
