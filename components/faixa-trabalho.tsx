@@ -1,15 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Midia } from "@/content/cases";
 
-// Velocidade da rolagem automática (px por segundo).
-const VELOCIDADE = 45;
-
 // Faixa horizontal com todos os slides, páginas e fotos de um projeto.
-// Rola sozinha (vai e volta), para ao passar o mouse, tocar ou focar, e tem botão de pausa.
-// Com reduced motion não rola sozinha: fica só a rolagem manual. O conteúdo (imagens e alt) está no HTML.
+// Rolagem manual e natural: deslizar com o dedo ou o mouse, setas do teclado, ou os botões
+// Anterior e Próximo. Sem movimento automático. As imagens (e o alt) estão no HTML.
 export function FaixaTrabalho({
   titulo,
   midia,
@@ -20,92 +17,39 @@ export function FaixaTrabalho({
   ampliar?: boolean;
 }) {
   const faixa = useRef<HTMLDivElement>(null);
-  const [pausado, setPausado] = useState(false);
-  const [semMovimento, setSemMovimento] = useState(true);
-  const pausadoRef = useRef(false);
+  const [inicio, setInicio] = useState(true);
+  const [fim, setFim] = useState(false);
+  const [atual, setAtual] = useState(1);
 
-  useEffect(() => {
-    pausadoRef.current = pausado;
-  }, [pausado]);
+  const atualizar = useCallback(() => {
+    const el = faixa.current;
+    if (!el) return;
+    setInicio(el.scrollLeft <= 2);
+    setFim(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
+    const itens = Array.from(el.querySelectorAll("li"));
+    const esquerda = el.getBoundingClientRect().left;
+    const i = itens.findIndex((li) => li.getBoundingClientRect().right > esquerda + 24);
+    setAtual(Math.max(1, i + 1));
+  }, []);
 
   useEffect(() => {
     const el = faixa.current;
     if (!el) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setSemMovimento(mq.matches);
-    if (mq.matches) return;
-
-    let raf = 0;
-    let ultimo = 0;
-    let pos = el.scrollLeft;
-    let direcao = 1;
-    let visivel = false;
-    let interagindo = false;
-    let retomar: ReturnType<typeof setTimeout> | undefined;
-
-    const io = new IntersectionObserver(([e]) => {
-      visivel = e.isIntersecting;
-    });
-    io.observe(el);
-
-    const parar = () => {
-      interagindo = true;
-      clearTimeout(retomar);
-    };
-    const soltar = () => {
-      clearTimeout(retomar);
-      retomar = setTimeout(() => {
-        pos = el.scrollLeft;
-        interagindo = false;
-      }, 3000);
-    };
-    const aoRolar = () => {
-      if (interagindo) pos = el.scrollLeft;
-    };
-
-    el.addEventListener("pointerenter", parar);
-    el.addEventListener("pointerleave", soltar);
-    el.addEventListener("pointerdown", parar);
-    el.addEventListener("focusin", parar);
-    el.addEventListener("focusout", soltar);
-    el.addEventListener("wheel", parar, { passive: true });
-    el.addEventListener("touchstart", parar, { passive: true });
-    el.addEventListener("touchend", soltar);
-    el.addEventListener("scroll", aoRolar, { passive: true });
-
-    const tick = (t: number) => {
-      if (ultimo && visivel && !interagindo && !pausadoRef.current) {
-        const max = el.scrollWidth - el.clientWidth;
-        pos += (direcao * VELOCIDADE * (t - ultimo)) / 1000;
-        if (pos >= max) {
-          pos = max;
-          direcao = -1;
-        } else if (pos <= 0) {
-          pos = 0;
-          direcao = 1;
-        }
-        el.scrollLeft = pos;
-      }
-      ultimo = t;
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-
+    atualizar();
+    el.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
     return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(retomar);
-      io.disconnect();
-      el.removeEventListener("pointerenter", parar);
-      el.removeEventListener("pointerleave", soltar);
-      el.removeEventListener("pointerdown", parar);
-      el.removeEventListener("focusin", parar);
-      el.removeEventListener("focusout", soltar);
-      el.removeEventListener("wheel", parar);
-      el.removeEventListener("touchstart", parar);
-      el.removeEventListener("touchend", soltar);
-      el.removeEventListener("scroll", aoRolar);
+      el.removeEventListener("scroll", atualizar);
+      window.removeEventListener("resize", atualizar);
     };
-  }, []);
+  }, [atualizar]);
+
+  const mover = (sentido: 1 | -1) => {
+    const el = faixa.current;
+    if (!el) return;
+    const reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: sentido * el.clientWidth * 0.8, behavior: reduzido ? "auto" : "smooth" });
+  };
 
   const creditos = [...new Set(midia.map((m) => m.credito))];
 
@@ -116,16 +60,29 @@ export function FaixaTrabalho({
           <p className="text-xs uppercase tracking-widest">Veja o trabalho · {midia.length} {midia.length === 1 ? "imagem" : "imagens"}</p>
           <p className="mt-1 text-xs">{creditos.join(" · ")}</p>
         </div>
-        {!semMovimento && (
+        <div className="flex shrink-0 items-center gap-3">
+          <span aria-hidden className="hidden text-xs tracking-widest sm:inline">
+            {atual} / {midia.length}
+          </span>
           <button
             type="button"
-            aria-pressed={pausado}
-            onClick={() => setPausado((p) => !p)}
-            className="shrink-0 rounded-full border border-carvao px-4 py-2 text-xs uppercase tracking-widest hover:bg-carvao hover:text-off-white"
+            aria-label={`Imagem anterior de ${titulo}`}
+            onClick={() => mover(-1)}
+            disabled={inicio}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-carvao text-lg hover:bg-carvao hover:text-off-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-carvao"
           >
-            {pausado ? "Retomar rolagem" : "Pausar rolagem"}
+            <span aria-hidden>←</span>
           </button>
-        )}
+          <button
+            type="button"
+            aria-label={`Próxima imagem de ${titulo}`}
+            onClick={() => mover(1)}
+            disabled={fim}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-carvao text-lg hover:bg-carvao hover:text-off-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-carvao"
+          >
+            <span aria-hidden>→</span>
+          </button>
+        </div>
       </div>
 
       <div
@@ -133,7 +90,7 @@ export function FaixaTrabalho({
         role="group"
         tabIndex={0}
         aria-label={`Imagens do projeto ${titulo}`}
-        className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 md:-mx-[6vw] md:px-[6vw]"
+        className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 [scroll-snap-type:x_proximity] scroll-px-5 md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
       >
         <ul className="flex items-start gap-3 md:gap-4">
           {midia.map((m) => {
@@ -151,7 +108,7 @@ export function FaixaTrabalho({
             return (
               <li
                 key={m.src}
-                className="relative h-[240px] shrink-0 overflow-hidden bg-areia md:h-[340px]"
+                className="relative h-[240px] shrink-0 snap-start overflow-hidden bg-areia md:h-[340px]"
                 style={{ aspectRatio: `${m.largura} / ${m.altura}` }}
               >
                 {ampliar ? (
