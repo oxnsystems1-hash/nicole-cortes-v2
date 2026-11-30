@@ -59,6 +59,7 @@ export function GaleriaEnsaio({
                       fill
                       sizes={`(min-width: 768px) ${larguraDesk}px, ${larguraCel}px`}
                       priority={primeira && i === 0}
+                      fetchPriority={primeira && i === 0 ? "high" : "low"}
                       className="object-cover transition-transform duration-500 motion-safe:hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   );

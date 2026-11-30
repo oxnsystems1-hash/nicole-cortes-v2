@@ -91,6 +91,7 @@ export default function Home() {
                 <p className="text-xs uppercase tracking-widest">{c.rotulo}</p>
                 <a
                   href={c.href}
+                  aria-label={`${c.rotulo} ${c.texto}`}
                   className="mt-2 block break-words font-titulo text-2xl underline-offset-8 hover:text-vinho hover:underline md:text-3xl"
                 >
                   {c.texto}
@@ -113,7 +114,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="grid-editorial border-t border-areia py-8 text-sm">
+      <footer className="grid-editorial border-t border-areia pb-24 pt-8 text-sm">
         <p className="col-span-4 md:col-span-6">
           © 2026 {site.nomeCompleto}. {site.cidade}.
         </p>

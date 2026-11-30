@@ -4,12 +4,11 @@
 Páginas:
 - /: abertura, sobre, projetos, serviços e contato.
 - /sobre-em-texto: resumo em texto simples (sobre, projetos, serviços, contato).
-- /projetos/casa-mada, /projetos/capivarinha, /projetos/otherside, /projetos/revista-f-word, /projetos/poster-de-show, /projetos/fotografia: um projeto por página, com tipo, papel e créditos.
+- /projetos/casa-mada: estratégia de conteúdo e posicionamento (projeto acadêmico para cliente real).
+- /projetos/capivarinha: plano de mídia paga (projeto acadêmico).
+- /projetos/otherside: brandbook de marca de moda (projeto acadêmico em equipe).
+- /projetos/revista-f-word: artigo e posts de moda para a Revista F-word.
+- /projetos/poster-de-show: pôster de divulgação de show (exercício acadêmico).
+- /projetos/fotografia: ensaios fotográficos (moda, Halloween, vela para todos, pijamas infantis e Brasília).
 
-Leia nesta ordem (repositório de trabalho):
-- CLAUDE.md: stack, comandos e regras inegociáveis
-- docs/contexto.md: quem é a Nicole, conteúdo aprovado, papéis nos cases, pendências (fonte de verdade)
-- docs/decisoes.md: decisões de design e produto
-- docs/direcao-de-arte.md e docs/motion.md: direção de arte e motion vigentes
-- content/: todo o conteúdo do site em arquivos de dados
-- .claude/: subagentes revisores, hooks e skills de GSAP
+Cada projeto informa o tipo de trabalho, o papel de Nicole e os créditos de quem participou.

@@ -11,7 +11,7 @@ import { Selo } from "./selo";
 gsap.registerPlugin(useGSAP);
 
 export function Abertura() {
-  const raiz = useRef<HTMLElement>(null);
+  const raiz = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -38,7 +38,7 @@ export function Abertura() {
   );
 
   return (
-    <header
+    <div
       id="abertura"
       ref={raiz}
       className="grid-editorial min-h-[100svh] content-start pb-10"
@@ -46,7 +46,7 @@ export function Abertura() {
       <Menu />
 
       <div className="col-span-4 mt-10 md:col-span-7 md:mt-16">
-        <p className="mb-4 text-xs uppercase tracking-widest">01</p>
+        <p aria-hidden className="mb-4 text-xs uppercase tracking-widest">01</p>
         <h1 data-anim="nome" className="titulo-principal">
           <span className="block">Nicole</span>{" "}
           <span className="block italic">Côrtes</span>
@@ -93,23 +93,23 @@ export function Abertura() {
         <nav aria-label="Contato rápido">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <a className="underline-offset-4 hover:text-vinho hover:underline" href={site.contato.whatsappLink}>
+              <a aria-label={`WhatsApp ${site.contato.whatsappExibicao}`} className="underline-offset-4 hover:text-vinho hover:underline" href={site.contato.whatsappLink}>
                 WhatsApp {site.contato.whatsappExibicao}
               </a>
             </li>
             <li>
-              <a className="underline-offset-4 hover:text-vinho hover:underline" href={site.contato.instagramLink}>
+              <a aria-label={`Instagram ${site.contato.instagramUsuario}`} className="underline-offset-4 hover:text-vinho hover:underline" href={site.contato.instagramLink}>
                 Instagram {site.contato.instagramUsuario}
               </a>
             </li>
             <li>
-              <a className="underline-offset-4 hover:text-vinho hover:underline" href={`mailto:${site.contato.email}`}>
+              <a aria-label={`E-mail ${site.contato.email}`} className="underline-offset-4 hover:text-vinho hover:underline" href={`mailto:${site.contato.email}`}>
                 {site.contato.email}
               </a>
             </li>
           </ul>
         </nav>
       </div>
-    </header>
+    </div>
   );
 }
