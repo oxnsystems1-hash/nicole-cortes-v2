@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cases } from "@/content/cases";
-import { site } from "@/content/site";
+import { mostrarPendentes, site } from "@/content/site";
 import { sobre } from "@/content/sobre";
 import { servicos } from "@/content/servicos";
-import { mostrarPendentes } from "@/content/site";
 
 export const metadata: Metadata = {
   title: `Resumo em texto | ${site.nome}`,

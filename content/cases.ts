@@ -84,7 +84,7 @@ export const cases: Case[] = [
     ano: "2026",
     rotulo: "Projeto acadêmico para cliente real: estratégia de conteúdo e posicionamento",
     papel:
-      "Participou de todas as etapas: planejamento, estratégia, criação e edição. Todos os vídeos do projeto foram feitos por ela.",
+      "Participei de todas as etapas: planejamento, estratégia, criação e edição. Todos os vídeos do projeto foram feitos por mim.",
     creditos: [],
     resumo:
       "Diagnóstico e estratégia de comunicação para uma pizzaria de fermentação natural.",
@@ -116,14 +116,14 @@ export const cases: Case[] = [
     ano: "2026",
     rotulo: "Projeto acadêmico (disciplina de tráfego pago)",
     papel:
-      "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
+      "Participei de todas as etapas: planejamento, estratégia, criação e edição.",
     creditos: [],
     resumo:
       "Plano de mídia paga de 30 dias para uma marca independente de ilustração e papelaria.",
     descricao: [
       "Planejamento de uma estratégia de mídia paga para a Capivarinha, marca brasileira independente de ilustração e papelaria criativa, de Porto Alegre. O foco não é criar identidade visual nem novas peças, e sim estruturar como os materiais que a marca já usa podem entrar em campanhas de anúncios.",
       "A campanha proposta destaca os bottons sortidos em uma ideia inspirada nos blind boxes, produtos surpresa que despertam curiosidade e incentivam a coleção, com divulgação em Instagram e TikTok.",
-      "Os investimentos são simulados: o material prevê um orçamento simulado de R$ 10.000,00 em 30 dias, dividido entre Meta Ads, TikTok Ads e Google Ads. Não há resultados reais de campanha.",
+      "Os investimentos são simulados: o material prevê um orçamento de R$ 10.000,00 em 30 dias, dividido entre Meta Ads, TikTok Ads e Google Ads. Não há resultados reais de campanha.",
     ],
     destaques: {
       titulo: "O que o projeto traz",
@@ -147,7 +147,7 @@ export const cases: Case[] = [
     titulo: "Otherside",
     ano: "2026",
     rotulo: "Projeto acadêmico em equipe",
-    papel: "Conversas com a marca e análise SWOT.",
+    papel: "Conversas com a marca e análise SWOT, dentro de um trabalho dividido entre a equipe.",
     creditos: [
       "João Lucas Peixoto",
       "Mariane Teles",
@@ -218,7 +218,7 @@ export const cases: Case[] = [
         "Fotografia de moda nunca foi só sobre roupa",
         "O Brasil tem identidade?",
         "Como acessar o nosso site",
-        "Artigo: Brasil, mercado de moda sem identidade?",
+        "Artigo: Brasil: mercado de moda sem identidade?",
       ],
     },
     midia: [],
@@ -234,7 +234,7 @@ export const cases: Case[] = [
     ano: "2026",
     rotulo: "Exercício acadêmico de anúncios",
     papel:
-      "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
+      "Participei de todas as etapas: planejamento, estratégia, criação e edição.",
     creditos: [],
     resumo: "Pôster de divulgação de show, em vermelho e bege.",
     descricao: [
@@ -254,7 +254,7 @@ export const cases: Case[] = [
     rotulo: "Ensaios fotográficos",
     criadoraUnica: false,
     papel:
-      "Fotografou os ensaios de moda, vela para todos, pijamas infantis e Brasília. No ensaio de Halloween, trabalho em conjunto: maquiagem e edição das fotos.",
+      "Fotografei os ensaios de moda, vela para todos, pijamas infantis e Brasília. No ensaio de Halloween, o trabalho foi em conjunto: fiz a maquiagem e a edição das fotos.",
     creditos: [],
     resumo:
       "Ensaios de moda, Halloween, projeto vela para todos, pijamas infantis e Brasília.",
