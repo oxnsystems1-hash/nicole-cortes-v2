@@ -3,8 +3,8 @@
 export const sobre = {
   titulo: "Sobre",
   paragrafos: [
-    "Cresci no meio de empreendedores. Meus pais têm negócio próprio, e por isso conheço por dentro as dificuldades e os desafios de quem constrói algo no mercado.",
-    "Minha família trabalha há muito tempo com confecção e moda, e foi daí que veio meu olhar para a moda. Sou modelo desde os 16 anos.",
+    "Nasci no meio de empreendedores. Meus pais são empreendedores, e por isso conheço por dentro as dificuldades e os desafios do mercado.",
+    "Minha família trabalha há muito tempo com confecção e moda. Sou modelo desde os 16 anos.",
     "Estudo Publicidade e Propaganda e me interesso por comunicação, criatividade, design e construção de marcas. Tenho experiências em criação de conteúdo, produção audiovisual e estratégias para redes sociais.",
     "Me move a curiosidade, a vontade de aprender e a possibilidade de transformar ideias em projetos com identidade, propósito e impacto.",
   ],

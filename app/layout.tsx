@@ -31,7 +31,7 @@ const jsonLd = {
   alternateName: site.nome,
   url: site.url,
   email: site.contato.email,
-  address: { "@type": "PostalAddress", addressLocality: "Brasília", addressRegion: "DF", addressCountry: "BR" },
+  homeLocation: { "@type": "Place", name: "Brasília, DF" },
   sameAs: [site.contato.instagramLink],
 };
 
