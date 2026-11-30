@@ -2,14 +2,16 @@ import type { Case } from "@/content/cases";
 
 type Nivel = "h1" | "h2" | "h3";
 
-// Título em dois tempos, como no Canva: a primeira palavra em script e o resto em serifa, levemente sobrepostos.
-// O texto lido por leitores de tela e robôs é o título inteiro ("Casa madá").
+// Título em dois tempos, como no Canva: uma palavra em script e a outra em serifa, levemente sobrepostas.
+// Por padrão o script vem primeiro ("Casa madá"); com `serifaPrimeiro`, a serifa vem antes ("Sobre Mim", "Portifólio Nicole Côrtes").
+// O texto lido por leitores de tela e robôs é o título inteiro.
 export function TituloDuplo({
   script,
   serifa,
   como: Tag = "h2",
   id,
   claro = false,
+  serifaPrimeiro = false,
   className = "",
 }: {
   script: string;
@@ -17,16 +19,23 @@ export function TituloDuplo({
   como?: Nivel;
   id?: string;
   claro?: boolean;
+  serifaPrimeiro?: boolean;
   className?: string;
 }) {
+  const cor = claro ? "text-off-white" : "text-bordo";
+  const noScript = (
+    <span className={`titulo-script block text-[1.3em] ${claro ? "!text-off-white" : ""} ${serifaPrimeiro ? "-mt-[0.3em] ml-[0.5em]" : ""}`}>
+      {script}
+    </span>
+  );
+  const naSerifa = (
+    <span className={`block font-titulo font-semibold ${cor} ${serifaPrimeiro ? "" : "-mt-[0.15em] ml-[0.5em]"}`}>
+      {serifa}
+    </span>
+  );
   return (
     <Tag id={id} className={`leading-none ${className}`}>
-      <span className={`titulo-script block text-[1.3em] ${claro ? "!text-off-white" : ""}`}>{script}</span>{" "}
-      <span
-        className={`-mt-[0.15em] ml-[0.5em] block font-titulo font-medium ${claro ? "text-off-white" : "text-bordo"}`}
-      >
-        {serifa}
-      </span>
+      {serifaPrimeiro ? naSerifa : noScript} {serifaPrimeiro ? noScript : naSerifa}
     </Tag>
   );
 }

@@ -58,6 +58,10 @@ export type Case = {
   titulo: string;
   /** Título em dois tempos como no Canva: [palavra em script, resto em serifa]. */
   tituloDuplo?: [string, string];
+  /** Textos do cartão do projeto, exatamente como estão no Canva da Nicole (nada reescrito). */
+  textoCanva?: string[];
+  /** "faixa": projeto de fotografia, com a fileira de fotos (como no Canva). Padrão: cartão de capa com setas. */
+  formato?: "cartao" | "faixa";
   /** Fora do portfólio da Nicole (ela tirou do Canva): não aparece na lista, no sitemap nem tem página. */
   oculto?: boolean;
   ano: string;
@@ -89,6 +93,8 @@ function caseDeEnsaio(
     rotulo: string;
     papel: string;
     tituloDuplo?: [string, string];
+    textoCanva?: string[];
+    formato?: "cartao" | "faixa";
     oculto?: boolean;
     resumo: (fotos: number) => string;
     descricao: string[];
@@ -104,6 +110,8 @@ function caseDeEnsaio(
     slug: d.slug,
     titulo: ensaio.titulo,
     tituloDuplo: d.tituloDuplo,
+    textoCanva: d.textoCanva,
+    formato: d.formato,
     oculto: d.oculto,
     ano: "2025 e 2026",
     rotulo: d.rotulo,
@@ -128,6 +136,7 @@ const todosOsCases: Case[] = [
     slug: "casa-mada",
     titulo: "Casa Madá",
     tituloDuplo: ["Casa", "madá"],
+    textoCanva: ["Projeto Acadêmico para cliente real", "Diagnóstico e estratégia de comunicação oara uma pizzaria de fermentação natural em taguatinga.", "Participei na criação dos conteúdos organicos, planejamento, criação e edição."],
     ano: "2026",
     rotulo: "Projeto acadêmico para cliente real",
     papel:
@@ -161,6 +170,7 @@ const todosOsCases: Case[] = [
     slug: "capivarinha",
     titulo: "Capivarinha",
     tituloDuplo: ["Estratégia", "capivarinha"],
+    textoCanva: ["Projeto Acadêmico diciplina de tráfego pago.", "Plano de mídia paga de 30 dias para uma marca independente de ilustração e papelaria.", "Participei do planejamento, estratégia, criação do projeto."],
     ano: "2026",
     rotulo: "Projeto acadêmico, disciplina de tráfego pago",
     papel:
@@ -194,6 +204,7 @@ const todosOsCases: Case[] = [
     slug: "otherside",
     titulo: "Otherside",
     tituloDuplo: ["Otherside", "estratégia de marca"],
+    textoCanva: ["Projeto Acadêmico em equipe.", "Brandbook de estratégia de marca de moda alternativa, feito em equipe de seis pessoas.", "Participei das pesquisa e reebranding da marca, analise de mercado e criação de posicionamento."],
     ano: "2026",
     rotulo: "Projeto acadêmico em equipe",
     papel: "Participei da pesquisa e do rebranding da marca, da análise de mercado e da criação do posicionamento, dentro de um trabalho dividido entre a equipe.",
@@ -243,6 +254,7 @@ const todosOsCases: Case[] = [
     slug: "revista-f-word",
     titulo: "Revista F-word",
     tituloDuplo: ["Revista", "F-WORD"],
+    textoCanva: ["Projeto Acadêmico e conteúdo editorial para @fwordbr", "Criação de marca e posts de moda e cultura para o instagram da revista, que levaram ao site com artigos completos.", "Participei criação da marca, e no design do instagram."],
     ano: "2026",
     rotulo: "Projeto acadêmico e conteúdo editorial para @fwordbr",
     papel:
@@ -302,6 +314,8 @@ const todosOsCases: Case[] = [
   caseDeEnsaio("moda", {
     slug: "fotografia-de-moda",
     tituloDuplo: ["Fotografia", "de moda"],
+    textoCanva: ["Projeto Acadêmico da matéria de Fotografia, o projeto tinha que ser desempenhado para que trabalhesse recursos basicos da fotografia como luzes e proporções."],
+    formato: "faixa",
     rotulo: "Projeto acadêmico da matéria de Fotografia",
     papel:
       "Fotografei e participei de todas as etapas: planejamento, criação e edição. A modelo é uma colega de trabalho, que autorizou o uso das imagens.",
@@ -315,6 +329,8 @@ const todosOsCases: Case[] = [
   caseDeEnsaio("halloween", {
     slug: "ensaio-de-halloween",
     tituloDuplo: ["Ensaio", "halloween"],
+    textoCanva: ["Projeto Acadêmico da matéria de Fotografia em grupo para desenvolver um ensaio com o tema halloween, que escolhemos o personagem Tate Langdon numa versão mais fashion."],
+    formato: "faixa",
     rotulo: "Projeto acadêmico da matéria de Fotografia, em grupo",
     papel: "Trabalho em conjunto: fiz a maquiagem e a edição das fotos.",
     resumo: () => "Ensaio em grupo com o tema Halloween, que escolheu o personagem Tate Langdon em uma versão mais fashion. Fiz a maquiagem e a edição das fotos.",
@@ -328,6 +344,8 @@ const todosOsCases: Case[] = [
   caseDeEnsaio("vela-para-todos", {
     slug: "projeto-vela-para-todos",
     tituloDuplo: ["Projeto", "vela para todos"],
+    textoCanva: ["Projeto Acadêmico da matéria de Fotografia que fotografei o projeto social \"vela para todos\", que incluia pessoas com deficiência no esporte."],
+    formato: "faixa",
     rotulo: "Projeto acadêmico da matéria de Fotografia",
     papel: "Fotografei e participei de todas as etapas: planejamento, criação e edição.",
     resumo: () => "Fotografei o projeto social “vela para todos”, que incluía pessoas com deficiência no esporte.",

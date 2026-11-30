@@ -16,6 +16,7 @@ export const site = {
     // LinkedIn e Behance: não informados.
   },
   menu: [
+    { rotulo: "Home", href: "#abertura" },
     { rotulo: "Sobre", href: "#sobre" },
     { rotulo: "Projetos", href: "#projetos" },
     { rotulo: "Especialidade", href: "#servicos" },

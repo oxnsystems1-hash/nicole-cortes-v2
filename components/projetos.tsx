@@ -1,13 +1,14 @@
-import Image from "next/image";
-import Link from "next/link";
-import { cases, capaDoCase, todasAsImagens } from "@/content/cases";
+import { cases, todasAsImagens } from "@/content/cases";
 import { Listras } from "./listras";
 import { Revelar } from "./revelar";
 import { FaixaTrabalho } from "./faixa-trabalho";
+import { CartaoSlides } from "./cartao-slides";
 import { TituloDuplo, partesDoTitulo } from "./titulo-duplo";
 
-// Seção Projetos como no Canva: faixa de abertura com listras e, para cada projeto, o cartão da capa
-// de um lado e o cartão com moldura bordô (título, tipo de trabalho e meu papel) do outro.
+// Seção Projetos exatamente como no Canva da Nicole:
+// - faixa de abertura "Projetos / Onde ideias ganham identidade, propósito e impacto.";
+// - projetos com cartão de capa (setinha que passa os slides) à esquerda e cartão com moldura à direita;
+// - projetos de fotografia: título e texto no topo e a fileira de fotos embaixo.
 export function Projetos() {
   return (
     <section id="projetos" aria-labelledby="projetos-titulo" className="relative">
@@ -17,7 +18,7 @@ export function Projetos() {
           <h2 id="projetos-titulo" className="titulo-script text-[clamp(4rem,14vw,8.5rem)] leading-none">
             Projetos
           </h2>
-          <p className="mx-auto mt-4 max-w-xl font-titulo text-xl md:text-3xl">
+          <p className="mx-auto mt-4 max-w-xl font-titulo text-xl font-medium md:text-3xl">
             Onde ideias ganham identidade, propósito e impacto.
           </p>
         </div>
@@ -25,79 +26,56 @@ export function Projetos() {
       <Listras altura="clamp(3rem, 9vh, 6rem)" />
 
       <ol>
-        {cases.map((c, i) => {
+        {cases.map((c) => {
           const [script, serifa] = partesDoTitulo(c);
-          const capa = capaDoCase(c);
-          const invertido = i % 2 === 1;
+          const textos = c.textoCanva ?? [c.rotulo, c.resumo, c.papel];
+          const imagens = todasAsImagens(c);
+          const titulo = (
+            <TituloDuplo
+              como="h3"
+              script={script}
+              serifa={serifa}
+              className="text-[clamp(2.25rem,6vw,4.5rem)]"
+            />
+          );
+          const corpo = (
+            <div className="mt-6 space-y-4 max-w-md">
+              {textos.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
+          );
+
+          if (c.formato === "faixa") {
+            return (
+              <li key={c.slug}>
+                <Revelar className="grid-editorial items-start gap-y-6 py-12 md:py-20">
+                  <div className="col-span-4 md:col-span-5">{titulo}</div>
+                  <div className="col-span-4 md:col-span-6 md:col-start-7 [&>div]:mt-0">{corpo}</div>
+                  <FaixaTrabalho titulo={c.titulo} midia={imagens} />
+                </Revelar>
+                <Listras altura="clamp(1rem, 3vh, 1.75rem)" />
+              </li>
+            );
+          }
           return (
-            <li key={c.slug} className="border-b-0">
-              <Revelar className="grid-editorial items-center gap-y-8 py-12 md:py-20">
-                {capa && (
-                  <Link
-                    href={`/projetos/${c.slug}`}
-                    tabIndex={-1}
-                    aria-hidden
-                    className={`col-span-4 block md:col-span-6 ${invertido ? "md:col-start-7 md:row-start-1" : "md:col-start-1"}`}
-                  >
-                    <div className="relative rounded-[2rem] bg-areia p-3 md:p-4">
-                      <div
-                        className="relative mx-auto max-h-[480px] overflow-hidden rounded-2xl"
-                        style={{
-                          aspectRatio: `${capa.largura} / ${capa.altura}`,
-                          maxWidth: `${Math.round(480 * (capa.largura / capa.altura))}px`,
-                        }}
-                      >
-                        <Image
-                          src={capa.src}
-                          alt=""
-                          fill
-                          sizes="(min-width: 768px) 45vw, 90vw"
-                          className="object-cover transition-transform duration-500 motion-safe:hover:scale-[1.03]"
-                        />
-                      </div>
-                      <span
-                        aria-hidden
-                        className="absolute right-5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-bordo bg-off-white text-bordo"
-                      >
-                        →
-                      </span>
-                    </div>
-                  </Link>
-                )}
-                <div
-                  className={`moldura col-span-4 p-8 md:p-12 ${capa ? "md:col-span-6" : "md:col-span-8 md:col-start-3"} ${invertido ? "md:col-start-1 md:row-start-1" : "md:col-start-7"}`}
-                >
-                  <Link href={`/projetos/${c.slug}`} className="block underline-offset-8 hover:underline">
-                    <TituloDuplo
-                      como="h3"
-                      script={script}
-                      serifa={serifa}
-                      className="text-[clamp(2.25rem,6vw,4.25rem)]"
+            <li key={c.slug}>
+              <Revelar className="listras-fundo">
+                <div className="grid-editorial items-center gap-y-8 py-12 md:py-20">
+                  <div className="col-span-4 md:col-span-6">
+                    <CartaoSlides
+                      titulo={c.titulo}
+                      href={`/projetos/${c.slug}`}
+                      midia={imagens}
+                      videos={c.videos}
                     />
-                  </Link>
-                  <p className="mt-6 text-xs uppercase tracking-widest">{c.rotulo}</p>
-                  <p className="mt-4 max-w-md">{c.resumo}</p>
-                  <p className="mt-4 max-w-md">
-                    <span className="sr-only">Meu papel: </span>
-                    {c.papel}
-                  </p>
-                  <Link
-                    href={`/projetos/${c.slug}`}
-                    className="mt-6 inline-block py-2 text-sm underline underline-offset-4 hover:text-vinho"
-                  >
-                    Ver o projeto {c.titulo}
-                  </Link>
+                  </div>
+                  <div className="moldura col-span-4 p-8 md:col-span-5 md:col-start-8 md:p-12">
+                    {titulo}
+                    {corpo}
+                  </div>
                 </div>
-                {(todasAsImagens(c).length > 1 || (c.videos?.length ?? 0) > 0) && (
-                  <FaixaTrabalho
-                    titulo={c.titulo}
-                    midia={todasAsImagens(c)}
-                    videos={c.videos}
-                    ampliar={(c.ensaios ?? []).some((e) => e.ampliar)}
-                  />
-                )}
               </Revelar>
-              <Listras altura="clamp(1rem, 3vh, 1.75rem)" />
             </li>
           );
         })}

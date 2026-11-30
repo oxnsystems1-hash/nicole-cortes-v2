@@ -31,23 +31,13 @@ export function Servicos() {
         <Revelar className="col-span-4 md:col-span-5">
           <h2 id="servicos-titulo" className="leading-none">
             <span className="block font-script text-[clamp(3rem,9vw,5.5rem)]">Especialidade</span>{" "}
-            <span className="block font-titulo text-2xl font-medium md:text-4xl">
+            <span className="block font-titulo text-2xl font-semibold md:text-4xl">
               o que posso criar para você.
             </span>
           </h2>
         </Revelar>
         <p className="col-span-4 max-w-xl md:col-span-6 md:col-start-7">{servicos.paraQuem}</p>
       </div>
-      <ul className="grid-editorial gap-y-3 pb-14 md:pb-20">
-        {servicos.itens.map((item) => (
-          <li
-            key={item}
-            className="col-span-4 border-t border-off-white/40 pt-3 font-titulo text-xl md:col-span-6 md:text-2xl"
-          >
-            {item}
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

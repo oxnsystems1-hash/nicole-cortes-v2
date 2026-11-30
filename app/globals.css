@@ -8,13 +8,15 @@
   --color-bordo: #931f23;
   --color-areia: #ecd9c8;
   --color-vinho: #931f23;
-  --font-titulo: var(--font-bodoni), Georgia, serif;
+  --font-titulo: var(--font-playfair), Georgia, serif;
   --font-script: var(--font-pinyon), "Brush Script MT", cursive;
-  --font-texto: var(--font-manrope), system-ui, sans-serif;
+  --font-texto: var(--font-montserrat), system-ui, sans-serif;
 }
 
 html { background: var(--color-off-white); color: var(--color-carvao); }
-body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.6; }
+/* Tipografia do Canva: título em Didone (tracking -0,05em), script, texto em sans geométrica (tracking -0,027em). */
+body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.5; letter-spacing: -0.027em; }
+.font-titulo { letter-spacing: -0.05em; }
 
 @media (min-width: 768px) { body { font-size: 1.0625rem; } }
 
@@ -61,6 +63,12 @@ body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.6; }
   filter: url(#carimbo);
 }
 .listras-inv {
+  background: repeating-linear-gradient(90deg, var(--color-off-white) 0 var(--w), var(--color-bordo) var(--w) calc(var(--w) * 2));
+}
+
+/* Fundo de listras de tela cheia (slides de projeto do Canva), sem o filtro de carimbo para não pesar. */
+.listras-fundo {
+  --w: clamp(1.1rem, 3.4vw, 2.6rem);
   background: repeating-linear-gradient(90deg, var(--color-off-white) 0 var(--w), var(--color-bordo) var(--w) calc(var(--w) * 2));
 }
 

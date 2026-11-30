@@ -9,9 +9,9 @@ import { mostrarPendentes, site } from "@/content/site";
 import { fotosSobre, sobre } from "@/content/sobre";
 
 const contatos = [
-  { rotulo: "Número", texto: site.contato.whatsappExibicao, href: site.contato.whatsappLink, nome: "WhatsApp" },
+  { rotulo: "número", texto: site.contato.whatsappExibicao, href: site.contato.whatsappLink, nome: "WhatsApp" },
   { rotulo: "Instagram", texto: site.contato.instagramUsuario, href: site.contato.instagramLink, nome: "Instagram" },
-  { rotulo: "E-mail", texto: site.contato.email, href: `mailto:${site.contato.email}`, nome: "E-mail" },
+  { rotulo: "Email", texto: site.contato.email, href: `mailto:${site.contato.email}`, nome: "E-mail" },
 ];
 
 export default function Home() {
@@ -27,14 +27,15 @@ export default function Home() {
           <div className="grid-editorial items-center gap-y-10 py-14 md:py-24">
             <Revelar className="col-span-4 md:col-span-7">
               <TituloDuplo
-                script="Sobre"
-                serifa="Mim"
+                script="Mim"
+                serifa="Sobre"
+                serifaPrimeiro
                 id="sobre-titulo"
                 className="text-[clamp(3rem,9vw,6rem)]"
               />
-              <div className="mt-8 max-w-2xl space-y-5">
+              <div className="mt-8 max-w-2xl space-y-3">
                 {sobre.paragrafos.map((p) => (
-                  <p key={p}>{p}</p>
+                  <p key={p} className="indent-8">{p}</p>
                 ))}
                 {mostrarPendentes && (
                   <p className="border-t border-areia pt-4 text-sm">{sobre.pendente}</p>
@@ -70,7 +71,7 @@ export default function Home() {
             <Revelar className="col-span-full">
               <h2 id="contato-titulo" className="leading-none">
                 <span className="block font-script text-[clamp(3.5rem,13vw,8rem)]">Obrigada!</span>{" "}
-                <span className="mt-3 block font-titulo text-2xl font-medium md:mt-5 md:text-5xl">
+                <span className="mt-3 block font-titulo text-2xl font-semibold md:mt-5 md:text-5xl">
                   Vamos criar algo memorável.
                 </span>
               </h2>
@@ -78,7 +79,7 @@ export default function Home() {
             <ul className="col-span-full mt-12 grid gap-8 text-left md:mx-auto md:max-w-4xl md:grid-cols-3">
               {contatos.map((c) => (
                 <li key={c.rotulo}>
-                  <p className="text-xs uppercase tracking-widest">{c.rotulo}:</p>
+                  <p>{c.rotulo}:</p>
                   <a
                     href={c.href}
                     aria-label={`${c.nome} ${c.texto}`}
@@ -94,20 +95,6 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="grid-editorial pb-24 pt-8 text-sm">
-        <p className="col-span-4 md:col-span-6">
-          © 2026 {site.nomeCompleto}. {site.cidade}.
-        </p>
-        <ul className="col-span-4 mt-3 flex flex-wrap gap-x-6 gap-y-2 md:col-span-6 md:mt-0 md:justify-end">
-          {contatos.map((c) => (
-            <li key={c.rotulo}>
-              <a className="underline-offset-4 hover:text-vinho hover:underline" href={c.href}>
-                {c.nome}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </footer>
     </>
   );
 }

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Manrope, Pinyon_Script } from "next/font/google";
+import { Montserrat, Pinyon_Script, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { servicos } from "@/content/servicos";
 import { LenisProvider } from "@/components/lenis-provider";
 import { WhatsappFixo } from "@/components/whatsapp-fixo";
 
-const bodoni = Bodoni_Moda({
+const playfair = Playfair_Display({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-bodoni",
+  variable: "--font-playfair",
   display: "swap",
 });
 const pinyon = Pinyon_Script({
@@ -18,9 +19,9 @@ const pinyon = Pinyon_Script({
   variable: "--font-pinyon",
   display: "swap",
 });
-const manrope = Manrope({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -51,7 +52,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${bodoni.variable} ${manrope.variable} ${pinyon.variable}`}>
+    <html lang="pt-BR" className={`${playfair.variable} ${montserrat.variable} ${pinyon.variable}`}>
       <body>
         <a
           href="#conteudo"
