@@ -53,3 +53,6 @@ CLAUDE.local.md
 # material recebido (fora do git)
 /entrada/
 .mcp.local.json
+
+# Playwright MCP (capturas e snapshots temporários)
+.playwright-mcp/
