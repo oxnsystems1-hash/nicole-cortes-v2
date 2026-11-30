@@ -317,7 +317,9 @@ export const cases: Case[] = [
     descricao: [
       "Série de fotos do projeto vela para todos, fotografada por Nicole, que participou de todas as etapas: planejamento, criação e edição.",
     ],
-    pendencias: ["Vídeo do projeto (Nicole é a autora): versão leve para publicar."],
+    pendencias: [
+      "Vídeo do projeto vela para todos: a Nicole o filmou e o fez (confirmado), mas o arquivo não está na pasta do Drive (só as 10 fotos). Enviar o vídeo para publicar, com a menção ao vídeo no papel.",
+    ],
   }),
   caseDeEnsaio("pijamas-infantis", {
     slug: "pijamas-infantis",
