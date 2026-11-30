@@ -147,10 +147,10 @@ export const cases: Case[] = [
   {
     slug: "revista-f-word",
     titulo: "Revista F-word",
-    ano: "PENDENTE",
+    ano: "2026",
     rotulo: "Conteúdo editorial para Instagram (@FWORDBR)",
     papel:
-      "Autora de um artigo publicado e criadora de todos os posts que foram publicados.",
+      "Autora do artigo “Brasil: mercado de moda sem identidade?”, publicado, e criadora de todos os posts que foram publicados.",
     autores: ["Bianca Mei", "Luke Xavier"],
     criadoraUnica: false,
     creditos: [
@@ -174,17 +174,17 @@ export const cases: Case[] = [
     },
     midia: [],
     pendencias: [
-      "Confirmar qual artigo é o dela.",
-      "Autoria dos posts “Brasil: mercado de moda sem identidade?” e “A moda como instrumento de transição” (versão com crédito de Duda Lucena).",
-      "Enviar os posts em imagem (PDFs de 3 a 8 MB).",
-      "Ano.",
+      "Os créditos de texto dos posts seguem como aparecem neles (Bianca Mei, Luke Xavier). A Nicole informou que todos os posts são de autoria dela (criação). Confirmar com ela como creditar os textos de terceiros.",
+      "Existe uma versão de “A moda como instrumento de transição” com crédito de Duda Lucena: decidir se entra.",
+      "O artigo da Nicole está em um documento no Drive: conferir o texto e o link de publicação antes de citar.",
+      "Posts em imagem: PDFs estão no Drive, mas a sessão não baixa arquivos do Drive.",
     ],
   },
   {
     slug: "poster-de-show",
     titulo: "Pôster de show",
-    ano: "PENDENTE",
-    rotulo: "Peça gráfica de divulgação",
+    ano: "2026",
+    rotulo: "Exercício acadêmico de anúncios",
     papel:
       "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
     creditos: [],
@@ -195,19 +195,18 @@ export const cases: Case[] = [
     destaques: { titulo: "Peça", itens: ["Pôster de show em vermelho e bege"] },
     midia: [],
     pendencias: [
-      "Confirmar se foi exercício ou encomenda, e se partiu de um modelo pronto (o arquivo se chama Red and Beige Bold Simple Music Concert Poster).",
-      "Pôster em imagem (PDF de 3 MB).",
-      "Ano.",
+      "Confirmar se partiu de um modelo pronto (o arquivo se chama Red and Beige Bold Simple Music Concert Poster).",
+      "Pôster em imagem: PDF está no Drive, mas a sessão não baixa arquivos do Drive.",
     ],
   },
   {
     slug: "fotografia",
     titulo: "Fotografia",
-    ano: "PENDENTE",
+    ano: "2025 e 2026",
     rotulo: "Ensaios fotográficos",
     criadoraUnica: false,
     papel:
-      "Nos ensaios de moda, fotografou. No ensaio de Halloween, trabalho em conjunto: maquiagem e edição das fotos. Nos demais, participou de todas as etapas.",
+      "Fotografou os ensaios de moda, vela para todos, pijamas infantis e Brasília. No ensaio de Halloween, trabalho em conjunto: maquiagem e edição das fotos.",
     creditos: [],
     resumo:
       "Ensaios de moda, Halloween, projeto vela para todos, pijamas infantis e Brasília.",
@@ -227,11 +226,9 @@ export const cases: Case[] = [
     },
     midia: [],
     pendencias: [
-      "Escolher as fotos de cada ensaio e enviar (JPG).",
-      "Confirmar quem fotografou vela para todos, pijamas infantis e Brasília.",
-      "Guardar por escrito as autorizações de imagem (fora do git) antes de publicar as fotos: modelo colega, criança dos pijamas infantis (irmã da Nicole) e demais pessoas.",
-      "Vídeo do projeto vela para todos: enviar versão leve.",
-      "Ano.",
+      "Autorizações de imagem existem (Brenno, 2026-11-30): guardar por escrito, fora do git.",
+      "Fotos já selecionadas no Drive (pasta FOTOGRAFIA): a sessão não baixa arquivos do Drive. Enviar por aqui ou liberar o acesso.",
+      "Vídeo do projeto vela para todos: versão leve.",
     ],
   },
 ];

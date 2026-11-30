@@ -25,24 +25,23 @@ Itens marcados **CONFIRMAR** dependem da Nicole.
 - CONFIRMAR: ano.
 
 ## Revista F-word
-- ENVIAR: os posts em imagem (PDFs de 3 a 8 MB).
-- CONFIRMAR: qual artigo é o dela.
-- CONFIRMAR: autoria dos posts "Brasil: mercado de moda sem identidade?" e da versão de "A moda como instrumento de transição" com crédito de Duda Lucena. Hoje só creditamos Bianca Mei e Luke Xavier, como aparecem nos posts; o post com crédito de Duda Lucena ainda não entrou.
-- CONFIRMAR: ano.
+- Confirmado (Nicole, via Brenno): o artigo dela é "Brasil: mercado de moda sem identidade?" (há um documento no Drive); todos os posts são de autoria dela; ano 2026. Já está no site.
+- Os PDFs dos posts e o documento do artigo estão no Drive, mas a sessão não baixa arquivos do Drive (ver "Gerais").
+- CONFIRMAR: como creditar os textos de terceiros que aparecem nos posts (Bianca Mei, Luke Xavier) e se a versão com crédito de Duda Lucena entra.
 
 ## Pôster de show
-- ENVIAR: o pôster em imagem (PDF de 3 MB).
-- CONFIRMAR: foi exercício ou encomenda? Partiu de um modelo pronto? (o arquivo se chama "Red and Beige Bold Simple Music Concert Poster")
-- CONFIRMAR: ano.
+- Confirmado (Nicole, via Brenno): exercício de anúncios na faculdade; ano 2026. Já está no site como "Exercício acadêmico de anúncios".
+- O PDF está no Drive (acesso bloqueado, ver "Gerais").
+- CONFIRMAR: se partiu de um modelo pronto.
 
 ## Fotografia
-- ENVIAR: as fotos escolhidas de cada ensaio (moda, Halloween, vela para todos, pijamas infantis, Brasília), em JPG.
+- Confirmado (Nicole, via Brenno): Nicole fotografou vela para todos, pijamas infantis e Brasília; Halloween segue como maquiagem e edição; autorizações de imagem de todas as pessoas existem; ano 2025 e 2026. Já está no site.
+- As fotos já estão selecionadas no Drive (pasta FOTOGRAFIA); a sessão não baixa arquivos do Drive (ver "Gerais").
 - ENVIAR: vídeo do projeto vela para todos, versão leve.
-- CONFIRMAR: quem fotografou vela para todos, pijamas infantis e Brasília.
-- PENDENTE: guardar por escrito (fora do git) as autorizações de imagem da modelo colega, da irmã e das demais pessoas, antes de publicar as fotos.
-- CONFIRMAR: ano.
+- GUARDAR por escrito, fora do git, as autorizações de imagem.
 
 ## Gerais
 - Foto principal da Abertura: já está no site (foto original em círculo).
 - Domínio: definir e configurar `NEXT_PUBLIC_SITE_URL` na Vercel. Até lá, sitemap e dados estruturados apontam para `localhost`.
 - Aprovação final do texto "Sobre" pela Nicole.
+- Acesso ao Drive: o ambiente da sessão bloqueia drive.google.com. O conector lê o texto dos PDFs, mas não entrega fotos nem PDFs inteiros. Opções: liberar o acesso de rede (se a pasta estiver com link público) ou enviar as imagens aqui no chat.
