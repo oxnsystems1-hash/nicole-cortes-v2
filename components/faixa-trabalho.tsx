@@ -11,11 +11,16 @@ export function FaixaTrabalho({
   titulo,
   midia,
   ampliar = false,
+  escuro = false,
 }: {
   titulo: string;
   midia: Midia[];
   ampliar?: boolean;
+  escuro?: boolean;
 }) {
+  const botao = escuro
+    ? "border-off-white hover:bg-off-white hover:text-carvao disabled:hover:bg-transparent disabled:hover:text-off-white"
+    : "border-carvao hover:bg-carvao hover:text-off-white disabled:hover:bg-transparent disabled:hover:text-carvao";
   const faixa = useRef<HTMLDivElement>(null);
   const [inicio, setInicio] = useState(true);
   const [fim, setFim] = useState(false);
@@ -69,7 +74,7 @@ export function FaixaTrabalho({
             aria-label={`Imagem anterior de ${titulo}`}
             onClick={() => mover(-1)}
             disabled={inicio}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-carvao text-lg hover:bg-carvao hover:text-off-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-carvao"
+            className={`flex h-11 w-11 items-center justify-center rounded-full border text-lg disabled:opacity-30 ${botao}`}
           >
             <span aria-hidden>←</span>
           </button>
@@ -78,7 +83,7 @@ export function FaixaTrabalho({
             aria-label={`Próxima imagem de ${titulo}`}
             onClick={() => mover(1)}
             disabled={fim}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-carvao text-lg hover:bg-carvao hover:text-off-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-carvao"
+            className={`flex h-11 w-11 items-center justify-center rounded-full border text-lg disabled:opacity-30 ${botao}`}
           >
             <span aria-hidden>→</span>
           </button>
@@ -108,7 +113,7 @@ export function FaixaTrabalho({
             return (
               <li
                 key={m.src}
-                className="relative h-[240px] shrink-0 snap-start overflow-hidden bg-areia md:h-[340px]"
+                className="relative h-[240px] shrink-0 snap-start overflow-hidden bg-off-white/10 md:h-[340px]"
                 style={{ aspectRatio: `${m.largura} / ${m.altura}` }}
               >
                 {ampliar ? (

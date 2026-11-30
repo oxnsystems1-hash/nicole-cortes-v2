@@ -5,6 +5,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { site } from "@/content/site";
+import { capitulos } from "@/content/historia";
+import { NumeroCirculo } from "./numero-circulo";
 import { Menu } from "./menu";
 import { Selo } from "./selo";
 
@@ -41,12 +43,22 @@ export function Abertura() {
     <div
       id="abertura"
       ref={raiz}
-      className="grid-editorial min-h-[100svh] content-start pb-10"
+      className="relative grid-editorial min-h-[100svh] content-start pb-10"
     >
       <Menu />
+      <span
+        data-no
+        aria-hidden
+        className="absolute left-[10px] top-[7.7rem] z-10 -ml-1.5 h-3 w-3 rounded-full bg-vinho ring-4 ring-off-white md:left-[3%] md:top-[9.7rem]"
+      />
 
       <div className="col-span-4 mt-10 md:col-span-7 md:mt-16">
-        <p aria-hidden className="mb-4 text-xs uppercase tracking-widest">01</p>
+        <div className="mb-4 flex items-center gap-3">
+          <NumeroCirculo n={capitulos.abertura.n} />
+          <p className="text-xs uppercase tracking-widest">
+            Capítulo {capitulos.abertura.n} · {capitulos.abertura.titulo}
+          </p>
+        </div>
         <h1 data-anim="nome" className="titulo-principal">
           <span className="block">Nicole</span>{" "}
           <span className="block italic">Côrtes</span>
@@ -89,7 +101,9 @@ export function Abertura() {
 
       <div data-anim="linha" className="col-span-full mt-10 h-px bg-areia md:mt-16" />
       <div className="col-span-full flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 pt-3 text-sm">
-        <p className="text-xs uppercase tracking-widest">Role para continuar</p>
+        <p className="text-xs uppercase tracking-widest">
+          Role para continuar <span aria-hidden>↓</span> {capitulos.abertura.ponte}
+        </p>
         <nav aria-label="Contato rápido">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>

@@ -5,6 +5,7 @@ import { cases, pegarCase } from "@/content/cases";
 import { site } from "@/content/site";
 import { GaleriaEnsaio } from "@/components/galeria-ensaio";
 import { VideosProjeto } from "@/components/videos-projeto";
+import { ProximoProjeto } from "@/components/proximo-projeto";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -131,7 +132,9 @@ export default async function PaginaProjeto({
         </div>
       )}
 
-      <div className="grid-editorial pb-40 pt-24">
+      <ProximoProjeto slug={c.slug} />
+
+      <div className="grid-editorial pb-32 pt-8">
         <Link
           href="/#projetos"
           className="col-span-full text-sm underline underline-offset-4 hover:text-vinho"

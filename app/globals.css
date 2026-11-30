@@ -50,3 +50,6 @@ body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.6; }
 }
 
 :focus-visible { outline: 2px solid var(--color-vinho); outline-offset: 3px; }
+
+/* Seções escuras (carvão): o foco precisa de contraste claro. */
+.secao-escura :focus-visible { outline-color: var(--color-off-white); }

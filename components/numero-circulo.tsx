@@ -1,9 +1,19 @@
-// Numeração editorial dentro de um círculo vinho (elementos de identidade da direção de arte).
-export function NumeroCirculo({ n, className = "" }: { n: string; className?: string }) {
+// Numeração editorial dentro de um círculo (elementos de identidade da direção de arte).
+export function NumeroCirculo({
+  n,
+  escuro = false,
+  className = "",
+}: {
+  n: string;
+  escuro?: boolean;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-vinho text-xs tracking-widest text-vinho ${className}`}
+      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border text-xs tracking-widest ${
+        escuro ? "border-areia text-areia" : "border-vinho text-vinho"
+      } ${className}`}
     >
       {n}
     </span>

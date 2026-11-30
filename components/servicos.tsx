@@ -1,13 +1,20 @@
 import { servicos } from "@/content/servicos";
+import { capitulos } from "@/content/historia";
+import { Capitulo, Ponte } from "./capitulo";
 import { Revelar } from "./revelar";
 
 export function Servicos() {
   return (
-    <section id="servicos" aria-labelledby="servicos-titulo" className="py-24 md:py-40">
+    <section id="servicos" aria-labelledby="servicos-titulo" className="relative py-24 md:py-40">
       <div className="grid-editorial">
-        <h2 id="servicos-titulo" className="titulo-secao col-span-4 md:col-span-5">
-          {servicos.titulo}
-        </h2>
+        <div className="col-span-4 md:col-span-5">
+          <Capitulo
+            n={capitulos.servicos.n}
+            titulo={capitulos.servicos.titulo}
+            h2={servicos.titulo}
+            h2Id="servicos-titulo"
+          />
+        </div>
         <p className="col-span-4 mt-6 max-w-md md:col-span-5 md:col-start-8 md:mt-0">
           {servicos.paraQuem}
         </p>
@@ -27,6 +34,7 @@ export function Servicos() {
           </li>
         ))}
       </ol>
+      <Ponte texto={capitulos.servicos.ponte} />
     </section>
   );
 }

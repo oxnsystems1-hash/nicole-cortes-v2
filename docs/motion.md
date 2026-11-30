@@ -26,3 +26,12 @@ Princípio: movimento rápido, delicado e funcional. Não compete com imagem nem
 - Carregar GSAP e ScrollTrigger só onde há animação.
 - Uma ideia por tela; nada anima tudo ao mesmo tempo.
 - Vídeos com poster, `preload="none"`, sem autoplay com som.
+
+## Storytelling (atualização 2026-11-30)
+O site é contado em cinco capítulos ligados por um "fio vinho": 01 Olá, 02 De onde venho, 03 O que já criei, 04 O que posso criar, 05 Vamos conversar. Os títulos e as frases-ponte ficam em `content/historia.ts` (rascunho, a Nicole aprova).
+- **Fio** (`components/fio.tsx`): linha fina que se desenha com a rolagem (`scaleY`, `scrub`) e nós que aparecem em cada capítulo (`scale` e `opacity`). ScrollTrigger carregado sob demanda.
+- **Capítulo** (`components/capitulo.tsx`): nó, número em círculo, "Capítulo N · título" e o h2. **Ponte**: frase que liga ao capítulo seguinte.
+- **Ritmo de fundo:** Projetos em carvão (slides escuros alternados, como na referência), o resto em off-white.
+- **Sobre:** retrato fixo (`position: sticky`, CSS) enquanto o texto rola.
+- **Projetos:** faixa manual de slides com botões anterior e próximo (sem rolagem automática); página de cada projeto termina com "Próximo projeto".
+- **Reduced motion:** fio inteiro e parado, tudo visível, sem Lenis.

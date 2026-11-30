@@ -1,16 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cases, capaDoCase, todasAsImagens } from "@/content/cases";
+import { capitulos } from "@/content/historia";
+import { Capitulo, Ponte } from "./capitulo";
 import { Revelar } from "./revelar";
 import { FaixaTrabalho } from "./faixa-trabalho";
 
 export function Projetos() {
   return (
-    <section id="projetos" aria-labelledby="projetos-titulo" className="py-24 md:py-40">
+    <section
+      id="projetos"
+      aria-labelledby="projetos-titulo"
+      className="secao-escura relative bg-carvao py-24 text-off-white md:py-40"
+    >
       <div className="grid-editorial">
-        <h2 id="projetos-titulo" className="titulo-secao col-span-4 md:col-span-5">
-          Projetos
-        </h2>
+        <div className="col-span-4 md:col-span-5">
+          <Capitulo
+            n={capitulos.projetos.n}
+            titulo={capitulos.projetos.titulo}
+            h2="Projetos"
+            h2Id="projetos-titulo"
+            escuro
+          />
+        </div>
         <p className="col-span-4 mt-6 text-sm md:col-span-5 md:col-start-8 md:mt-0">
           Cada projeto traz o tipo de trabalho e o papel que tive.
         </p>
@@ -18,11 +30,11 @@ export function Projetos() {
 
       <ol className="mt-12 md:mt-20">
         {cases.map((c, i) => (
-          <li key={c.slug} className="border-t border-areia last:border-b">
+          <li key={c.slug} className="border-t border-off-white/25 last:border-b">
             <Revelar className="grid-editorial items-start py-8 md:py-12">
               <span
                 aria-hidden
-                className="col-span-4 font-titulo text-4xl text-vinho md:col-span-2 md:text-6xl"
+                className="col-span-4 font-titulo text-4xl text-areia md:col-span-2 md:text-6xl"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -54,7 +66,7 @@ export function Projetos() {
                     className="col-span-4 mt-6 block md:col-span-4 md:mt-0"
                   >
                     <div
-                      className="relative mx-auto max-h-[520px] overflow-hidden bg-areia"
+                      className="relative mx-auto max-h-[520px] overflow-hidden bg-off-white/10"
                       style={{ aspectRatio: `${capa.largura} / ${capa.altura}`, maxWidth: `${Math.round(520 * (capa.largura / capa.altura))}px` }}
                     >
                       <Image
@@ -73,12 +85,14 @@ export function Projetos() {
                   titulo={c.titulo}
                   midia={todasAsImagens(c)}
                   ampliar={(c.ensaios ?? []).some((e) => e.ampliar)}
+                  escuro
                 />
               )}
             </Revelar>
           </li>
         ))}
       </ol>
+      <Ponte texto={capitulos.projetos.ponte} escuro />
     </section>
   );
 }
