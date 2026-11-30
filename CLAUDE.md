@@ -23,6 +23,8 @@
 - Nunca inventar clientes, prêmios, números ou depoimentos. Faltou dado: espaço reservado marcado PENDENTE.
 - Todo case rotulado como é (acadêmico, em equipe, simulado). Só os papéis que a Nicole informou.
 - Sem rótulo de cargo no topo ("publicitária", "freelancer", "estudante"). Não publicar a idade.
+- Legível por IAs e robôs de triagem: todo conteúdo (sobre, cases, serviços, contato) existe como texto real no HTML renderizado no servidor, mesmo com animação desligada. Nada de texto só em imagem, canvas ou revelado apenas por JS. Um `h1` por página, títulos em ordem, links com texto claro, `alt` descritivo.
+- Dados estruturados (JSON-LD `Person` e `CreativeWork` por case) só com fatos de `docs/contexto.md`: sem idade, sem cargo inventado, sem números. Também `sitemap.xml`, `robots.txt` liberando os rastreadores de IA, `llms.txt` público e uma página `/sobre-em-texto` simples, sem efeitos, com o resumo e os cases.
 - Não copiar logos, textos ou marcas das referências. Só usar imagens com autorização registrada.
 - Não ler nem editar `.env*`, `private/`. `assets-originais/` e `entrada/` não vão ao git.
 - Nunca `bypassPermissions`. Nunca gravar token em arquivo versionado.
