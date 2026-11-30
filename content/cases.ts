@@ -282,6 +282,11 @@ export const cases: Case[] = [
   },
 ];
 
+/** Todas as imagens do case, na ordem (usado na faixa de visualização da lista de projetos). */
+export function todasAsImagens(c: Case): Midia[] {
+  return [...c.midia, ...(c.ensaios ?? []).flatMap((e) => e.midia)];
+}
+
 /** Primeira imagem do case (capa na lista de projetos). */
 export function capaDoCase(c: Case): Midia | undefined {
   return c.midia[0] ?? c.ensaios?.[0]?.midia[0];

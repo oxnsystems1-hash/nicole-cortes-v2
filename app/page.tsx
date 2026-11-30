@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Abertura } from "@/components/abertura";
 import { Projetos } from "@/components/projetos";
 import { Servicos } from "@/components/servicos";
-import { GaleriaEnsaio } from "@/components/galeria-ensaio";
 import { NumeroCirculo } from "@/components/numero-circulo";
 import { Revelar } from "@/components/revelar";
 import { convite, mostrarPendentes, site } from "@/content/site";
@@ -62,9 +61,6 @@ export default function Home() {
                 )}
               </div>
             </div>
-          </div>
-          <div className="grid-editorial mt-20 md:mt-28">
-            <GaleriaEnsaio ensaio={fotosSobre} />
           </div>
         </section>
 

@@ -30,8 +30,8 @@ export const site = {
   },
 } as const;
 
-// Avisos PENDENTE visíveis na página. Preview mostra; produção define NEXT_PUBLIC_MOSTRAR_PENDENTES=0.
-export const mostrarPendentes = process.env.NEXT_PUBLIC_MOSTRAR_PENDENTES !== "0";
+// Avisos PENDENTE visíveis na página. Ficam escondidos por padrão; defina NEXT_PUBLIC_MOSTRAR_PENDENTES=1 para exibir.
+export const mostrarPendentes = process.env.NEXT_PUBLIC_MOSTRAR_PENDENTES === "1";
 
 // Convite do Contato: rascunho, precisa da aprovação da Nicole.
 export const convite = "Tem uma marca, uma ideia ou um projeto em mente? Vamos conversar.";

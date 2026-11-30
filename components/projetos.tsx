@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cases, capaDoCase } from "@/content/cases";
+import { cases, capaDoCase, todasAsImagens } from "@/content/cases";
 import { Revelar } from "./revelar";
+import { FaixaTrabalho } from "./faixa-trabalho";
 
 export function Projetos() {
   return (
@@ -43,25 +44,37 @@ export function Projetos() {
               </div>
               {(() => {
                 const capa = capaDoCase(c);
-                const caixa = `col-span-4 mt-6 md:col-span-4 md:mt-0 ${
-                  i % 2 ? "aspect-[4/3] md:aspect-[3/4]" : "aspect-[4/3] md:aspect-[16/9]"
-                }`;
-                return capa ? (
-                  <div className={`relative overflow-hidden bg-areia ${caixa}`}>
-                    <Image
-                      src={capa.src}
-                      alt={capa.alt}
-                      fill
-                      sizes="(min-width: 768px) 33vw, 90vw"
-                      className="object-cover object-top transition-transform duration-500 motion-safe:hover:scale-[1.03]"
-                    />
-                  </div>
-                ) : (
-                  <div className={`flex items-end bg-areia p-3 text-xs ${caixa}`}>
-                    PENDENTE: imagens do projeto
-                  </div>
+                if (!capa) return null;
+                // A capa mantém a proporção real da imagem (slide 16:9, pôster vertical etc.), sem cortar.
+                return (
+                  <Link
+                    href={`/projetos/${c.slug}`}
+                    tabIndex={-1}
+                    aria-hidden
+                    className="col-span-4 mt-6 block md:col-span-4 md:mt-0"
+                  >
+                    <div
+                      className="relative mx-auto max-h-[520px] overflow-hidden bg-areia"
+                      style={{ aspectRatio: `${capa.largura} / ${capa.altura}`, maxWidth: `${Math.round(520 * (capa.largura / capa.altura))}px` }}
+                    >
+                      <Image
+                        src={capa.src}
+                        alt=""
+                        fill
+                        sizes="(min-width: 768px) 33vw, 90vw"
+                        className="object-cover transition-transform duration-500 motion-safe:hover:scale-[1.03]"
+                      />
+                    </div>
+                  </Link>
                 );
               })()}
+              {todasAsImagens(c).length > 1 && (
+                <FaixaTrabalho
+                  titulo={c.titulo}
+                  midia={todasAsImagens(c)}
+                  ampliar={(c.ensaios ?? []).some((e) => e.ampliar)}
+                />
+              )}
             </Revelar>
           </li>
         ))}

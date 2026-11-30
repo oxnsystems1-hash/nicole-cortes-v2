@@ -84,11 +84,7 @@ export default async function PaginaProjeto({
               {c.videos && c.videos.length > 0 && <VideosProjeto videos={c.videos} />}
             </div>
           </section>
-        ) : (
-          <div className="col-span-4 mt-10 flex aspect-[16/9] items-end bg-areia p-4 text-sm md:col-span-full md:mt-16">
-            PENDENTE: imagens do projeto
-          </div>
-        )}
+        ) : null}
 
         <section className="col-span-4 mt-12 md:col-span-5 md:mt-24">
           <h2 className="titulo-secao">Meu papel</h2>
