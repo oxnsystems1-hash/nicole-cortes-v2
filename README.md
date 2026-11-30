@@ -3,7 +3,7 @@
 Site de portfólio de Nicole de Souza Côrtes (Brasília, DF). Next.js 16 (App Router), TypeScript, Tailwind CSS 4, GSAP.
 A estrutura, os textos e a tipografia seguem o portfólio que ela montou no Canva (`docs/canva-nicole.md`).
 
-**Instalação rápida: `INSTALACAO.md`.** Para publicar na sua conta da Vercel, veja também `docs/entrega-para-nicole.md`.
+**Para IAs e para quem vai instalar: `AGENTS.md` (passo a passo completo) e `INSTALACAO.md` (instalação rápida).** Para publicar na sua conta da Vercel, veja também `docs/entrega-para-nicole.md`.
 
 ## Rodar no computador
 ```

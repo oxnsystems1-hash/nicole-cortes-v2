@@ -1,6 +1,7 @@
 # Instalação rápida do site
 
 Guia de pronta instalação. Duas formas: rodar no computador e publicar na Vercel.
+Se uma IA (ChatGPT ou outra) vai instalar por você, peça para ela ler primeiro o arquivo `AGENTS.md`.
 
 ## A. Publicar na Vercel (o caminho mais curto)
 1. Tenha o repositório `nicole-cortes-v2` na sua conta do GitHub.
