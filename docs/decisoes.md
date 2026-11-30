@@ -9,3 +9,4 @@ Direção de arte definida na Fase 0 (ver `docs/direcao-de-arte.md` e `docs/moti
 - 2026-11-30 (Fase 0): motion discreto (títulos que aparecem ao rolar, trocas suaves de imagem, escala sutil no hover, galerias horizontais). Substitui o "espetáculo" do v1 (cortina, papel rasgado, telefone).
 - 2026-11-30 (Fase 0): tipografia Bodoni Moda (títulos) e Manrope (texto), via `next/font`.
 - 2026-11-30 (Fase 0): onde o PDF de arte conflita com `CLAUDE.md` (cargo, barras de habilidade, LinkedIn), valem as regras do `CLAUDE.md`: sem cargo, sem barras de nível, LinkedIn só se a Nicole informar.
+- 2026-11-30 (Brenno): nos ensaios de fotografia de moda a Nicole fotografou, e a modelo era colega de trabalho dela e autorizou o uso da imagem. Registrar a autorização por escrito (mensagem ou termo) antes de publicar. Não vale para o ensaio de Halloween (Nicole: maquiagem e edição, trabalho em conjunto) nem para pijamas infantis (autorização dos responsáveis ainda pendente).
