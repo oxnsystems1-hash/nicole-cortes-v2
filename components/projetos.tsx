@@ -2,6 +2,7 @@ import { cases, todasAsImagens } from "@/content/cases";
 import { Revelar } from "./revelar";
 import { FaixaTrabalho } from "./faixa-trabalho";
 import { CartaoSlides } from "./cartao-slides";
+import { PostsRevista } from "./posts-revista";
 import { TituloDuplo, partesDoTitulo } from "./titulo-duplo";
 
 // Seção Projetos exatamente como no Canva da Nicole:
@@ -43,6 +44,25 @@ export function Projetos() {
             </div>
           );
 
+          if (c.formato === "posts" && c.ensaios) {
+            const ids = ["fotografia-de-moda", "brasil-identidade", "tabuleiro", "transicao", "sindrome"];
+            const posts = ids.map((id) => c.ensaios!.find((e) => e.id === id)).filter((e): e is NonNullable<typeof e> => !!e);
+            const ac = c.artigoCanva;
+            const capa = ac && c.ensaios.find((e) => e.id === ac.capaEnsaio);
+            const paginas = ac && c.ensaios.find((e) => e.id === ac.paginasEnsaio);
+            return (
+              <li key={c.slug}>
+                <Revelar className="grid-editorial items-start gap-y-6 py-12 md:py-20">
+                  <div className="col-span-4 md:col-span-5">{titulo}</div>
+                  <div className="col-span-4 md:col-span-6 md:col-start-7 [&>div]:mt-0">{corpo}</div>
+                  <PostsRevista
+                    posts={posts}
+                    artigo={ac && capa && paginas ? { titulo: ac.titulo, texto: ac.texto, capa, paginas } : undefined}
+                  />
+                </Revelar>
+              </li>
+            );
+          }
           if (c.formato === "faixa") {
             return (
               <li key={c.slug}>

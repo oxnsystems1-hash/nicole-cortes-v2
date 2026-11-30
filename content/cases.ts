@@ -63,7 +63,9 @@ export type Case = {
   /** Textos do cartão do projeto, exatamente como estão no Canva da Nicole (nada reescrito). */
   textoCanva?: string[];
   /** "faixa": projeto de fotografia, com a fileira de fotos (como no Canva). Padrão: cartão de capa com setas. */
-  formato?: "cartao" | "faixa";
+  formato?: "cartao" | "faixa" | "posts";
+  /** Revista: o artigo da Nicole (cartão com a capa e o parágrafo do Canva). */
+  artigoCanva?: { titulo: string; texto: string; capaEnsaio: string; paginasEnsaio: string };
   /** Fora do portfólio da Nicole (ela tirou do Canva): não aparece na lista, no sitemap nem tem página. */
   oculto?: boolean;
   ano: string;
@@ -96,7 +98,7 @@ function caseDeEnsaio(
     papel: string;
     tituloDuplo?: [string, string];
     textoCanva?: string[];
-    formato?: "cartao" | "faixa";
+    formato?: "cartao" | "faixa" | "posts";
     /** Números (1, 2, 3...) das únicas fotos que entram, na ordem do slide da Nicole. Sem isso, entram todas. */
     selecionadas?: number[];
     oculto?: boolean;
@@ -259,6 +261,14 @@ const todosOsCases: Case[] = [
     slug: "revista-f-word",
     titulo: "Revista F-word",
     tituloDuplo: ["Revista", "F-WORD"],
+    formato: "posts",
+    artigoCanva: {
+      titulo: "Artigo",
+      texto:
+        "A moda brasileira possui características próprias que se destacam internacionalmente, como o uso de cores vibrantes, estampas tropicais e referências culturais nacionais. Assim, mesmo sofrendo influência externa, o Brasil também contribui para a diversidade da moda mundial. A crise da originalidade não significa o fim da criatividade, mas a transformação da moda em um sistema acelerado de referências, pertencimento e repetição digital.",
+      capaEnsaio: "brasil-identidade",
+      paginasEnsaio: "artigo",
+    },
     textoCanva: ["Projeto Acadêmico e conteúdo editorial para @fwordbr", "Criação de marca e posts de moda e cultura para o instagram da revista, que levaram ao site com artigos completos.", "Participei criação da marca, e no design do instagram."],
     ano: "2026",
     rotulo: "Projeto acadêmico e conteúdo editorial para @fwordbr",
@@ -427,8 +437,8 @@ export function capaDoCase(c: Case): Midia | undefined {
 
 /** Projetos do portfólio (sem os que a Nicole tirou do Canva). */
 const ORDEM = [
-  "revista-f-word",
   "brandbook-f-word",
+  "revista-f-word",
   "casa-mada",
   "otherside",
   "fotografia-de-moda",
