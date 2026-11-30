@@ -103,25 +103,6 @@ export function FaixaTrabalho({
         className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 focus-visible:outline-offset-[-3px] [scroll-snap-type:x_proximity] scroll-px-5 md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
       >
         <ul className="flex items-start gap-3 md:gap-4">
-          {videos.map((v) => (
-            <li
-              key={v.src}
-              className="relative h-[360px] shrink-0 snap-start overflow-hidden bg-off-white/10 md:h-[440px]"
-              style={{ aspectRatio: `${v.largura} / ${v.altura}` }}
-            >
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster={v.poster}
-                aria-label={v.titulo}
-                className="h-full w-full object-cover"
-              >
-                <source src={v.src} type="video/mp4" />
-                {v.descricao}
-              </video>
-            </li>
-          ))}
           {midia.map((m) => {
             const imagem = (
               <Image
@@ -156,6 +137,25 @@ export function FaixaTrabalho({
               </li>
             );
           })}
+          {videos.map((v) => (
+            <li
+              key={v.src}
+              className="relative h-[360px] shrink-0 snap-start overflow-hidden bg-off-white/10 md:h-[440px]"
+              style={{ aspectRatio: `${v.largura} / ${v.altura}` }}
+            >
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={v.poster}
+                aria-label={v.titulo}
+                className="h-full w-full object-cover"
+              >
+                <source src={v.src} type="video/mp4" />
+                {v.descricao}
+              </video>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
