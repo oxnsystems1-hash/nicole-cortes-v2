@@ -786,22 +786,22 @@ export const ensaiosFword: Ensaio[] = [
 
 export const videosCasaMada: Video[] = [
   {
-    src: "/videos/casa-mada/video-01.mp4",
-    poster: "/videos/casa-mada/video-01-poster.jpg",
-    titulo: "Vídeo do projeto Casa Madá: preparo na cozinha",
+    src: "/videos/casa-mada/video-02.mp4",
+    poster: "/videos/casa-mada/video-02-poster.jpg",
+    titulo: "Vídeo do projeto Casa Madá: depoimento da proprietária",
     descricao:
-      "Vídeo vertical de 25 segundos que mostra a massa sobre uma bancada de aço, ao lado de uma balança e de potes, e a equipe trabalhando na cozinha.",
+      "Vídeo vertical de 52 segundos com o depoimento da proprietária, que fala da Casa Madá como uma casa onde se come bem, com legendas na tela.",
     credito: "Vídeo: Nicole Côrtes",
     autorizacaoImagem: "confirmada",
     largura: 720,
     altura: 1280,
   },
   {
-    src: "/videos/casa-mada/video-02.mp4",
-    poster: "/videos/casa-mada/video-02-poster.jpg",
-    titulo: "Vídeo do projeto Casa Madá: depoimento da proprietária",
+    src: "/videos/casa-mada/video-01.mp4",
+    poster: "/videos/casa-mada/video-01-poster.jpg",
+    titulo: "Vídeo do projeto Casa Madá: preparo na cozinha",
     descricao:
-      "Vídeo vertical de 52 segundos com o depoimento da proprietária, que fala da Casa Madá como uma casa onde se come bem, com legendas na tela.",
+      "Vídeo vertical de 25 segundos que mostra a massa sobre uma bancada de aço, ao lado de uma balança e de potes, e a equipe trabalhando na cozinha.",
     credito: "Vídeo: Nicole Côrtes",
     autorizacaoImagem: "confirmada",
     largura: 720,
