@@ -33,10 +33,10 @@ export const cases: Case[] = [
   {
     slug: "casa-mada",
     titulo: "Casa Madá",
-    ano: "PENDENTE",
-    rotulo: "Estratégia de conteúdo e posicionamento",
+    ano: "2026",
+    rotulo: "Projeto acadêmico para cliente real: estratégia de conteúdo e posicionamento",
     papel:
-      "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
+      "Participou de todas as etapas: planejamento, estratégia, criação e edição. Todos os vídeos do projeto foram feitos por ela.",
     creditos: [],
     resumo:
       "Diagnóstico e estratégia de comunicação para uma pizzaria de fermentação natural.",
@@ -57,10 +57,10 @@ export const cases: Case[] = [
     },
     midia: [],
     pendencias: [
-      "Confirmar se foi trabalho para cliente real ou acadêmico.",
-      "Dois vídeos (.mov) na pasta: confirmar quais são dela e enviar versões leves.",
-      "Capa e páginas do PDF em imagem.",
-      "Ano.",
+      "Autorização da Casa Madá (proprietária) para usar logo, mascotes, fotos do espaço e imagem da proprietária no depoimento, e para citar o nome da marca como cliente.",
+      "Não publicar a frase de que a cliente ficou satisfeita e pediu ajuda futura sem confirmação por escrito da proprietária.",
+      "Páginas do PDF sem imagens de terceiros (as com referências de outras marcas e prints de plataformas ficam de fora).",
+      "Vídeos (.mov): enviar versões leves.",
     ],
   },
   {

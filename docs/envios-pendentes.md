@@ -5,10 +5,11 @@ Os textos dos cases vêm dos PDFs do Drive. As imagens e vídeos pesados não d�
 Itens marcados **CONFIRMAR** dependem da Nicole.
 
 ## Casa Madá
-- ENVIAR: capa e 3 a 6 páginas-chave do PDF `casa mada.pdf` em imagem.
-- ENVIAR: os vídeos `.mov` que forem dela (versão curta, até ~20 MB cada).
-- CONFIRMAR: foi trabalho para cliente real ou acadêmico? Quais vídeos são dela?
-- CONFIRMAR: ano.
+- Confirmado (Brenno): projeto acadêmico feito para cliente real; todos os vídeos são da Nicole; ano 2026. Já está no site.
+- ENVIAR: os vídeos `.mov` em versão curta (até ~20 MB cada) e o restante do material que você ainda vai mandar.
+- CONFIRMAR: autorização da Casa Madá (proprietária) para usar logo, mascotes, fotos do espaço, imagem da proprietária no depoimento e o nome da marca como cliente.
+- CONFIRMAR por escrito, se quiserem publicar: que a cliente ficou satisfeita e pediu ajuda em desenvolvimentos futuros. Por enquanto essa frase não está no site.
+- Páginas do PDF que dá para usar sem imagem de terceiros: diagnóstico (pontos fortes e fracos), "Qual estratégia?" e posicionamento. As páginas com referências de outras marcas e prints de plataformas ficam de fora.
 
 ## Capivarinha
 - ENVIAR: capa e 3 a 6 páginas-chave do PDF `estrategia de marketing capivarinha.pdf` (24 MB).
