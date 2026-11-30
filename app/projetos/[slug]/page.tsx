@@ -36,7 +36,11 @@ export default async function PaginaProjeto({
     // Em trabalho em equipe, ninguém é "criador" único: todos entram como colaboradores.
     ...(c.equipe
       ? { contributor: c.equipe.map((name) => ({ "@type": "Person", name })) }
-      : { creator: { "@type": "Person", name: site.nomeCompleto } }),
+      : c.criadoraUnica === false
+        ? c.autores
+          ? { contributor: c.autores.map((name) => ({ "@type": "Person", name })) }
+          : {}
+        : { creator: { "@type": "Person", name: site.nomeCompleto } }),
   };
 
   return (

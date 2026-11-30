@@ -10,7 +10,7 @@ export function Projetos() {
           Projetos
         </h2>
         <p className="col-span-4 mt-6 text-sm md:col-span-5 md:col-start-8 md:mt-0">
-          Cada projeto traz o papel que tive e o que ele é: acadêmico, em equipe ou outro.
+          Cada projeto traz o tipo de trabalho e o papel que tive.
         </p>
       </div>
 

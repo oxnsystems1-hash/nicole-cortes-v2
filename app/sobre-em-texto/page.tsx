@@ -23,6 +23,8 @@ export default function SobreEmTexto() {
         </p>
       ))}
 
+      <p className="mt-4 text-sm">{sobre.pendente}</p>
+
       <h2 className="mt-10 font-titulo text-2xl">Projetos</h2>
       {cases.map((c) => (
         <section key={c.slug} className="mt-6">

@@ -23,7 +23,7 @@ Itens marcados **CONFIRMAR** dependem da Nicole.
 ## Revista F-word
 - ENVIAR: os posts em imagem (PDFs de 3 a 8 MB).
 - CONFIRMAR: qual artigo é o dela.
-- CONFIRMAR: autoria dos posts "Brasil: mercado de moda sem identidade?" e da versão de "A moda como instrumento de transição" com crédito de Duda Lucena. Hoje só creditamos Bianca Mei e Luke Xavier, como aparecem nos posts.
+- CONFIRMAR: autoria dos posts "Brasil: mercado de moda sem identidade?" e da versão de "A moda como instrumento de transição" com crédito de Duda Lucena. Hoje só creditamos Bianca Mei e Luke Xavier, como aparecem nos posts; o post com crédito de Duda Lucena ainda não entrou.
 - CONFIRMAR: ano.
 
 ## Pôster de show
@@ -35,7 +35,7 @@ Itens marcados **CONFIRMAR** dependem da Nicole.
 - ENVIAR: as fotos escolhidas de cada ensaio (moda, Halloween, vela para todos, pijamas infantis, Brasília), em JPG.
 - ENVIAR: vídeo do projeto vela para todos, versão leve.
 - CONFIRMAR: quem fotografou vela para todos, pijamas infantis e Brasília.
-- GUARDAR por escrito (fora do git) as autorizações de imagem da modelo colega, da irmã e das demais pessoas.
+- PENDENTE: guardar por escrito (fora do git) as autorizações de imagem da modelo colega, da irmã e das demais pessoas, antes de publicar as fotos.
 - CONFIRMAR: ano.
 
 ## Gerais

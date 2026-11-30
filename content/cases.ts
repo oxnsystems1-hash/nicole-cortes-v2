@@ -18,6 +18,10 @@ export type Case = {
   creditos: string[];
   /** Só para trabalho em equipe: nomes das pessoas (usado no JSON-LD). */
   equipe?: string[];
+  /** Pessoas creditadas como autoras de textos ou imagens do projeto (JSON-LD: contributor). */
+  autores?: string[];
+  /** false quando a Nicole não é a autora única do material (JSON-LD sem `creator`). */
+  criadoraUnica?: boolean;
   resumo: string;
   descricao: string[];
   destaques: { titulo: string; itens: string[] };
@@ -39,7 +43,7 @@ export const cases: Case[] = [
     descricao: [
       "O material faz o diagnóstico da pizzaria: pizzas de longa fermentação e massa leve, sabores que mudam todo mês, atendimento acolhedor e pouca comunicação estruturada.",
       "A oportunidade identificada é transformar o processo artesanal em um dos pilares da comunicação, mostrando como as pizzas são feitas e explicando a fermentação.",
-      "A proposta inclui objetivos de posicionamento, marketing orgânico, sugestões de plataformas de agendamento e um plano de conteúdo. O posicionamento parte da ideia de se sentir em casa, com o carinho de quem cozinha para você.",
+      "A proposta inclui objetivos de posicionamento, marketing orgânico, sugestões de plataformas de agendamento e um plano de conteúdo. O posicionamento parte da ideia de “casa de mãe” e da sensação de se sentir em casa.",
     ],
     destaques: {
       titulo: "O que o projeto traz",
@@ -128,7 +132,7 @@ export const cases: Case[] = [
         "Missão, visão e valores",
         "Arquétipos e personas",
         "Identidade visual e paleta",
-        "Ativações: campanha de lançamento em parceria com uma plataforma de música, listening parties e pop-ups",
+        "Ativações: campanha de lançamento em colaboração com uma plataforma de música, listening parties e pop-ups",
       ],
     },
     midia: [],
@@ -146,6 +150,8 @@ export const cases: Case[] = [
     rotulo: "Conteúdo editorial para Instagram (@FWORDBR)",
     papel:
       "Autora de um artigo publicado e criadora de todos os posts que foram publicados.",
+    autores: ["Bianca Mei", "Luke Xavier"],
+    criadoraUnica: false,
     creditos: [
       "Posts sobre moda e o filme O Diabo Veste Prada 2: texto de Bianca Mei",
       "Post sobre fotografia de moda: texto de Luke Xavier",
@@ -183,7 +189,7 @@ export const cases: Case[] = [
     creditos: [],
     resumo: "Pôster de divulgação de show, em vermelho e bege.",
     descricao: [
-      "Peça gráfica de divulgação de um show em Brasília, desenhada em vermelho e bege.",
+      "Peça gráfica de divulgação de um show em Brasília, em vermelho e bege.",
     ],
     destaques: { titulo: "Peça", itens: ["Pôster de show em vermelho e bege"] },
     midia: [],
@@ -198,6 +204,7 @@ export const cases: Case[] = [
     titulo: "Fotografia",
     ano: "PENDENTE",
     rotulo: "Ensaios fotográficos",
+    criadoraUnica: false,
     papel:
       "Nos ensaios de moda, fotografou. No ensaio de Halloween, trabalho em conjunto: maquiagem e edição das fotos. Nos demais, participou de todas as etapas.",
     creditos: [],
@@ -205,7 +212,7 @@ export const cases: Case[] = [
       "Ensaios de moda, Halloween, projeto vela para todos, pijamas infantis e Brasília.",
     descricao: [
       "Série de ensaios fotográficos. Nos ensaios de moda, a modelo é uma colega de trabalho da Nicole, que autorizou o uso das imagens.",
-      "No ensaio de Halloween, o trabalho foi em conjunto, e a Nicole ficou com a maquiagem e a edição das fotos. No ensaio de pijamas infantis, a criança fotografada é irmã da Nicole.",
+      "No ensaio de Halloween, o trabalho foi em conjunto, e a Nicole ficou com a maquiagem e a edição das fotos.",
     ],
     destaques: {
       titulo: "Ensaios",
@@ -221,7 +228,7 @@ export const cases: Case[] = [
     pendencias: [
       "Escolher as fotos de cada ensaio e enviar (JPG).",
       "Confirmar quem fotografou vela para todos, pijamas infantis e Brasília.",
-      "Guardar por escrito as autorizações de imagem (fora do git).",
+      "Guardar por escrito as autorizações de imagem (fora do git) antes de publicar as fotos: modelo colega, criança dos pijamas infantis (irmã da Nicole) e demais pessoas.",
       "Vídeo do projeto vela para todos: enviar versão leve.",
       "Ano.",
     ],
