@@ -499,7 +499,7 @@ export const ensaiosFword: Ensaio[] = [
       },
       {
         src: "/images/projetos/fword-transicao/05.jpg",
-        alt: "Post: em Equilibrivm, a moda traduz os conceitos do álbum, com referências à ancestralidade, à espiritualidade e à identidade brasileira.",
+        alt: "Post: em Equilibrium, a moda traduz os conceitos do álbum, com referências à ancestralidade, à espiritualidade e à identidade brasileira.",
         credito: "Texto: Duda Lucena · criação do post: Nicole Côrtes",
         autorizacaoImagem: "confirmada",
         largura: 1200,

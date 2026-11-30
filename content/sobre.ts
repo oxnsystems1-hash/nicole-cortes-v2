@@ -18,7 +18,7 @@ export const fotosSobre: Ensaio = {
   titulo: "Fotos pessoais",
   midia: [
     foto("01", 1067, 1600, "Retrato de Nicole com cabelo cacheado e longo, regata branca e jaqueta jeans, com a mão na cabeça, sobre fundo claro."),
-    foto("02", 900, 1600, "Autorretrato inclinado de Nicole com cabelo ondulado solto e alças rosa no pescoço, olhando para a câmera."),
+    foto("02-girada", 1600, 900, "Autorretrato de Nicole com cabelo ondulado solto e alças rosa no pescoço, olhando para a câmera, em frente a uma parede clara com janelas de madeira."),
     foto("03", 1200, 1600, "Nicole de vestido longo vermelho no corredor central de uma igreja, com teto de madeira e arranjos de flores brancas."),
     foto("04", 1200, 1600, "Nicole de perfil, de cabelo longo e ondulado e blusa clara, diante de plantas e uma luminária acesa."),
     foto("05", 900, 1600, "Retrato de Nicole com cabelo longo e liso, batom vermelho e blusa preta, em um ambiente com papel de parede floral."),

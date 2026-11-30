@@ -39,8 +39,8 @@ export default function Home() {
                     src={secundaria.src}
                     alt={secundaria.alt}
                     fill
-                    sizes="(min-width: 768px) 14vw, 30vw"
-                    className="object-cover"
+                    sizes="(min-width: 768px) 24vw, 60vw"
+                    className="object-cover object-[48%_center]"
                   />
                 </div>
               </div>
