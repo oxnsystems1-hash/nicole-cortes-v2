@@ -1,6 +1,7 @@
 import { Abertura } from "@/components/abertura";
+import { Projetos } from "@/components/projetos";
 import { site } from "@/content/site";
-import { projetos, sobre } from "@/content/sobre";
+import { sobre } from "@/content/sobre";
 
 export default function Home() {
   return (
@@ -17,12 +18,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="projetos" className="grid-editorial py-24 md:py-40">
-        <h2 className="titulo-secao col-span-4 md:col-span-5">{projetos.titulo}</h2>
-        <p className="col-span-4 mt-6 text-sm md:col-span-5 md:col-start-8 md:mt-0">
-          {projetos.pendente}
-        </p>
-      </section>
+      <Projetos />
 
       <section id="contato" className="grid-editorial pb-40 pt-24 md:pt-40">
         <h2 className="titulo-secao col-span-4 md:col-span-5">Contato</h2>

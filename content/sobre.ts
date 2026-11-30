@@ -11,8 +11,3 @@ export const sobre = {
   pendente:
     "PENDENTE: aprovação final da Nicole. Respostas ainda marcadas como sugestão (perguntas 4, 7 a 11 e 13 a 16) ficaram de fora.",
 } as const;
-
-export const projetos = {
-  titulo: "Projetos",
-  pendente: "PENDENTE: cases entram na próxima fase, com rótulo, papel e créditos.",
-} as const;

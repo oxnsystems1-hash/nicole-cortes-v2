@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cases, pegarCase } from "@/content/cases";
+import { site } from "@/content/site";
+
+export function generateStaticParams() {
+  return cases.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const c = pegarCase((await params).slug);
+  if (!c) return {};
+  return { title: `${c.titulo} | ${site.nome}`, description: c.resumo };
+}
+
+export default async function PaginaProjeto({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const c = pegarCase((await params).slug);
+  if (!c) notFound();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: c.titulo,
+    description: c.resumo,
+    genre: c.rotulo,
+    url: `${site.url}/projetos/${c.slug}`,
+    // Em trabalho em equipe, ninguém é "criador" único: todos entram como colaboradores.
+    ...(c.equipe
+      ? { contributor: c.equipe.map((name) => ({ "@type": "Person", name })) }
+      : { creator: { "@type": "Person", name: site.nomeCompleto } }),
+  };
+
+  return (
+    <main id="conteudo">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="grid-editorial">
+        <nav
+          aria-label="Principal"
+          className="col-span-full flex items-center justify-between border-b border-areia py-5 text-sm"
+        >
+          <Link href="/" className="font-titulo text-base">
+            {site.nome}
+          </Link>
+          <Link href="/#projetos" className="hover:text-vinho hover:underline underline-offset-4">
+            Todos os projetos
+          </Link>
+        </nav>
+
+        <header className="col-span-4 mt-12 md:col-span-8 md:mt-20">
+          <p className="text-xs uppercase tracking-widest">{c.rotulo}</p>
+          <h1 className="titulo-principal mt-4">{c.titulo}</h1>
+        </header>
+
+        <div className="col-span-4 mt-10 flex aspect-[16/9] items-end bg-areia p-4 text-sm md:col-span-full md:mt-16">
+          PENDENTE: imagens do projeto
+        </div>
+
+        <section className="col-span-4 mt-12 md:col-span-5 md:mt-24">
+          <h2 className="titulo-secao">Meu papel</h2>
+          <p className="mt-4">{c.papel}</p>
+          {c.creditos.length > 0 && (
+            <>
+              <h2 className="titulo-secao mt-10">Créditos</h2>
+              <ul className="mt-4 space-y-1">
+                {c.creditos.map((nome) => (
+                  <li key={nome}>{nome}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+
+        <section className="col-span-4 mt-12 space-y-5 md:col-span-5 md:col-start-8 md:mt-24">
+          <h2 className="titulo-secao">Sobre o projeto</h2>
+          {c.descricao.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <h3 className="pt-4 font-titulo text-2xl">{c.destaques.titulo}</h3>
+          <ul className="list-disc space-y-2 pl-5">
+            {c.destaques.itens.map((it) => (
+              <li key={it}>{it}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <div className="grid-editorial pb-40 pt-24">
+        <Link
+          href="/#projetos"
+          className="col-span-full text-sm underline underline-offset-4 hover:text-vinho"
+        >
+          Voltar para os projetos
+        </Link>
+      </div>
+    </main>
+  );
+}

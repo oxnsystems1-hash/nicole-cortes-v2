@@ -1,0 +1,233 @@
+// Cases do portfólio. Formato da skill `case-study`.
+// Só fatos dos materiais da Nicole e de docs/contexto.md. Nada de resultados, clientes ou números não confirmados.
+// `pendencias` é interno (não aparece no site): ver docs/envios-pendentes.md.
+
+export type Midia = {
+  src: string;
+  alt: string;
+  credito: string;
+  autorizacaoImagem: "confirmada" | "pendente";
+};
+
+export type Case = {
+  slug: string;
+  titulo: string;
+  ano: string;
+  rotulo: string;
+  papel: string;
+  creditos: string[];
+  /** Só para trabalho em equipe: nomes das pessoas (usado no JSON-LD). */
+  equipe?: string[];
+  resumo: string;
+  descricao: string[];
+  destaques: { titulo: string; itens: string[] };
+  midia: Midia[];
+  pendencias: string[];
+};
+
+export const cases: Case[] = [
+  {
+    slug: "casa-mada",
+    titulo: "Casa Madá",
+    ano: "PENDENTE",
+    rotulo: "Estratégia de conteúdo e posicionamento",
+    papel:
+      "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
+    creditos: [],
+    resumo:
+      "Diagnóstico e estratégia de comunicação para uma pizzaria de fermentação natural.",
+    descricao: [
+      "O material faz o diagnóstico da pizzaria: pizzas de longa fermentação e massa leve, sabores que mudam todo mês, atendimento acolhedor e pouca comunicação estruturada.",
+      "A oportunidade identificada é transformar o processo artesanal em um dos pilares da comunicação, mostrando como as pizzas são feitas e explicando a fermentação.",
+      "A proposta inclui objetivos de posicionamento, marketing orgânico, sugestões de plataformas de agendamento e um plano de conteúdo. O posicionamento parte da ideia de se sentir em casa, com o carinho de quem cozinha para você.",
+    ],
+    destaques: {
+      titulo: "O que o projeto traz",
+      itens: [
+        "Diagnóstico com pontos fortes e pontos fracos",
+        "Objetivos: posicionamento, valor do produto, comunicação, fidelização e visibilidade local",
+        "Sugestão de plataformas de agendamento (Tagme e Mesa Web)",
+        "Plano de conteúdo: depoimento da proprietária, modo de preparo, vídeo de tendência, carrossel de sabores e post do evento do mês",
+        "Texto de posicionamento da marca",
+      ],
+    },
+    midia: [],
+    pendencias: [
+      "Confirmar se foi trabalho para cliente real ou acadêmico.",
+      "Dois vídeos (.mov) na pasta: confirmar quais são dela e enviar versões leves.",
+      "Capa e páginas do PDF em imagem.",
+      "Ano.",
+    ],
+  },
+  {
+    slug: "capivarinha",
+    titulo: "Capivarinha",
+    ano: "PENDENTE",
+    rotulo: "Projeto acadêmico",
+    papel:
+      "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
+    creditos: [],
+    resumo:
+      "Plano de mídia paga de 30 dias para uma marca independente de ilustração e papelaria.",
+    descricao: [
+      "Planejamento de uma estratégia de mídia paga para a Capivarinha, marca brasileira independente de ilustração e papelaria criativa, de Porto Alegre. O foco não é criar identidade visual nem novas peças, e sim estruturar como os materiais que a marca já usa podem entrar em campanhas de anúncios.",
+      "A campanha proposta destaca os bottons sortidos em uma ideia inspirada nos blind boxes, produtos surpresa que despertam curiosidade e incentivam a coleção, com divulgação em Instagram e TikTok.",
+      "Os investimentos são simulados: o material prevê um orçamento simulado de R$ 10.000,00 em 30 dias, dividido entre Meta Ads, TikTok Ads e Google Ads. Não há resultados reais de campanha.",
+    ],
+    destaques: {
+      titulo: "O que o projeto traz",
+      itens: [
+        "Diagnóstico, análise SWOT e análise de concorrência",
+        "Estratégia por plataforma (Meta, TikTok e Google Ads)",
+        "Campanha de bottons sortidos no estilo blind box",
+        "Cronograma de 30 dias e investimento simulado",
+        "Indicadores previstos: alcance, impressões, CPM, cliques, CTR, CPC, CPA e ROAS",
+      ],
+    },
+    midia: [],
+    pendencias: [
+      "Capa e páginas do PDF em imagem (PDF de 24 MB).",
+      "Ano e disciplina ou instituição, se ela quiser citar.",
+      "Confirmar se houve outras pessoas na autoria.",
+    ],
+  },
+  {
+    slug: "otherside",
+    titulo: "Otherside",
+    ano: "PENDENTE",
+    rotulo: "Projeto em equipe",
+    papel: "Conversas com a marca e análise SWOT.",
+    creditos: [
+      "João Lucas Peixoto",
+      "Mariane Teles",
+      "Natan Barreto",
+      "Nicole Côrtes",
+      "Sarah de Castro",
+      "Yasmin Gama",
+    ],
+    equipe: [
+      "João Lucas Peixoto",
+      "Mariane Teles",
+      "Natan Barreto",
+      "Nicole Côrtes",
+      "Sarah de Castro",
+      "Yasmin Gama",
+    ],
+    resumo:
+      "Brandbook de estratégia de marca de moda alternativa, feito em equipe de seis pessoas.",
+    descricao: [
+      "Brandbook de estratégia de marca para a Otherside, uma marca de roupas que se apresenta como ferramenta de expressão e usa o manifesto “Inconforme-se”.",
+      "O trabalho foi dividido entre as seis pessoas da equipe. A Nicole ficou com as conversas com a marca e com a análise SWOT.",
+    ],
+    destaques: {
+      titulo: "O que o brandbook traz",
+      itens: [
+        "Manifesto",
+        "Análise de mercado e de concorrência",
+        "Análise SWOT",
+        "Missão, visão e valores",
+        "Arquétipos e personas",
+        "Identidade visual e paleta",
+        "Ativações: campanha de lançamento em parceria com uma plataforma de música, listening parties e pop-ups",
+      ],
+    },
+    midia: [],
+    pendencias: [
+      "No PDF, o nome de Mariane Teles aparece junto da lâmina de SWOT. Confirmar com a Nicole o crédito da análise antes de publicar mais detalhes.",
+      "Confirmar se é projeto acadêmico e a marca ser real ou criada pela equipe.",
+      "Capa e páginas do PDF em imagem (PDF de 12 MB).",
+      "Ano.",
+    ],
+  },
+  {
+    slug: "revista-f-word",
+    titulo: "Revista F-word",
+    ano: "PENDENTE",
+    rotulo: "Conteúdo editorial para Instagram (@FWORDBR)",
+    papel:
+      "Autora de um artigo publicado e criadora de todos os posts que foram publicados.",
+    creditos: [
+      "Posts sobre moda e o filme O Diabo Veste Prada 2: texto de Bianca Mei",
+      "Post sobre fotografia de moda: texto de Luke Xavier",
+    ],
+    resumo:
+      "Posts de moda e cultura pop para o Instagram da revista, que levam ao site com os artigos completos.",
+    descricao: [
+      "Posts para o Instagram da revista F-word (@FWORDBR) que resumem artigos de moda e cultura pop e levam o leitor ao artigo completo no site.",
+      "Os temas dos posts incluem o sistema da moda e o Met Gala, a fotografia de moda e a identidade da moda brasileira, além de um post que ensina a acessar o site.",
+    ],
+    destaques: {
+      titulo: "Posts",
+      itens: [
+        "A moda como instrumento de transição",
+        "Fotografia de moda: nunca foi só sobre roupa",
+        "Brasil: mercado de moda sem identidade?",
+        "Como acessar o nosso site",
+      ],
+    },
+    midia: [],
+    pendencias: [
+      "Confirmar qual artigo é o dela.",
+      "Autoria dos posts “Brasil: mercado de moda sem identidade?” e “A moda como instrumento de transição” (versão com crédito de Duda Lucena).",
+      "Enviar os posts em imagem (PDFs de 3 a 8 MB).",
+      "Ano.",
+    ],
+  },
+  {
+    slug: "poster-de-show",
+    titulo: "Pôster de show",
+    ano: "PENDENTE",
+    rotulo: "Peça gráfica de divulgação",
+    papel:
+      "Participou de todas as etapas: planejamento, estratégia, criação e edição.",
+    creditos: [],
+    resumo: "Pôster de divulgação de show, em vermelho e bege.",
+    descricao: [
+      "Peça gráfica de divulgação de um show em Brasília, desenhada em vermelho e bege.",
+    ],
+    destaques: { titulo: "Peça", itens: ["Pôster de show em vermelho e bege"] },
+    midia: [],
+    pendencias: [
+      "Confirmar se foi exercício ou encomenda, e se partiu de um modelo pronto (o arquivo se chama Red and Beige Bold Simple Music Concert Poster).",
+      "Pôster em imagem (PDF de 3 MB).",
+      "Ano.",
+    ],
+  },
+  {
+    slug: "fotografia",
+    titulo: "Fotografia",
+    ano: "PENDENTE",
+    rotulo: "Ensaios fotográficos",
+    papel:
+      "Nos ensaios de moda, fotografou. No ensaio de Halloween, trabalho em conjunto: maquiagem e edição das fotos. Nos demais, participou de todas as etapas.",
+    creditos: [],
+    resumo:
+      "Ensaios de moda, Halloween, projeto vela para todos, pijamas infantis e Brasília.",
+    descricao: [
+      "Série de ensaios fotográficos. Nos ensaios de moda, a modelo é uma colega de trabalho da Nicole, que autorizou o uso das imagens.",
+      "No ensaio de Halloween, o trabalho foi em conjunto, e a Nicole ficou com a maquiagem e a edição das fotos. No ensaio de pijamas infantis, a criança fotografada é irmã da Nicole.",
+    ],
+    destaques: {
+      titulo: "Ensaios",
+      itens: [
+        "Fotografia de moda",
+        "Ensaio de Halloween",
+        "Projeto vela para todos",
+        "Pijamas infantis",
+        "Brasília",
+      ],
+    },
+    midia: [],
+    pendencias: [
+      "Escolher as fotos de cada ensaio e enviar (JPG).",
+      "Confirmar quem fotografou vela para todos, pijamas infantis e Brasília.",
+      "Guardar por escrito as autorizações de imagem (fora do git).",
+      "Vídeo do projeto vela para todos: enviar versão leve.",
+      "Ano.",
+    ],
+  },
+];
+
+export function pegarCase(slug: string) {
+  return cases.find((c) => c.slug === slug);
+}

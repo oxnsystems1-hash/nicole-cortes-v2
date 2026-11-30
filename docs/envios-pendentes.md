@@ -1,0 +1,44 @@
+# Envios e pendências por case (Fase 2)
+
+Os textos dos cases vêm dos PDFs do Drive. As imagens e vídeos pesados não dá para baixar pela sessão: o que está marcado **ENVIAR** precisa ser mandado no chat (JPG comprimido, de preferência com a ordem em que devem aparecer). Cases sem imagem mostram o espaço "PENDENTE: imagens do projeto".
+
+Itens marcados **CONFIRMAR** dependem da Nicole.
+
+## Casa Madá
+- ENVIAR: capa e 3 a 6 páginas-chave do PDF `casa mada.pdf` em imagem.
+- ENVIAR: os vídeos `.mov` que forem dela (versão curta, até ~20 MB cada).
+- CONFIRMAR: foi trabalho para cliente real ou acadêmico? Quais vídeos são dela?
+- CONFIRMAR: ano.
+
+## Capivarinha
+- ENVIAR: capa e 3 a 6 páginas-chave do PDF `estrategia de marketing capivarinha.pdf` (24 MB).
+- CONFIRMAR: ano e instituição ou disciplina (se quiser citar); se houve outras pessoas na autoria.
+
+## Otherside
+- ENVIAR: capa e 3 a 6 páginas-chave do PDF `otherside.pdf` (12 MB). Evitar as páginas com dados de mercado se ela não quiser expor números.
+- CONFIRMAR: no PDF, o nome de Mariane Teles aparece junto da lâmina de SWOT. Quem fez a análise? O papel dela (conversas com a marca e análise SWOT) está publicado como ela informou.
+- CONFIRMAR: é projeto acadêmico? A marca é real ou criada pela equipe?
+- CONFIRMAR: ano.
+
+## Revista F-word
+- ENVIAR: os posts em imagem (PDFs de 3 a 8 MB).
+- CONFIRMAR: qual artigo é o dela.
+- CONFIRMAR: autoria dos posts "Brasil: mercado de moda sem identidade?" e da versão de "A moda como instrumento de transição" com crédito de Duda Lucena. Hoje só creditamos Bianca Mei e Luke Xavier, como aparecem nos posts.
+- CONFIRMAR: ano.
+
+## Pôster de show
+- ENVIAR: o pôster em imagem (PDF de 3 MB).
+- CONFIRMAR: foi exercício ou encomenda? Partiu de um modelo pronto? (o arquivo se chama "Red and Beige Bold Simple Music Concert Poster")
+- CONFIRMAR: ano.
+
+## Fotografia
+- ENVIAR: as fotos escolhidas de cada ensaio (moda, Halloween, vela para todos, pijamas infantis, Brasília), em JPG.
+- ENVIAR: vídeo do projeto vela para todos, versão leve.
+- CONFIRMAR: quem fotografou vela para todos, pijamas infantis e Brasília.
+- GUARDAR por escrito (fora do git) as autorizações de imagem da modelo colega, da irmã e das demais pessoas.
+- CONFIRMAR: ano.
+
+## Gerais
+- Foto principal da Abertura: já está no site (foto original em círculo).
+- Domínio: definir e configurar `NEXT_PUBLIC_SITE_URL` na Vercel. Até lá, sitemap e dados estruturados apontam para `localhost`.
+- Aprovação final do texto "Sobre" pela Nicole.
