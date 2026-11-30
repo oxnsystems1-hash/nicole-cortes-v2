@@ -29,6 +29,10 @@
 - Não ler nem editar `.env*`, `private/`. `assets-originais/` e `entrada/` não vão ao git.
 - Nunca `bypassPermissions`. Nunca gravar token em arquivo versionado.
 
+## Direção de arte
+- A estética vem das referências da Nicole (`docs/decisoes.md`), nunca de um estilo escolhido pela IA. `frontend-design` ajuda a executar com qualidade, não a decidir o look. Na dúvida, perguntar.
+- Skills do projeto: `legibilidade-ia` (antes de fechar cada fase), `case-study` (ao editar cases), GSAP (todo motion), `design:design-critique` e `design:accessibility-review` (ao fim de cada tela).
+
 ## Fluxo
 - Cada fase: plan mode, plano curto, aprovação do Brenno, implementação, verificação, um commit.
 - Verificação: capturas Playwright 390x844 e 1440x900 (com uma passada em reduced motion), lint, typecheck, build, Lighthouse no build de produção e os 3 subagentes revisores.
