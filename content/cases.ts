@@ -256,6 +256,7 @@ export const cases: Case[] = [
         "Fotografia de moda nunca foi só sobre roupa",
         "O Brasil tem identidade?",
         "Como acessar o nosso site",
+        "Brand book da revista F-word (missão, tom e voz, logo, paleta, tipografia e público-alvo)",
         "Artigo: Brasil: mercado de moda sem identidade?",
       ],
     },
@@ -263,6 +264,7 @@ export const cases: Case[] = [
     ensaios: ensaiosFword,
     textos: textosFword,
     pendencias: [
+      "Brand book da F-word: o PDF não traz créditos. Confirmar com a Nicole quem fez e qual foi o papel dela antes de afirmar autoria.",
       "Confirmar o link de publicação do artigo da Nicole antes de citá-lo.",
     ],
   },

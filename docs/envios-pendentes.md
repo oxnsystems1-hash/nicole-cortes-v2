@@ -1,6 +1,6 @@
 # Pendências do site (atualizado em 2026-11-30)
 
-O desenvolvimento do site está concluído. Todo o material do Drive entrou (páginas dos PDFs, vídeos, fotos de ensaios e fotos pessoais). Por decisão do Brenno, **nada é retirado por falta de autorização** (ver `docs/decisoes.md`). O que segue é só o que falta fechar com pessoas.
+O desenvolvimento do site está concluído. Todo o material do Drive entrou (páginas dos PDFs, vídeos, fotos de ensaios e fotos pessoais). Por decisão do Brenno, **nada é retirado por falta de autorização** (ver `docs/decisoes.md`). O que segue é só o que falta fechar com pessoas. O brand book da revista F-word (12 páginas) também entrou; falta confirmar com a Nicole quem fez e qual foi o papel dela.
 
 ## Para o Brenno
 - Domínio definitivo e variável `NEXT_PUBLIC_SITE_URL` na Vercel. Até lá, sitemap e dados estruturados apontam para `localhost`.
