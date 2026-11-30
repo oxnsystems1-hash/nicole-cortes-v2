@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { cases } from "@/content/cases";
+import { cases, capaDoCase } from "@/content/cases";
 import { Revelar } from "./revelar";
 
 export function Projetos() {
@@ -48,13 +49,27 @@ export function Projetos() {
                   Ver o projeto {c.titulo}
                 </Link>
               </div>
-              <div
-                className={`col-span-4 mt-6 flex aspect-[4/3] items-end bg-areia p-3 text-xs md:col-span-4 md:mt-0 ${
-                  i % 2 ? "md:aspect-[3/4]" : "md:aspect-[16/9]"
-                }`}
-              >
-                PENDENTE: imagens do projeto
-              </div>
+              {(() => {
+                const capa = capaDoCase(c);
+                const caixa = `col-span-4 mt-6 md:col-span-4 md:mt-0 ${
+                  i % 2 ? "aspect-[4/3] md:aspect-[3/4]" : "aspect-[4/3] md:aspect-[16/9]"
+                }`;
+                return capa ? (
+                  <div className={`relative overflow-hidden bg-areia ${caixa}`}>
+                    <Image
+                      src={capa.src}
+                      alt={capa.alt}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 90vw"
+                      className="object-cover object-top transition-transform duration-500 motion-safe:hover:scale-[1.03]"
+                    />
+                  </div>
+                ) : (
+                  <div className={`flex items-end bg-areia p-3 text-xs ${caixa}`}>
+                    PENDENTE: imagens do projeto
+                  </div>
+                );
+              })()}
             </Revelar>
           </li>
         ))}

@@ -2,11 +2,24 @@
 // Só fatos dos materiais da Nicole e de docs/contexto.md. Nada de resultados, clientes ou números não confirmados.
 // `pendencias` é interno (não aparece no site): ver docs/envios-pendentes.md.
 
+import { ensaiosFotografia } from "./fotografia";
+
 export type Midia = {
   src: string;
   alt: string;
   credito: string;
   autorizacaoImagem: "confirmada" | "pendente";
+  /** Dimensões reais do arquivo, para reservar espaço (sem CLS). */
+  largura: number;
+  altura: number;
+};
+
+/** Grupo de fotos de um mesmo ensaio (usado na galeria da página do case). */
+export type Ensaio = {
+  id: string;
+  titulo: string;
+  descricao?: string;
+  midia: Midia[];
 };
 
 export type Case = {
@@ -26,6 +39,8 @@ export type Case = {
   descricao: string[];
   destaques: { titulo: string; itens: string[] };
   midia: Midia[];
+  /** Galerias agrupadas por ensaio (cases de fotografia). */
+  ensaios?: Ensaio[];
   pendencias: string[];
 };
 
@@ -225,13 +240,20 @@ export const cases: Case[] = [
       ],
     },
     midia: [],
+    ensaios: ensaiosFotografia,
     pendencias: [
-      "Autorizações de imagem existem (Brenno, 2026-11-30): guardar por escrito, fora do git.",
-      "Fotos já selecionadas no Drive (pasta FOTOGRAFIA): a sessão não baixa arquivos do Drive. Enviar por aqui ou liberar o acesso.",
+      "Autorizações de imagem existem (Brenno, 2026-11-30): registrar por escrito, fora do git, incluindo a dos responsáveis pela criança dos pijamas infantis.",
+      "Confirmar com a Nicole o rótulo do case (encomenda, projeto pessoal ou acadêmico).",
       "Vídeo do projeto vela para todos: versão leve.",
+      "Halloween 01 é um recorte horizontal baixo (1179x334): confirmar se a Nicole tem a versão inteira.",
     ],
   },
 ];
+
+/** Primeira imagem do case (capa na lista de projetos). */
+export function capaDoCase(c: Case): Midia | undefined {
+  return c.midia[0] ?? c.ensaios?.[0]?.midia[0];
+}
 
 export function pegarCase(slug: string) {
   return cases.find((c) => c.slug === slug);

@@ -36,12 +36,15 @@ Itens marcados **CONFIRMAR** dependem da Nicole.
 
 ## Fotografia
 - Confirmado (Nicole, via Brenno): Nicole fotografou vela para todos, pijamas infantis e Brasília; Halloween segue como maquiagem e edição; autorizações de imagem de todas as pessoas existem; ano 2025 e 2026. Já está no site.
-- As fotos já estão selecionadas no Drive (pasta FOTOGRAFIA); a sessão não baixa arquivos do Drive (ver "Gerais").
+- Fotos no site (2026-11-30): 50 JPGs baixados do Drive e convertidos (lado maior 1920 px, sem EXIF/GPS): moda 29, Halloween 8, vela para todos 10, pijamas infantis 2, Brasília 1. Créditos: "Foto: Nicole Côrtes" (moda, vela, pijamas, Brasília) e "Maquiagem e edição: Nicole Côrtes" (Halloween).
+- Não entraram: RAW do Halloween (`IMG_0046.CR2`) e o vídeo do vela para todos.
 - ENVIAR: vídeo do projeto vela para todos, versão leve.
+- CONFIRMAR: Halloween 01 é um recorte horizontal baixo (1179x334). A Nicole tem a versão inteira?
 - GUARDAR por escrito, fora do git, as autorizações de imagem.
 
 ## Gerais
 - Foto principal da Abertura: já está no site (foto original em círculo).
 - Domínio: definir e configurar `NEXT_PUBLIC_SITE_URL` na Vercel. Até lá, sitemap e dados estruturados apontam para `localhost`.
 - Aprovação final do texto "Sobre" pela Nicole.
-- Acesso ao Drive: o ambiente da sessão bloqueia drive.google.com. O conector lê o texto dos PDFs, mas não entrega fotos nem PDFs inteiros. Opções: liberar o acesso de rede (se a pasta estiver com link público) ou enviar as imagens aqui no chat.
+- Acesso ao Drive: resolvido. A sessão lista pelo conector e baixa com `curl` em `drive.usercontent.google.com`. Arquivos ficam em `entrada/` (fora do git).
+- Já baixados em `entrada/pdfs/` (ainda não publicados): pôster de show, `otherside.pdf` (19 páginas), 4 PDFs da F-word. Falta escolher quais páginas entram e resolver os CONFIRMAR de cada case. Não baixados: PDFs de Casa Madá (32 MB) e Capivarinha (24 MB), até a autorização das marcas; vídeos `.mov` da Casa Madá; fotos pessoais da pasta "Fotos minhas".

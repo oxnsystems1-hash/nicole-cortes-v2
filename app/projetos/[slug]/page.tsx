@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cases, pegarCase } from "@/content/cases";
 import { site } from "@/content/site";
+import { GaleriaEnsaio } from "@/components/galeria-ensaio";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -67,9 +68,25 @@ export default async function PaginaProjeto({
           <h1 className="titulo-principal mt-4">{c.titulo}</h1>
         </header>
 
-        <div className="col-span-4 mt-10 flex aspect-[16/9] items-end bg-areia p-4 text-sm md:col-span-full md:mt-16">
-          PENDENTE: imagens do projeto
-        </div>
+        {c.ensaios && c.ensaios.length > 0 ? (
+          <section
+            aria-labelledby="fotos-titulo"
+            className="col-span-4 mt-10 md:col-span-full md:mt-16"
+          >
+            <h2 id="fotos-titulo" className="titulo-secao">
+              Fotos do projeto
+            </h2>
+            <div className="mt-8 grid grid-cols-1">
+              {c.ensaios.map((e, i) => (
+                <GaleriaEnsaio key={e.id} ensaio={e} primeira={i === 0} />
+              ))}
+            </div>
+          </section>
+        ) : (
+          <div className="col-span-4 mt-10 flex aspect-[16/9] items-end bg-areia p-4 text-sm md:col-span-full md:mt-16">
+            PENDENTE: imagens do projeto
+          </div>
+        )}
 
         <section className="col-span-4 mt-12 md:col-span-5 md:mt-24">
           <h2 className="titulo-secao">Meu papel</h2>
