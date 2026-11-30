@@ -4,6 +4,7 @@
 Páginas:
 - /: capa, sobre, projetos, especialidade (o que posso criar) e contato.
 - /sobre-em-texto: resumo em texto simples (sobre, projetos, serviços, contato).
+- /projetos/brandbook-f-word: brandbook da marca da revista F-word (projeto acadêmico).
 - /projetos/casa-mada: estratégia de conteúdo e posicionamento (projeto acadêmico para cliente real).
 - /projetos/capivarinha: plano de mídia paga (projeto acadêmico).
 - /projetos/otherside: brandbook de marca de moda (projeto acadêmico em equipe).

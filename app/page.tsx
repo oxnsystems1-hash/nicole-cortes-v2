@@ -41,13 +41,13 @@ export default function Home() {
               </div>
             </Revelar>
             <Revelar className="col-span-4 md:col-span-4 md:col-start-9">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-areia md:aspect-[4/5]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-areia">
                 <Image
                   src={foto.src}
                   alt={foto.alt}
                   fill
                   sizes="(min-width: 768px) 30vw, 90vw"
-                  className="object-cover object-[60%_center]"
+                  className="object-cover object-center"
                 />
               </div>
             </Revelar>

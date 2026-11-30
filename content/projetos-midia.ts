@@ -459,7 +459,7 @@ export const ensaiosPoster: Ensaio[] = [
   },
 ];
 
-export const ensaiosFword: Ensaio[] = [
+export const ensaiosBrandbook: Ensaio[] = [
   {
     id: "brandbook",
     titulo: "Brand book da revista F-word",
@@ -563,6 +563,9 @@ export const ensaiosFword: Ensaio[] = [
       },
     ],
   },
+];
+
+export const ensaiosFword: Ensaio[] = [
   {
     id: "fotografia-de-moda",
     titulo: "Fotografia de moda nunca foi só sobre roupa",
@@ -816,6 +819,69 @@ export const ensaiosFword: Ensaio[] = [
     ],
   },
   {
+    id: "sindrome",
+    titulo: "Síndrome de meia-noite em Paris: por que a geração Z está obcecada pelos anos 2000",
+    ampliar: true,
+    midia: [
+      {
+        src: "/images/projetos/fword-sindrome/01.jpg",
+        alt: "Capa do post “Síndrome de meia-noite em Paris: por que a geração Z está obcecada pelos anos 2000”, com texto de Vini Satin, @FWORDBR.",
+        credito: "Texto: Vini Satin · criação do post: Nicole Côrtes",
+        autorizacaoImagem: "confirmada",
+        largura: 1200,
+        altura: 1500,
+      },
+      {
+        src: "/images/projetos/fword-sindrome/02.jpg",
+        alt: "Post: basta abrir o TikTok ou o Instagram para perceber que os anos 2000 voltaram, e a obsessão da geração Z vai além da moda.",
+        credito: "Texto: Vini Satin · criação do post: Nicole Côrtes",
+        autorizacaoImagem: "confirmada",
+        largura: 1200,
+        altura: 1500,
+      },
+      {
+        src: "/images/projetos/fword-sindrome/03.jpg",
+        alt: "Post: existe um fascínio por uma época que parecia mais espontânea, mais divertida e menos dominada por algoritmos.",
+        credito: "Texto: Vini Satin · criação do post: Nicole Côrtes",
+        autorizacaoImagem: "confirmada",
+        largura: 1200,
+        altura: 1500,
+      },
+      {
+        src: "/images/projetos/fword-sindrome/04.jpg",
+        alt: "Post: a cultura pop dos anos 2000 foi construída por figuras como Britney Spears, Gisele Bündchen e Paris Hilton, e a indústria transformou a nostalgia em produto.",
+        credito: "Texto: Vini Satin · criação do post: Nicole Côrtes",
+        autorizacaoImagem: "confirmada",
+        largura: 1200,
+        altura: 1500,
+      },
+      {
+        src: "/images/projetos/fword-sindrome/05.jpg",
+        alt: "Post: no filme Meia-noite em Paris o protagonista idealiza o passado; a geração Z parece viver algo semelhante ao revisitar os anos 2000.",
+        credito: "Texto: Vini Satin · criação do post: Nicole Côrtes",
+        autorizacaoImagem: "confirmada",
+        largura: 1200,
+        altura: 1500,
+      },
+      {
+        src: "/images/projetos/fword-sindrome/06.jpg",
+        alt: "Post: vestir uma peça Y2K, carregar uma câmera digital ou ouvir música em um iPod cria conexão com um tempo mais otimista; talvez a nostalgia seja uma resposta cultural a um mundo acelerado demais.",
+        credito: "Texto: Vini Satin · criação do post: Nicole Côrtes",
+        autorizacaoImagem: "confirmada",
+        largura: 1200,
+        altura: 1500,
+      },
+      {
+        src: "/images/projetos/fword-sindrome/07.jpg",
+        alt: "Post final: “Ficou com vontade de saber mais? O artigo completo está te esperando no link da bio!”",
+        credito: "Texto: Vini Satin · criação do post: Nicole Côrtes",
+        autorizacaoImagem: "confirmada",
+        largura: 1200,
+        altura: 1500,
+      },
+    ],
+  },
+  {
     id: "como-acessar",
     titulo: "Como acessar o nosso site",
     ampliar: true,
@@ -915,6 +981,20 @@ export const videosCasaMada: Video[] = [
 /** Texto integral do artigo da Nicole (documento do Drive), para existir como texto real no HTML. */
 export const textosFword: TextoCompleto[] = [
   {
+    titulo: "Brasil: mercado de moda sem identidade?",
+    credito: "Texto: Nicole Côrtes",
+    paragrafos: [
+      "A moda brasileira não sofre pela falta de identidade, mas pela dificuldade de valorizar e consolidar sua própria diversidade cultural em um mercado globalizado dominado por referências estrangeiras e pelo consumo acelerado das tendências digitais.",
+      "A moda é a nossa primeira forma de comunicação visual, ela funciona como uma ferramenta de expressão que traduz quem somos. Lá nos anos de 1500 com a chegada nas Américas, os países da América Latina sofreram muito da influência dos países europeus, principalmente no mundo da moda. As formas de vestir, comer, falar da população nativa, foram totalmente moldadas às formas que os Europeus queriam, a ideia do “embranquecimento” da época. Uma nação que é rica em diversidade, cultura e belezas naturais e vive uma estrutura de desigualdade e descaso imposta por suas elites. Como disse o filósofo Darcy Ribeiro: “O povo brasileiro não está preparado para tanta beleza”.",
+      "Olhando por esse ponto, o Brasil talvez tenha identidade demais, mas pouca valorização dela dentro da própria indústria. A “falta de identidade” no mercado de moda brasileiro é uma crítica comum, mas que esconde uma indústria de R$ 265,8 bilhões dividida entre o uso da criatividade e a dependência de tendências globais. A moda nacional sofre influência direta do mercado internacional, principalmente europeu e norte-americano, mas também utiliza elementos culturais nacionais como estratégia de diferenciação. A moda contemporânea vive uma crise de originalidade causada pela velocidade das tendências, influência dos algoritmos e consumo visual das redes sociais. Em vez de estilos duradouros e identidades próprias, surgem “microtendências” que viralizam rapidamente e desaparecem em poucas semanas.",
+      "A moda é um dos setores mais influenciados pela globalização. Com o avanço da internet, das redes sociais e das grandes marcas internacionais, tendências produzidas em outros países chegam rapidamente ao Brasil e influenciam o comportamento dos consumidores. Dessa forma, o mercado da moda nacional sofre impactos econômicos, culturais e sociais causados pela forte presença da moda internacional. No ano de 2018, Jorge Grimberg, jornalista de tendências, escreveu para o Business of Fashion: “Os jornalistas internacionais amavam vir pro Brasil, eles adoravam nossa cultura, energia, as pessoas, mas quando os desfiles começavam eles reconheciam referências demais e tinham dificuldade de entender porque fazer um desfile tão grandioso para apresentar uma moda que já tinha sido mostrada fora do Brasil.” E desde então a moda brasileira vem se moldando e aos poucos criando sua própria identidade, e grandes designers começaram a surgir, Airon Martin, fundador da Misci, ganha seu destaque trazendo referências da cultura brasileira para o mercado de luxo tradicional. Hisan Silva e Pedro Batalha, fundadores da Dendezeiro, transformaram elementos da cultura popular nordestina em moda conceitual. Patricia Bonaldi, fundadora da Patbo, começou com foco em bordados artesanais e vestidos sofisticados e se tornou referência no mercado de luxo feminino.",
+      "A moda brasileira possui características próprias que se destacam internacionalmente, como o uso de cores vibrantes, estampas tropicais e referências culturais nacionais. Assim, mesmo sofrendo influência externa, o Brasil também contribui para a diversidade da moda mundial. A crise da originalidade não significa o fim da criatividade, mas a transformação da moda em um sistema acelerado de referências, pertencimento e repetição digital.",
+    ],
+  },
+];
+
+export const textosBrandbook: TextoCompleto[] = [
+  {
     titulo: "Brand book da revista F-word",
     credito: "Material da marca F-word",
     paragrafos: [
@@ -927,17 +1007,6 @@ export const textosFword: TextoCompleto[] = [
       "Público-alvo, perfil. Vê moda como expressão identitária, não só estética. Tem repertório cultural (ou busca ter). Consome conteúdo de forma crítica (não aceita tudo pronto). Se interessa por: comportamento humano; estética; simbologia; movimentos culturais. Tem uma relação forte com: internet como formadora de visão de mundo; nichos e subculturas; senso de pertencimento + individualidade. Consome: revistas digitais independentes; perfis curatoriais no Instagram/TikTok; vídeos ensaísticos (YouTube); newsletters. Segue: influenciadores de moda com discurso (não só look do dia); criadores com estética autoral. Comportamentos: salva conteúdo para refletir depois; compartilha coisas que “dizem algo”; gosta de se sentir parte de uma geração que está moldando algo.",
       "Do’s. Falar sobre moda com uma visão autêntica de comportamento, pertencimento e diferenciação. Oferecer uma perspectiva nova sobre um nicho tradicional e trazer um ar de novo. Gerar e fomentar debates acadêmicos sobre moda, arte, cultura e sociedade. Manter a ética, responsabilidade e profissionalismo na conduta. Posicionar a marca como detentora de conhecimento, além de incentivadora de discussões.",
       "Dont’s. Utilizar a marca e suas plataformas para promover discursos de cunho parcial e artigo de opinião pessoal. Utilizar qualquer elemento gráfico da marca (logo) fora do que for orientado, ou seja, modificações ou utilização de outras paletas de cores ou tipografias. Esvaziar pautas e/ou debates trazendo temas rasos e que não tenham valor para o consumidor final. Agir a despeito da marca e sua equipe, seguindo por vontade pessoal e própria.",
-    ],
-  },
-  {
-    titulo: "Brasil: mercado de moda sem identidade?",
-    credito: "Texto: Nicole Côrtes",
-    paragrafos: [
-      "A moda brasileira não sofre pela falta de identidade, mas pela dificuldade de valorizar e consolidar sua própria diversidade cultural em um mercado globalizado dominado por referências estrangeiras e pelo consumo acelerado das tendências digitais.",
-      "A moda é a nossa primeira forma de comunicação visual, ela funciona como uma ferramenta de expressão que traduz quem somos. Lá nos anos de 1500 com a chegada nas Américas, os países da América Latina sofreram muito da influência dos países europeus, principalmente no mundo da moda. As formas de vestir, comer, falar da população nativa, foram totalmente moldadas às formas que os Europeus queriam, a ideia do “embranquecimento” da época. Uma nação que é rica em diversidade, cultura e belezas naturais e vive uma estrutura de desigualdade e descaso imposta por suas elites. Como disse o filósofo Darcy Ribeiro: “O povo brasileiro não está preparado para tanta beleza”.",
-      "Olhando por esse ponto, o Brasil talvez tenha identidade demais, mas pouca valorização dela dentro da própria indústria. A “falta de identidade” no mercado de moda brasileiro é uma crítica comum, mas que esconde uma indústria de R$ 265,8 bilhões dividida entre o uso da criatividade e a dependência de tendências globais. A moda nacional sofre influência direta do mercado internacional, principalmente europeu e norte-americano, mas também utiliza elementos culturais nacionais como estratégia de diferenciação. A moda contemporânea vive uma crise de originalidade causada pela velocidade das tendências, influência dos algoritmos e consumo visual das redes sociais. Em vez de estilos duradouros e identidades próprias, surgem “microtendências” que viralizam rapidamente e desaparecem em poucas semanas.",
-      "A moda é um dos setores mais influenciados pela globalização. Com o avanço da internet, das redes sociais e das grandes marcas internacionais, tendências produzidas em outros países chegam rapidamente ao Brasil e influenciam o comportamento dos consumidores. Dessa forma, o mercado da moda nacional sofre impactos econômicos, culturais e sociais causados pela forte presença da moda internacional. No ano de 2018, Jorge Grimberg, jornalista de tendências, escreveu para o Business of Fashion: “Os jornalistas internacionais amavam vir pro Brasil, eles adoravam nossa cultura, energia, as pessoas, mas quando os desfiles começavam eles reconheciam referências demais e tinham dificuldade de entender porque fazer um desfile tão grandioso para apresentar uma moda que já tinha sido mostrada fora do Brasil.” E desde então a moda brasileira vem se moldando e aos poucos criando sua própria identidade, e grandes designers começaram a surgir, Airon Martin, fundador da Misci, ganha seu destaque trazendo referências da cultura brasileira para o mercado de luxo tradicional. Hisan Silva e Pedro Batalha, fundadores da Dendezeiro, transformaram elementos da cultura popular nordestina em moda conceitual. Patricia Bonaldi, fundadora da Patbo, começou com foco em bordados artesanais e vestidos sofisticados e se tornou referência no mercado de luxo feminino.",
-      "A moda brasileira possui características próprias que se destacam internacionalmente, como o uso de cores vibrantes, estampas tropicais e referências culturais nacionais. Assim, mesmo sofrendo influência externa, o Brasil também contribui para a diversidade da moda mundial. A crise da originalidade não significa o fim da criatividade, mas a transformação da moda em um sistema acelerado de referências, pertencimento e repetição digital.",
     ],
   },
 ];

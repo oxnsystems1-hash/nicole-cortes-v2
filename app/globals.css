@@ -55,20 +55,21 @@ body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.5; letter
   color: var(--color-bordo);
 }
 
-/* Faixa de listras verticais bordô sobre creme, com borda irregular de carimbo (filtro #carimbo no layout). */
-.listras {
-  --w: clamp(0.9rem, 2.6vw, 2rem);
-  height: var(--h, 4rem);
-  background: repeating-linear-gradient(90deg, var(--color-bordo) 0 var(--w), var(--color-off-white) var(--w) calc(var(--w) * 2));
-}
-.listras-inv {
-  background: repeating-linear-gradient(90deg, var(--color-off-white) 0 var(--w), var(--color-bordo) var(--w) calc(var(--w) * 2));
-}
-
-/* Fundo de listras de tela cheia (slides de projeto do Canva), sem o filtro de carimbo para não pesar. */
+/* Listras que se encaixam: o número de listras é fixo (ímpar), então a primeira e a última são sempre bordô,
+   inteiras, nas duas pontas, em qualquer largura de tela. */
+.listras,
 .listras-fundo {
-  --w: clamp(1.1rem, 3.4vw, 2.6rem);
-  background: repeating-linear-gradient(90deg, var(--color-off-white) 0 var(--w), var(--color-bordo) var(--w) calc(var(--w) * 2));
+  --n: 25;
+  --c: calc(100% / var(--n));
+  background: repeating-linear-gradient(90deg, var(--color-bordo) 0 var(--c), var(--color-off-white) var(--c) calc(var(--c) * 2));
+}
+@media (max-width: 767px) {
+  .listras,
+  .listras-fundo { --n: 13; }
+}
+.listras { height: var(--h, 4rem); }
+.listras-inv {
+  background: repeating-linear-gradient(90deg, var(--color-off-white) 0 var(--c), var(--color-bordo) var(--c) calc(var(--c) * 2));
 }
 
 /* Cartão creme com moldura bordô (projetos grandes do Canva). */

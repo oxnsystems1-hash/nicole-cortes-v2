@@ -27,6 +27,8 @@ export function FaixaTrabalho({
   const [inicio, setInicio] = useState(true);
   const [fim, setFim] = useState(false);
   const [atual, setAtual] = useState(1);
+  const [auto, setAuto] = useState(true);
+  const parado = useRef(false);
 
   const atualizar = useCallback(() => {
     const el = faixa.current;
@@ -51,6 +53,68 @@ export function FaixaTrabalho({
     };
   }, [atualizar]);
 
+  // Rolagem automática lenta, só quando a fileira está na tela. Pausa ao passar o mouse, tocar ou focar,
+  // e some com prefers-reduced-motion. No fim, volta ao começo e recomeça. O botão "Pausar" liga e desliga.
+  useEffect(() => {
+    const el = faixa.current;
+    if (!el || !auto) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visivel = false;
+    let quadro = 0;
+    let ultimo = 0;
+    let pos = el.scrollLeft;
+    let esperaAte = 0;
+    const io = new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+    });
+    io.observe(el);
+    const passo = (t: number) => {
+      const dt = Math.min(64, t - ultimo);
+      ultimo = t;
+      if (visivel && !parado.current && t > esperaAte) {
+        if (Math.abs(el.scrollLeft - pos) > 2) pos = el.scrollLeft; // a pessoa mexeu: segue de onde ela parou
+        const fim = el.scrollWidth - el.clientWidth;
+        if (pos >= fim - 1) {
+          esperaAte = t + 1800;
+          pos = 0;
+          el.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          pos = Math.min(fim, pos + 0.045 * dt);
+          el.scrollLeft = pos;
+        }
+      }
+      quadro = requestAnimationFrame(passo);
+    };
+    quadro = requestAnimationFrame(passo);
+    const pausar = () => {
+      parado.current = true;
+    };
+    const retomar = () => {
+      parado.current = false;
+    };
+    let toque = 0;
+    const aoTocar = () => {
+      parado.current = true;
+      window.clearTimeout(toque);
+      toque = window.setTimeout(retomar, 4000);
+    };
+    el.addEventListener("pointerenter", pausar);
+    el.addEventListener("pointerleave", retomar);
+    el.addEventListener("focusin", pausar);
+    el.addEventListener("focusout", retomar);
+    el.addEventListener("touchstart", aoTocar, { passive: true });
+    return () => {
+      cancelAnimationFrame(quadro);
+      io.disconnect();
+      window.clearTimeout(toque);
+      el.removeEventListener("pointerenter", pausar);
+      el.removeEventListener("pointerleave", retomar);
+      el.removeEventListener("focusin", pausar);
+      el.removeEventListener("focusout", retomar);
+      el.removeEventListener("touchstart", aoTocar);
+    };
+  }, [auto]);
+
   const mover = (sentido: 1 | -1) => {
     const el = faixa.current;
     if (!el) return;
@@ -68,6 +132,14 @@ export function FaixaTrabalho({
           <p className="mt-1 text-xs">{creditos.join(" · ")}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setAuto((v) => !v)}
+            aria-pressed={!auto}
+            className="hidden text-xs underline underline-offset-4 hover:text-vinho motion-safe:inline"
+          >
+            {auto ? "Pausar rolagem" : "Retomar rolagem"}
+          </button>
           <p className="sr-only" aria-live="polite">
             Item {atual} de {midia.length + videos.length}
           </p>
@@ -100,7 +172,7 @@ export function FaixaTrabalho({
         role="group"
         tabIndex={0}
         aria-label={`Imagens do projeto ${titulo}`}
-        className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 focus-visible:outline-offset-[-3px] [scroll-snap-type:x_proximity] scroll-px-5 md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
+        className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 focus-visible:outline-offset-[-3px] scroll-px-5 md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
       >
         <ul className="flex items-start gap-3 md:gap-4">
           {midia.map((m) => {

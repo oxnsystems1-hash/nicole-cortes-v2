@@ -9,7 +9,9 @@ import {
   ensaiosOtherside,
   ensaiosPoster,
   ensaiosFword,
+  ensaiosBrandbook,
   textosFword,
+  textosBrandbook,
   videosCasaMada,
 } from "./projetos-midia";
 
@@ -95,6 +97,8 @@ function caseDeEnsaio(
     tituloDuplo?: [string, string];
     textoCanva?: string[];
     formato?: "cartao" | "faixa";
+    /** Números (1, 2, 3...) das únicas fotos que entram, na ordem do slide da Nicole. Sem isso, entram todas. */
+    selecionadas?: number[];
     oculto?: boolean;
     resumo: (fotos: number) => string;
     descricao: string[];
@@ -105,7 +109,8 @@ function caseDeEnsaio(
 ): Case {
   const ensaio = ensaiosFotografia.find((e) => e.id === id);
   if (!ensaio) throw new Error(`Ensaio não encontrado: ${id}`);
-  const n = ensaio.midia.length;
+  const midia = d.selecionadas ? d.selecionadas.map((i) => ensaio.midia[i - 1]) : ensaio.midia;
+  const n = midia.length;
   return {
     slug: d.slug,
     titulo: ensaio.titulo,
@@ -123,10 +128,10 @@ function caseDeEnsaio(
     descricao: d.descricao,
     destaques: {
       titulo: "Sobre o ensaio",
-      itens: [`${n} ${n === 1 ? "foto" : "fotos"}`, ...Array.from(new Set(ensaio.midia.map((m) => m.credito)))],
+      itens: [`${n} ${n === 1 ? "foto" : "fotos"}`, ...Array.from(new Set(midia.map((m) => m.credito)))],
     },
     midia: [],
-    ensaios: [{ ...ensaio, descricao: undefined }],
+    ensaios: [{ ...ensaio, descricao: undefined, midia }],
     pendencias: d.pendencias,
   };
 }
@@ -276,11 +281,11 @@ const todosOsCases: Case[] = [
       titulo: "Posts",
       itens: [
         "A moda como instrumento de posicionamento: Anitta e a era Equilibrium",
+        "Síndrome de meia-noite em Paris: por que a geração Z está obcecada pelos anos 2000",
         "A moda virou tabuleiro de interesses financeiros",
         "Fotografia de moda nunca foi só sobre roupa",
         "O Brasil tem identidade?",
         "Como acessar o nosso site",
-        "Brand book da revista F-word (missão, tom e voz, logo, paleta, tipografia e público-alvo)",
         "Artigo: Brasil: mercado de moda sem identidade?",
       ],
     },
@@ -289,6 +294,35 @@ const todosOsCases: Case[] = [
     textos: textosFword,
     pendencias: [
       "Confirmar o link de publicação do artigo da Nicole antes de citá-lo.",
+    ],
+  },
+  {
+    slug: "brandbook-f-word",
+    titulo: "Brandbook F-word",
+    tituloDuplo: ["Brandbook", "F-WORD"],
+    textoCanva: [
+      "Brandbook da revista F-word: missão e propósito, tom e voz, moodboard, logo, paleta, tipografia e público-alvo.",
+      "Participei criação da marca",
+    ],
+    ano: "2026",
+    rotulo: "Projeto acadêmico: brandbook da marca da revista F-word",
+    papel: "Participei da criação da marca.",
+    creditos: [],
+    criadoraUnica: false,
+    resumo: "Brandbook (guia de marca) da revista F-word: missão e propósito, tom e voz, moodboard, logo, paleta, tipografia e público-alvo.",
+    descricao: [
+      "Brandbook da revista F-word (@FWORDBR): reúne missão e propósito, tom e voz, moodboard, logo e conceito, paleta de cores, tipografia e público-alvo da marca.",
+      "A Nicole participou da criação da marca, como informou no portfólio dela.",
+    ],
+    destaques: {
+      titulo: "O que o brandbook traz",
+      itens: ["Missão e propósito", "Tom e voz", "Moodboard", "Logo e conceito", "Paleta", "Tipografia", "Público-alvo", "Do’s e dont’s"],
+    },
+    midia: [],
+    ensaios: ensaiosBrandbook,
+    textos: textosBrandbook,
+    pendencias: [
+      "O PDF não traz créditos de quem fez o brandbook; o papel vem do Canva da Nicole (participou da criação da marca). Confirmar o texto do cartão com ela.",
     ],
   },
   {
@@ -314,6 +348,7 @@ const todosOsCases: Case[] = [
   caseDeEnsaio("moda", {
     slug: "fotografia-de-moda",
     tituloDuplo: ["Fotografia", "de moda"],
+    selecionadas: [9, 12, 26, 14, 16],
     textoCanva: ["Projeto Acadêmico da matéria de Fotografia, o projeto tinha que ser desempenhado para que trabalhesse recursos basicos da fotografia como luzes e proporções."],
     formato: "faixa",
     rotulo: "Projeto acadêmico da matéria de Fotografia",
@@ -329,6 +364,7 @@ const todosOsCases: Case[] = [
   caseDeEnsaio("halloween", {
     slug: "ensaio-de-halloween",
     tituloDuplo: ["Ensaio", "halloween"],
+    selecionadas: [5, 4, 2, 3, 6],
     textoCanva: ["Projeto Acadêmico da matéria de Fotografia em grupo para desenvolver um ensaio com o tema halloween, que escolhemos o personagem Tate Langdon numa versão mais fashion."],
     formato: "faixa",
     rotulo: "Projeto acadêmico da matéria de Fotografia, em grupo",
@@ -344,6 +380,7 @@ const todosOsCases: Case[] = [
   caseDeEnsaio("vela-para-todos", {
     slug: "projeto-vela-para-todos",
     tituloDuplo: ["Projeto", "vela para todos"],
+    selecionadas: [9, 6, 8, 7, 10],
     textoCanva: ["Projeto Acadêmico da matéria de Fotografia que fotografei o projeto social \"vela para todos\", que incluia pessoas com deficiência no esporte."],
     formato: "faixa",
     rotulo: "Projeto acadêmico da matéria de Fotografia",
@@ -389,7 +426,19 @@ export function capaDoCase(c: Case): Midia | undefined {
 }
 
 /** Projetos do portfólio (sem os que a Nicole tirou do Canva). */
-export const cases: Case[] = todosOsCases.filter((c) => !c.oculto);
+const ORDEM = [
+  "revista-f-word",
+  "brandbook-f-word",
+  "casa-mada",
+  "otherside",
+  "fotografia-de-moda",
+  "capivarinha",
+  "ensaio-de-halloween",
+  "projeto-vela-para-todos",
+];
+export const cases: Case[] = todosOsCases
+  .filter((c) => !c.oculto)
+  .sort((a, b) => ORDEM.indexOf(a.slug) - ORDEM.indexOf(b.slug));
 
 export function pegarCase(slug: string) {
   return cases.find((c) => c.slug === slug);
