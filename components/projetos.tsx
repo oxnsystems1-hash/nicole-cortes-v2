@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cases, todasAsImagens } from "@/content/cases";
 import { Revelar } from "./revelar";
 import { FaixaTrabalho } from "./faixa-trabalho";
@@ -43,6 +44,15 @@ export function Projetos() {
               ))}
             </div>
           );
+          // A linha "Abrir o projeto" leva à página do projeto; fica em todos os formatos.
+          const abrir = (
+            <Link
+              href={`/projetos/${c.slug}`}
+              className="mt-5 inline-block text-sm underline underline-offset-4 hover:text-vinho"
+            >
+              Abrir o projeto {c.titulo}
+            </Link>
+          );
 
           if (c.formato === "posts" && c.ensaios) {
             const ids = ["fotografia-de-moda", "brasil-identidade", "tabuleiro", "transicao", "sindrome"];
@@ -54,7 +64,10 @@ export function Projetos() {
               <li key={c.slug}>
                 <Revelar className="grid-editorial items-start gap-y-6 py-12 md:py-20">
                   <div className="col-span-4 md:col-span-5">{titulo}</div>
-                  <div className="col-span-4 md:col-span-6 md:col-start-7 [&>div]:mt-0">{corpo}</div>
+                  <div className="col-span-4 md:col-span-6 md:col-start-7 [&>div]:mt-0">
+                    {corpo}
+                    {abrir}
+                  </div>
                   <PostsRevista
                     posts={posts}
                     artigo={ac && capa && paginas ? { titulo: ac.titulo, texto: ac.texto, capa, paginas } : undefined}
@@ -68,7 +81,10 @@ export function Projetos() {
               <li key={c.slug}>
                 <Revelar className="grid-editorial items-start gap-y-6 py-12 md:py-20">
                   <div className="col-span-4 md:col-span-5">{titulo}</div>
-                  <div className="col-span-4 md:col-span-6 md:col-start-7 [&>div]:mt-0">{corpo}</div>
+                  <div className="col-span-4 md:col-span-6 md:col-start-7 [&>div]:mt-0">
+                    {corpo}
+                    {abrir}
+                  </div>
                   <FaixaTrabalho titulo={c.titulo} midia={imagens} />
                 </Revelar>
               </li>
