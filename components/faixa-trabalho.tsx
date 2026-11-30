@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Midia } from "@/content/cases";
+import type { Midia, Video } from "@/content/cases";
 
 // Faixa horizontal com todos os slides, páginas e fotos de um projeto.
 // Rolagem manual e natural: deslizar com o dedo ou o mouse, setas do teclado, ou os botões
@@ -10,11 +10,13 @@ import type { Midia } from "@/content/cases";
 export function FaixaTrabalho({
   titulo,
   midia,
+  videos = [],
   ampliar = false,
   escuro = false,
 }: {
   titulo: string;
   midia: Midia[];
+  videos?: Video[];
   ampliar?: boolean;
   escuro?: boolean;
 }) {
@@ -62,15 +64,15 @@ export function FaixaTrabalho({
     <div className="col-span-full mt-8 md:mt-10">
       <div className="flex items-end justify-between gap-6">
         <div>
-          <p className="text-xs uppercase tracking-widest">Veja o trabalho · {midia.length} {midia.length === 1 ? "imagem" : "imagens"}</p>
+          <p className="text-xs uppercase tracking-widest">Veja o trabalho · {midia.length} {midia.length === 1 ? "imagem" : "imagens"}{videos.length > 0 && ` e ${videos.length} ${videos.length === 1 ? "vídeo" : "vídeos"}`}</p>
           <p className="mt-1 text-xs">{creditos.join(" · ")}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
           <p className="sr-only" aria-live="polite">
-            Imagem {atual} de {midia.length}
+            Item {atual} de {midia.length + videos.length}
           </p>
           <span aria-hidden className="hidden text-xs tracking-widest sm:inline">
-            {atual} / {midia.length}
+            {atual} / {midia.length + videos.length}
           </span>
           <button
             type="button"
@@ -101,6 +103,25 @@ export function FaixaTrabalho({
         className="-mx-5 mt-4 overflow-x-auto overscroll-x-contain px-5 pb-4 focus-visible:outline-offset-[-3px] [scroll-snap-type:x_proximity] scroll-px-5 md:-mx-[6vw] md:scroll-px-[6vw] md:px-[6vw]"
       >
         <ul className="flex items-start gap-3 md:gap-4">
+          {videos.map((v) => (
+            <li
+              key={v.src}
+              className="relative h-[360px] shrink-0 snap-start overflow-hidden bg-off-white/10 md:h-[440px]"
+              style={{ aspectRatio: `${v.largura} / ${v.altura}` }}
+            >
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={v.poster}
+                aria-label={v.titulo}
+                className="h-full w-full object-cover"
+              >
+                <source src={v.src} type="video/mp4" />
+                {v.descricao}
+              </video>
+            </li>
+          ))}
           {midia.map((m) => {
             const imagem = (
               <Image

@@ -80,10 +80,11 @@ export function Projetos() {
                   </Link>
                 );
               })()}
-              {todasAsImagens(c).length > 1 && (
+              {(todasAsImagens(c).length > 1 || (c.videos?.length ?? 0) > 0) && (
                 <FaixaTrabalho
                   titulo={c.titulo}
                   midia={todasAsImagens(c)}
+                  videos={c.videos}
                   ampliar={(c.ensaios ?? []).some((e) => e.ampliar)}
                   escuro
                 />
