@@ -21,7 +21,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.nome,
   description: site.frase,
-  openGraph: { title: site.nome, description: site.frase, locale: "pt_BR", type: "website" },
+  openGraph: {
+    title: site.nome,
+    description: site.frase,
+    locale: "pt_BR",
+    type: "website",
+    images: [{ url: site.fotoOriginal, width: 1920, height: 1080, alt: site.fotoAbertura.alt }],
+  },
 };
 
 const jsonLd = {

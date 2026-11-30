@@ -20,8 +20,12 @@ export const site = {
     { rotulo: "Projetos", href: "#projetos" },
     { rotulo: "Contato", href: "#contato" },
   ],
+  // Retrato recortado (fundo branco, fundido ao off-white por multiply) e original.
   fotoAbertura: {
-    pendente: true,
-    nota: "PENDENTE: foto editorial a ser escolhida com a Nicole (pasta Fotos minhas).",
+    src: "/images/nicole-abertura.jpg",
+    largura: 1920,
+    altura: 1080,
+    alt: "Retrato de Nicole Côrtes: cabelo cacheado escuro e longo, olhar direto para a câmera e sorriso discreto.",
   },
+  fotoOriginal: "/images/nicole-original.jpg",
 } as const;

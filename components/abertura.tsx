@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -18,7 +19,7 @@ export function Abertura() {
           .from("[data-anim='nome'] > span", { yPercent: 30, duration: 0.8, stagger: 0.12 })
           .from("[data-anim='frase']", { y: 16, duration: 0.6 }, "-=0.3")
           .from("[data-anim='circulo']", { scale: 0, opacity: 0, duration: 0.5 }, "-=0.4")
-          .from("[data-anim='foto']", { opacity: 0, duration: 0.8 }, "-=0.5");
+          .from("[data-anim='foto']", { y: 24, duration: 0.8 }, "-=0.5");
       });
       mm.add("(prefers-reduced-motion: reduce)", () => {
         // Sem animação: tudo visível e parado.
@@ -51,9 +52,21 @@ export function Abertura() {
 
       <div
         data-anim="foto"
-        className="col-span-4 mt-10 flex aspect-[4/5] items-start bg-areia p-4 md:col-span-5 md:col-start-8 md:row-span-2 md:mt-16"
+        className="relative col-span-4 mt-10 aspect-square bg-off-white md:col-span-5 md:col-start-8 md:row-span-2 md:mt-16"
       >
-        <p className="text-sm">{site.fotoAbertura.nota}</p>
+        <span
+          aria-hidden
+          className="absolute left-[46%] top-[4%] aspect-square w-[62%] -translate-x-1/2 rounded-full border border-vinho/40"
+        />
+        <Image
+          src={site.fotoAbertura.src}
+          alt={site.fotoAbertura.alt}
+          width={site.fotoAbertura.largura}
+          height={site.fotoAbertura.altura}
+          priority
+          sizes="(min-width: 768px) 40vw, 100vw"
+          className="relative h-full w-full object-cover object-center mix-blend-multiply"
+        />
       </div>
 
       <p className="col-span-4 mt-10 self-end border-t border-areia pt-3 text-sm uppercase tracking-widest md:col-span-7">
