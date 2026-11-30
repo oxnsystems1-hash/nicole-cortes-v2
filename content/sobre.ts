@@ -1,15 +1,15 @@
-// RASCUNHO do texto "sobre", só com fatos de docs/contexto.md (seções 2 e 4).
-// Precisa da aprovação da Nicole antes de publicar.
+// Texto "sobre" a partir das respostas CONFIRMADAS pela Nicole (1, 2, 3, 5, 6 e 12)
+// e de fatos de docs/contexto.md. Precisa da aprovação final dela antes de publicar.
 export const sobre = {
   titulo: "Sobre",
   paragrafos: [
-    "Nasci no meio de empreendedores. Meus pais são empreendedores, e por isso conheço por dentro as dificuldades e os desafios do mercado.",
-    "Minha família trabalha há muito tempo com confecção e moda. Sou modelo desde os 16 anos.",
-    "Estudo Publicidade e Propaganda e me interesso por comunicação, criatividade, design e construção de marcas. Tenho experiências em criação de conteúdo, produção audiovisual e estratégias para redes sociais.",
-    "Me move a curiosidade, a vontade de aprender e a possibilidade de transformar ideias em projetos com identidade, propósito e impacto.",
+    "Cresci no meio de empreendedores e aprendi cedo que o mercado muda o tempo todo: é preciso estar sempre inovando e se atualizando.",
+    "Desde criança estive ligada à confecção de roupas, o trabalho da minha família. No começo, nem tinha tanto interesse. Conforme fui crescendo, me apaixonei cada vez mais pela área e, principalmente, pela moda. Uma amiga me indicou para a agência dela e assim comecei como modelo, aos 16 anos.",
+    "Estudo Publicidade e Propaganda porque o curso reúne várias coisas de que gosto e me deixa aprender sobre áreas diferentes. Tenho experiências em criação de conteúdo, produção audiovisual e estratégias para redes sociais. Quando olho uma foto, um look ou uma campanha, percebo a cenografia, o estilo da fotografia e os looks, e observo se tudo se compõe e transmite o mesmo pensamento.",
+    "Quero que quem vê o meu trabalho sinta a originalidade dele, se identifique e tenha a confiança de que combina com essa pessoa.",
   ],
   pendente:
-    "PENDENTE: a Nicole ainda vai contar como começou como modelo, o que aprendeu e a história da família na confecção.",
+    "PENDENTE: aprovação final da Nicole. Respostas ainda marcadas como sugestão (perguntas 4, 7 a 11 e 13 a 16) ficaram de fora.",
 } as const;
 
 export const projetos = {
