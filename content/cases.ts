@@ -56,6 +56,10 @@ export type Video = {
 export type Case = {
   slug: string;
   titulo: string;
+  /** Título em dois tempos como no Canva: [palavra em script, resto em serifa]. */
+  tituloDuplo?: [string, string];
+  /** Fora do portfólio da Nicole (ela tirou do Canva): não aparece na lista, no sitemap nem tem página. */
+  oculto?: boolean;
   ano: string;
   rotulo: string;
   papel: string;
@@ -84,6 +88,8 @@ function caseDeEnsaio(
     slug: string;
     rotulo: string;
     papel: string;
+    tituloDuplo?: [string, string];
+    oculto?: boolean;
     resumo: (fotos: number) => string;
     descricao: string[];
     pendencias: string[];
@@ -97,6 +103,8 @@ function caseDeEnsaio(
   return {
     slug: d.slug,
     titulo: ensaio.titulo,
+    tituloDuplo: d.tituloDuplo,
+    oculto: d.oculto,
     ano: "2025 e 2026",
     rotulo: d.rotulo,
     papel: d.papel,
@@ -115,17 +123,18 @@ function caseDeEnsaio(
   };
 }
 
-export const cases: Case[] = [
+const todosOsCases: Case[] = [
   {
     slug: "casa-mada",
     titulo: "Casa Madá",
+    tituloDuplo: ["Casa", "madá"],
     ano: "2026",
-    rotulo: "Projeto acadêmico para cliente real: estratégia de conteúdo e posicionamento",
+    rotulo: "Projeto acadêmico para cliente real",
     papel:
-      "Participei de todas as etapas: planejamento, estratégia, criação e edição. Todos os vídeos do projeto foram feitos por mim.",
+      "Participei da criação dos conteúdos orgânicos, do planejamento, da criação e da edição. Todos os vídeos do projeto foram feitos por mim.",
     creditos: [],
     resumo:
-      "Diagnóstico e estratégia de comunicação para uma pizzaria de fermentação natural.",
+      "Diagnóstico e estratégia de comunicação para uma pizzaria de fermentação natural em Taguatinga.",
     descricao: [
       "O material faz o diagnóstico da pizzaria: pizzas de longa fermentação e massa leve, sabores que mudam todo mês, atendimento acolhedor e pouca comunicação estruturada.",
       "A oportunidade identificada é transformar o processo artesanal em um dos pilares da comunicação, mostrando como as pizzas são feitas e explicando a fermentação.",
@@ -151,10 +160,11 @@ export const cases: Case[] = [
   {
     slug: "capivarinha",
     titulo: "Capivarinha",
+    tituloDuplo: ["Estratégia", "capivarinha"],
     ano: "2026",
-    rotulo: "Projeto acadêmico (disciplina de tráfego pago)",
+    rotulo: "Projeto acadêmico, disciplina de tráfego pago",
     papel:
-      "Participei de todas as etapas: planejamento, estratégia, criação e edição.",
+      "Participei do planejamento, da estratégia e da criação do projeto.",
     creditos: [],
     resumo:
       "Plano de mídia paga de 30 dias para uma marca independente de ilustração e papelaria.",
@@ -183,9 +193,10 @@ export const cases: Case[] = [
   {
     slug: "otherside",
     titulo: "Otherside",
+    tituloDuplo: ["Otherside", "estratégia de marca"],
     ano: "2026",
     rotulo: "Projeto acadêmico em equipe",
-    papel: "Conversas com a marca e análise SWOT, dentro de um trabalho dividido entre a equipe.",
+    papel: "Participei da pesquisa e do rebranding da marca, da análise de mercado e da criação do posicionamento, dentro de um trabalho dividido entre a equipe.",
     creditos: [
       "João Lucas Peixoto",
       "Mariane Teles",
@@ -206,7 +217,7 @@ export const cases: Case[] = [
       "Brandbook de estratégia de marca de moda alternativa, feito em equipe de seis pessoas.",
     descricao: [
       "Brandbook de estratégia de marca para a Otherside, uma marca de roupas que se apresenta como ferramenta de expressão e usa o manifesto “Inconforme-se”.",
-      "O trabalho foi dividido entre as seis pessoas da equipe. A Nicole ficou com as conversas com a marca e com a análise SWOT.",
+      "O trabalho foi dividido entre as seis pessoas da equipe. Nicole participou da pesquisa e do rebranding da marca, da análise de mercado e da criação do posicionamento.",
     ],
     destaques: {
       titulo: "O que o brandbook traz",
@@ -223,7 +234,7 @@ export const cases: Case[] = [
     midia: [],
     ensaios: ensaiosOtherside,
     pendencias: [
-      "No PDF, o nome de Mariane Teles aparece junto da lâmina de SWOT. Confirmar com a Nicole o crédito da análise.",
+      "O papel agora vem do Canva dela (pesquisa, rebranding, análise de mercado e posicionamento). No PDF, o nome de Mariane Teles aparece junto da lâmina de SWOT: não afirmar que a análise SWOT é dela até confirmar.",
       "Confirmar se é projeto acadêmico e se a marca é real ou criada pela equipe.",
       "Ano.",
     ],
@@ -231,10 +242,11 @@ export const cases: Case[] = [
   {
     slug: "revista-f-word",
     titulo: "Revista F-word",
+    tituloDuplo: ["Revista", "F-WORD"],
     ano: "2026",
-    rotulo: "Conteúdo editorial para Instagram (@FWORDBR)",
+    rotulo: "Projeto acadêmico e conteúdo editorial para @fwordbr",
     papel:
-      "Autora do artigo “Brasil: mercado de moda sem identidade?”, publicado, e criadora de todos os posts que foram publicados.",
+      "Participei da criação da marca e do design do Instagram. Criei todos os posts publicados e escrevi o artigo “Brasil: mercado de moda sem identidade?”, publicado.",
     autores: ["Bianca Mei", "Duda Lucena", "Luke Xavier"],
     criadoraUnica: false,
     creditos: [
@@ -243,7 +255,7 @@ export const cases: Case[] = [
       "Post sobre fotografia de moda: texto de Luke Xavier",
     ],
     resumo:
-      "Posts de moda e cultura pop para o Instagram da revista, que levam ao site com os artigos completos.",
+      "Criação de marca e posts de moda e cultura para o Instagram da revista, que levaram ao site com artigos completos.",
     descricao: [
       "Posts para o Instagram da revista F-word (@FWORDBR) que resumem artigos de moda e cultura pop e levam o leitor ao artigo completo no site.",
       "Os temas dos posts incluem o sistema da moda e o Met Gala, a fotografia de moda e a identidade da moda brasileira, além de um post que ensina a acessar o site.",
@@ -264,12 +276,12 @@ export const cases: Case[] = [
     ensaios: ensaiosFword,
     textos: textosFword,
     pendencias: [
-      "Brand book da F-word: o PDF não traz créditos. Confirmar com a Nicole quem fez e qual foi o papel dela antes de afirmar autoria.",
       "Confirmar o link de publicação do artigo da Nicole antes de citá-lo.",
     ],
   },
   {
     slug: "poster-de-show",
+    oculto: true,
     titulo: "Pôster de show",
     ano: "2026",
     rotulo: "Exercício acadêmico de anúncios",
@@ -289,10 +301,11 @@ export const cases: Case[] = [
   },
   caseDeEnsaio("moda", {
     slug: "fotografia-de-moda",
-    rotulo: "Ensaio fotográfico de moda",
+    tituloDuplo: ["Fotografia", "de moda"],
+    rotulo: "Projeto acadêmico da matéria de Fotografia",
     papel:
       "Fotografei e participei de todas as etapas: planejamento, criação e edição. A modelo é uma colega de trabalho, que autorizou o uso das imagens.",
-    resumo: (n) => `Ensaio de moda fotografado por Nicole, com ${n} fotos.`,
+    resumo: () => "Projeto da matéria de Fotografia para trabalhar recursos básicos da fotografia, como luzes e proporções.",
     descricao: [
       "Ensaio de moda fotografado por Nicole. A modelo é uma colega de trabalho, que autorizou o uso das imagens.",
       "Nicole participou de todas as etapas: planejamento, criação, fotografia e edição das imagens.",
@@ -301,9 +314,10 @@ export const cases: Case[] = [
   }),
   caseDeEnsaio("halloween", {
     slug: "ensaio-de-halloween",
-    rotulo: "Ensaio fotográfico em conjunto",
+    tituloDuplo: ["Ensaio", "halloween"],
+    rotulo: "Projeto acadêmico da matéria de Fotografia, em grupo",
     papel: "Trabalho em conjunto: fiz a maquiagem e a edição das fotos.",
-    resumo: (n) => `Ensaio de Halloween feito em conjunto, com ${n} fotos. Nicole fez a maquiagem e a edição.`,
+    resumo: () => "Ensaio em grupo com o tema Halloween, que escolheu o personagem Tate Langdon em uma versão mais fashion. Fiz a maquiagem e a edição das fotos.",
     descricao: [
       "Ensaio de Halloween feito em conjunto. Nicole ficou com a maquiagem e a edição das fotos.",
     ],
@@ -313,9 +327,10 @@ export const cases: Case[] = [
   }),
   caseDeEnsaio("vela-para-todos", {
     slug: "projeto-vela-para-todos",
-    rotulo: "Projeto fotográfico",
+    tituloDuplo: ["Projeto", "vela para todos"],
+    rotulo: "Projeto acadêmico da matéria de Fotografia",
     papel: "Fotografei e participei de todas as etapas: planejamento, criação e edição.",
-    resumo: (n) => `Projeto vela para todos, fotografado por Nicole, com ${n} fotos.`,
+    resumo: () => "Fotografei o projeto social “vela para todos”, que incluía pessoas com deficiência no esporte.",
     descricao: [
       "Série de fotos do projeto vela para todos, fotografada por Nicole, que participou de todas as etapas: planejamento, criação e edição.",
     ],
@@ -325,6 +340,7 @@ export const cases: Case[] = [
   }),
   caseDeEnsaio("pijamas-infantis", {
     slug: "pijamas-infantis",
+    oculto: true,
     rotulo: "Ensaio fotográfico",
     papel: "Fotografei e participei de todas as etapas: planejamento, criação e edição.",
     resumo: (n) => `Ensaio de pijamas infantis fotografado por Nicole, com ${n} fotos.`,
@@ -335,6 +351,7 @@ export const cases: Case[] = [
   }),
   caseDeEnsaio("brasilia", {
     slug: "brasilia",
+    oculto: true,
     rotulo: "Fotografia",
     papel: "Fotografei e participei de todas as etapas: criação e edição.",
     resumo: () => "Fotografia de Brasília feita por Nicole.",
@@ -352,6 +369,9 @@ export function todasAsImagens(c: Case): Midia[] {
 export function capaDoCase(c: Case): Midia | undefined {
   return c.midia[0] ?? c.ensaios?.[0]?.midia[0];
 }
+
+/** Projetos do portfólio (sem os que a Nicole tirou do Canva). */
+export const cases: Case[] = todosOsCases.filter((c) => !c.oculto);
 
 export function pegarCase(slug: string) {
   return cases.find((c) => c.slug === slug);

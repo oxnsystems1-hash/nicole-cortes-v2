@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
+import { Bodoni_Moda, Manrope, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { servicos } from "@/content/servicos";
@@ -10,6 +10,12 @@ const bodoni = Bodoni_Moda({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-bodoni",
+  display: "swap",
+});
+const pinyon = Pinyon_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-pinyon",
   display: "swap",
 });
 const manrope = Manrope({
@@ -45,7 +51,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${bodoni.variable} ${manrope.variable}`}>
+    <html lang="pt-BR" className={`${bodoni.variable} ${manrope.variable} ${pinyon.variable}`}>
       <body>
         <a
           href="#conteudo"
@@ -57,6 +63,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Borda irregular de carimbo para as listras (decorativo). */}
+        <svg width="0" height="0" aria-hidden focusable="false" className="absolute">
+          <filter id="carimbo" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.4" numOctaves="2" seed="4" result="ruido" />
+            <feDisplacementMap in="SourceGraphic" in2="ruido" scale="4" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         <LenisProvider>{children}</LenisProvider>
         <WhatsappFixo />
       </body>

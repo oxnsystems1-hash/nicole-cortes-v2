@@ -2,13 +2,12 @@
 > Portfólio de Nicole de Souza Côrtes, de Brasília, DF: criação de conteúdo, redes sociais, branding e direção criativa. Contato: WhatsApp (61) 99237-3663, Instagram @nic_cortes_, nicoledscortes@gmail.com.
 
 Páginas:
-- /: abertura, sobre, projetos, serviços e contato.
+- /: capa, sobre, projetos, especialidade (o que posso criar) e contato.
 - /sobre-em-texto: resumo em texto simples (sobre, projetos, serviços, contato).
 - /projetos/casa-mada: estratégia de conteúdo e posicionamento (projeto acadêmico para cliente real).
 - /projetos/capivarinha: plano de mídia paga (projeto acadêmico).
 - /projetos/otherside: brandbook de marca de moda (projeto acadêmico em equipe).
-- /projetos/revista-f-word: artigo e posts de moda para a Revista F-word.
-- /projetos/poster-de-show: pôster de divulgação de show (exercício acadêmico).
-- /projetos/fotografia-de-moda, /projetos/ensaio-de-halloween, /projetos/projeto-vela-para-todos, /projetos/pijamas-infantis, /projetos/brasilia: um projeto fotográfico por página.
+- /projetos/revista-f-word: criação de marca, brand book, posts e artigo para a Revista F-word (projeto acadêmico).
+- /projetos/fotografia-de-moda, /projetos/ensaio-de-halloween, /projetos/projeto-vela-para-todos: um projeto acadêmico da matéria de Fotografia por página.
 
 Cada projeto informa o tipo de trabalho, o papel de Nicole e os créditos de quem participou.

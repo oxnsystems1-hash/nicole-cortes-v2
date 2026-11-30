@@ -118,7 +118,7 @@ export function FaixaTrabalho({
             return (
               <li
                 key={m.src}
-                className="relative h-[240px] shrink-0 snap-start overflow-hidden bg-off-white/10 md:h-[340px]"
+                className="relative h-[240px] shrink-0 snap-start overflow-hidden bg-areia rounded-2xl md:h-[340px]"
                 style={{ aspectRatio: `${m.largura} / ${m.altura}` }}
               >
                 {ampliar ? (
@@ -140,7 +140,7 @@ export function FaixaTrabalho({
           {videos.map((v) => (
             <li
               key={v.src}
-              className="relative h-[360px] shrink-0 snap-start overflow-hidden bg-off-white/10 md:h-[440px]"
+              className="relative h-[360px] shrink-0 snap-start overflow-hidden bg-areia rounded-2xl md:h-[440px]"
               style={{ aspectRatio: `${v.largura} / ${v.altura}` }}
             >
               <video

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cases, pegarCase } from "@/content/cases";
 import { site } from "@/content/site";
+import { Listras } from "@/components/listras";
+import { TituloDuplo, partesDoTitulo } from "@/components/titulo-duplo";
 import { GaleriaEnsaio } from "@/components/galeria-ensaio";
 import { VideosProjeto } from "@/components/videos-projeto";
 import { ProximoProjeto } from "@/components/proximo-projeto";
@@ -60,6 +62,7 @@ export default async function PaginaProjeto({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Listras altura="clamp(2rem, 6vh, 3.5rem)" />
       <div className="grid-editorial">
         <nav
           aria-label="Navegação do projeto"
@@ -75,7 +78,12 @@ export default async function PaginaProjeto({
 
         <header className="col-span-4 mt-12 md:col-span-8 md:mt-20">
           <p className="text-xs uppercase tracking-widest">{c.rotulo}</p>
-          <h1 className="titulo-principal mt-4">{c.titulo}</h1>
+          <TituloDuplo
+            como="h1"
+            script={partesDoTitulo(c)[0]}
+            serifa={partesDoTitulo(c)[1]}
+            className="mt-4 text-[clamp(3rem,11vw,7rem)]"
+          />
         </header>
 
         {(c.ensaios && c.ensaios.length > 0) || (c.videos && c.videos.length > 0) ? (

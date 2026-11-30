@@ -20,3 +20,10 @@ O desenvolvimento do site está concluído. Todo o material do Drive entrou (pá
 - Anos: Casa Madá, Capivarinha, Otherside, F-word e pôster em 2026; fotografia em 2025 e 2026.
 - Otherside: projeto acadêmico em equipe. Casa Madá: projeto acadêmico para cliente real, vídeos da Nicole. Capivarinha: projeto acadêmico da disciplina de tráfego pago. Pôster: exercício acadêmico de anúncios criado por ela. F-word: artigo "Brasil: mercado de moda sem identidade?" e todos os posts.
 - Fotografia: cada ensaio é um projeto próprio no site (Fotografia de moda 29 fotos, Ensaio de Halloween 8, Projeto vela para todos 10, Pijamas infantis 2, Brasília 1).
+
+## Canva da Nicole (2026-11-30)
+- Site refeito a partir do Canva (`docs/canva-nicole.md`).
+- ENVIAR: o post "Síndrome de meia-noite em Paris" (aparece no Canva, não está no Drive).
+- CONFIRMAR: a grafia "Portifólio" do Canva foi corrigida para "Portfólio" no site. Ela concorda?
+- CONFIRMAR: qual fonte de script ela usa no Canva (o site usa Pinyon Script, parecida).
+- CONFIRMAR: pôster de show, pijamas infantis e Brasília ficam fora de vez?

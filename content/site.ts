@@ -18,7 +18,7 @@ export const site = {
   menu: [
     { rotulo: "Sobre", href: "#sobre" },
     { rotulo: "Projetos", href: "#projetos" },
-    { rotulo: "Serviços", href: "#servicos" },
+    { rotulo: "Especialidade", href: "#servicos" },
     { rotulo: "Contato", href: "#contato" },
   ],
   // Foto original, com fundo (pedido da Nicole: a versão recortada não ficou boa).

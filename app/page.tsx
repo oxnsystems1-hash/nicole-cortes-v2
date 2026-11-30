@@ -1,67 +1,38 @@
 import Image from "next/image";
 import { Abertura } from "@/components/abertura";
-import { Capitulo, Ponte } from "@/components/capitulo";
-import { Fio } from "@/components/fio";
+import { Listras } from "@/components/listras";
 import { Projetos } from "@/components/projetos";
 import { Revelar } from "@/components/revelar";
 import { Servicos } from "@/components/servicos";
-import { capitulos } from "@/content/historia";
-import { convite, mostrarPendentes, site } from "@/content/site";
+import { TituloDuplo } from "@/components/titulo-duplo";
+import { mostrarPendentes, site } from "@/content/site";
 import { fotosSobre, sobre } from "@/content/sobre";
 
 const contatos = [
-  { rotulo: "WhatsApp", texto: site.contato.whatsappExibicao, href: site.contato.whatsappLink },
-  { rotulo: "Instagram", texto: site.contato.instagramUsuario, href: site.contato.instagramLink },
-  { rotulo: "E-mail", texto: site.contato.email, href: `mailto:${site.contato.email}` },
+  { rotulo: "Número", texto: site.contato.whatsappExibicao, href: site.contato.whatsappLink, nome: "WhatsApp" },
+  { rotulo: "Instagram", texto: site.contato.instagramUsuario, href: site.contato.instagramLink, nome: "Instagram" },
+  { rotulo: "E-mail", texto: site.contato.email, href: `mailto:${site.contato.email}`, nome: "E-mail" },
 ];
 
 export default function Home() {
-  const [principal, secundaria] = fotosSobre.midia;
+  // Foto do Sobre como no Canva: autorretrato com papel de parede floral.
+  const foto = fotosSobre.midia[fotosSobre.midia.length - 1];
   return (
     <>
       <main id="conteudo">
-        <Fio>
-          <Abertura />
+        <Abertura />
 
-          <section
-            id="sobre"
-            aria-labelledby="sobre-titulo"
-            className="relative pb-8 pt-24 md:pb-16 md:pt-40"
-          >
-            <div className="grid-editorial items-start">
-              <div className="col-span-4 md:col-span-6 md:col-start-7 md:row-start-1">
-                <Capitulo
-                  n={capitulos.sobre.n}
-                  titulo={capitulos.sobre.titulo}
-                  h2={sobre.titulo}
-                  h2Id="sobre-titulo"
-                />
-              </div>
-
-              <Revelar className="relative col-span-3 mt-10 md:sticky md:top-24 md:col-span-4 md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
-                <div className="relative aspect-[4/5] overflow-hidden bg-areia">
-                  <Image
-                    src={principal.src}
-                    alt={principal.alt}
-                    fill
-                    sizes="(min-width: 768px) 30vw, 75vw"
-                    className="object-cover grayscale"
-                  />
-                </div>
-                <div className="absolute -bottom-8 -right-4 w-[42%] rotate-3 border-4 border-off-white bg-areia md:-right-10">
-                  <div className="relative aspect-[3/4]">
-                    <Image
-                      src={secundaria.src}
-                      alt={secundaria.alt}
-                      fill
-                      sizes="(min-width: 768px) 24vw, 60vw"
-                      className="object-cover object-[48%_center]"
-                    />
-                  </div>
-                </div>
-              </Revelar>
-
-              <div className="col-span-4 mt-16 max-w-xl space-y-5 md:col-span-6 md:col-start-7 md:row-start-2 md:mt-8">
+        <section id="sobre" aria-labelledby="sobre-titulo" className="relative">
+          <Listras altura="clamp(3rem, 9vh, 6rem)" />
+          <div className="grid-editorial items-center gap-y-10 py-14 md:py-24">
+            <Revelar className="col-span-4 md:col-span-7">
+              <TituloDuplo
+                script="Sobre"
+                serifa="Mim"
+                id="sobre-titulo"
+                className="text-[clamp(3rem,9vw,6rem)]"
+              />
+              <div className="mt-8 max-w-2xl space-y-5">
                 {sobre.paragrafos.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -69,64 +40,61 @@ export default function Home() {
                   <p className="border-t border-areia pt-4 text-sm">{sobre.pendente}</p>
                 )}
               </div>
-            </div>
-            <Ponte texto={capitulos.sobre.ponte} />
-          </section>
-
-          <Projetos />
-
-          <Servicos />
-
-          <section
-            id="contato"
-            aria-labelledby="contato-titulo"
-            className="relative pb-24 pt-24 md:pb-32 md:pt-40"
-          >
-            <div className="grid-editorial items-start">
-              <div className="col-span-4 md:col-span-5">
-                <Capitulo
-                  n={capitulos.contato.n}
-                  titulo={capitulos.contato.titulo}
-                  h2="Contato"
-                  h2Id="contato-titulo"
+            </Revelar>
+            <Revelar className="col-span-4 md:col-span-4 md:col-start-9">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-areia md:aspect-[4/5]">
+                <Image
+                  src={foto.src}
+                  alt={foto.alt}
+                  fill
+                  sizes="(min-width: 768px) 30vw, 90vw"
+                  className="object-cover object-[60%_center]"
                 />
               </div>
-              <p className="col-span-4 mt-6 font-titulo text-2xl italic md:col-span-6 md:col-start-7 md:mt-0 md:text-4xl">
-                {convite}
-              </p>
-            </div>
+            </Revelar>
+          </div>
+          <Listras altura="clamp(3rem, 9vh, 6rem)" />
+        </section>
 
-            <ul className="grid-editorial mt-12 md:mt-20">
+        <Projetos />
+
+        <Servicos />
+
+        <section
+          id="contato"
+          aria-labelledby="contato-titulo"
+          className="secao-escura relative bg-bordo text-off-white"
+        >
+          <Listras altura="clamp(3rem, 9vh, 6rem)" inv />
+          <div className="grid-editorial py-16 text-center md:py-28">
+            <Revelar className="col-span-full">
+              <h2 id="contato-titulo" className="leading-none">
+                <span className="block font-script text-[clamp(3.5rem,13vw,8rem)]">Obrigada!</span>{" "}
+                <span className="mt-3 block font-titulo text-2xl font-medium md:mt-5 md:text-5xl">
+                  Vamos criar algo memorável.
+                </span>
+              </h2>
+            </Revelar>
+            <ul className="col-span-full mt-12 grid gap-8 text-left md:mx-auto md:max-w-4xl md:grid-cols-3">
               {contatos.map((c) => (
-                <li key={c.rotulo} className="col-span-4 border-t border-areia py-5 md:col-span-4">
-                  <p className="text-xs uppercase tracking-widest">{c.rotulo}</p>
+                <li key={c.rotulo}>
+                  <p className="text-xs uppercase tracking-widest">{c.rotulo}:</p>
                   <a
                     href={c.href}
-                    aria-label={`${c.rotulo} ${c.texto}`}
-                    className="mt-2 block break-words font-titulo text-2xl underline-offset-8 hover:text-vinho hover:underline md:text-3xl"
+                    aria-label={`${c.nome} ${c.texto}`}
+                    className="mt-2 block break-words text-lg underline underline-offset-4 hover:opacity-80"
                   >
                     {c.texto}
                   </a>
                 </li>
               ))}
             </ul>
-
-            <Revelar className="grid-editorial mt-20 md:mt-32">
-              <p
-                aria-hidden
-                className="titulo-principal col-span-full flex items-center gap-4 md:gap-8"
-              >
-                <span>
-                  Nicole <span className="italic">Côrtes</span>
-                </span>
-                <span className="inline-block h-6 w-6 shrink-0 rounded-full bg-vinho md:h-12 md:w-12" />
-              </p>
-            </Revelar>
-          </section>
-        </Fio>
+          </div>
+          <Listras altura="clamp(3rem, 9vh, 6rem)" inv />
+        </section>
       </main>
 
-      <footer className="grid-editorial border-t border-areia pb-24 pt-8 text-sm">
+      <footer className="grid-editorial pb-24 pt-8 text-sm">
         <p className="col-span-4 md:col-span-6">
           © 2026 {site.nomeCompleto}. {site.cidade}.
         </p>
@@ -134,7 +102,7 @@ export default function Home() {
           {contatos.map((c) => (
             <li key={c.rotulo}>
               <a className="underline-offset-4 hover:text-vinho hover:underline" href={c.href}>
-                {c.rotulo}
+                {c.nome}
               </a>
             </li>
           ))}

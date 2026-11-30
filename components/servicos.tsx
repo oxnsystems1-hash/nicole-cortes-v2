@@ -1,40 +1,53 @@
+import Image from "next/image";
 import { servicos } from "@/content/servicos";
-import { capitulos } from "@/content/historia";
-import { Capitulo, Ponte } from "./capitulo";
+import { ensaiosFotografia } from "@/content/fotografia";
+import { Listras } from "./listras";
 import { Revelar } from "./revelar";
 
+// Especialidade (o que posso criar para você): seção bordô com a foto de Brasília, como no Canva.
 export function Servicos() {
+  const brasilia = ensaiosFotografia.find((e) => e.id === "brasilia")?.midia[0];
   return (
-    <section id="servicos" aria-labelledby="servicos-titulo" className="relative py-24 md:py-40">
-      <div className="grid-editorial">
-        <div className="col-span-4 md:col-span-5">
-          <Capitulo
-            n={capitulos.servicos.n}
-            titulo={capitulos.servicos.titulo}
-            h2={servicos.titulo}
-            h2Id="servicos-titulo"
-          />
+    <section
+      id="servicos"
+      aria-labelledby="servicos-titulo"
+      className="secao-escura relative bg-bordo text-off-white"
+    >
+      <Listras altura="clamp(1.5rem, 4vh, 3rem)" inv />
+      {brasilia && (
+        <div className="grid-editorial pt-10">
+          <div className="relative col-span-full aspect-[21/8] overflow-hidden rounded-[2rem] border-4 border-off-white">
+            <Image
+              src={brasilia.src}
+              alt={brasilia.alt}
+              fill
+              sizes="(min-width: 768px) 88vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
-        <p className="col-span-4 mt-6 max-w-md md:col-span-5 md:col-start-8 md:mt-0">
-          {servicos.paraQuem}
-        </p>
+      )}
+      <div className="grid-editorial items-start gap-y-8 py-14 md:py-20">
+        <Revelar className="col-span-4 md:col-span-5">
+          <h2 id="servicos-titulo" className="leading-none">
+            <span className="block font-script text-[clamp(3rem,9vw,5.5rem)]">Especialidade</span>{" "}
+            <span className="block font-titulo text-2xl font-medium md:text-4xl">
+              o que posso criar para você.
+            </span>
+          </h2>
+        </Revelar>
+        <p className="col-span-4 max-w-xl md:col-span-6 md:col-start-7">{servicos.paraQuem}</p>
       </div>
-      <ol className="mt-12 md:mt-20">
-        {servicos.itens.map((item, i) => (
-          <li key={item} className="border-t border-areia last:border-b">
-            <Revelar className="grid-editorial items-baseline py-6 md:py-8">
-              <span
-                aria-hidden
-                className="col-span-1 font-titulo text-2xl text-vinho md:col-span-2 md:text-4xl"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p className="col-span-3 font-titulo text-2xl md:col-span-8 md:text-4xl">{item}</p>
-            </Revelar>
+      <ul className="grid-editorial gap-y-3 pb-14 md:pb-20">
+        {servicos.itens.map((item) => (
+          <li
+            key={item}
+            className="col-span-4 border-t border-off-white/40 pt-3 font-titulo text-xl md:col-span-6 md:text-2xl"
+          >
+            {item}
           </li>
         ))}
-      </ol>
-      <Ponte texto={capitulos.servicos.ponte} />
+      </ul>
     </section>
   );
 }

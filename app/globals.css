@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
-/* Tokens da direção de arte (docs/direcao-de-arte.md). Vinho só como acento (~2%). */
+/* Tokens da direção de arte (docs/canva-nicole.md): creme, bordô e listras do portfólio que a Nicole montou no Canva.
+   Os nomes antigos continuam valendo: off-white = creme, carvao = bordô escuro (texto), vinho = bordô (acento). */
 @theme {
-  --color-off-white: #f2f0ea;
-  --color-carvao: #242321;
-  --color-areia: #d8d3c9;
-  --color-vinho: #722f3d;
+  --color-off-white: #fffdef;
+  --color-carvao: #7b191d;
+  --color-bordo: #931f23;
+  --color-areia: #ecd9c8;
+  --color-vinho: #931f23;
   --font-titulo: var(--font-bodoni), Georgia, serif;
+  --font-script: var(--font-pinyon), "Brush Script MT", cursive;
   --font-texto: var(--font-manrope), system-ui, sans-serif;
 }
 
@@ -40,6 +43,33 @@ body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.6; }
 }
 @media (min-width: 768px) {
   .titulo-principal { font-size: clamp(6.25rem, 9vw, 8.75rem); }
+}
+
+/* Título em dois tempos, como no Canva: primeira palavra em script, segunda em serifa. */
+.titulo-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--color-bordo);
+}
+
+/* Faixa de listras verticais bordô sobre creme, com borda irregular de carimbo (filtro #carimbo no layout). */
+.listras {
+  --w: clamp(0.9rem, 2.6vw, 2rem);
+  height: var(--h, 4rem);
+  background: repeating-linear-gradient(90deg, var(--color-bordo) 0 var(--w), var(--color-off-white) var(--w) calc(var(--w) * 2));
+  filter: url(#carimbo);
+}
+.listras-inv {
+  background: repeating-linear-gradient(90deg, var(--color-off-white) 0 var(--w), var(--color-bordo) var(--w) calc(var(--w) * 2));
+}
+
+/* Cartão creme com moldura bordô (projetos grandes do Canva). */
+.moldura {
+  border: 6px solid var(--color-bordo);
+  background: var(--color-off-white);
+  outline: 1px solid var(--color-bordo);
+  outline-offset: -14px;
 }
 
 .titulo-secao {

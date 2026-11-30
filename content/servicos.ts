@@ -12,5 +12,5 @@ export const servicos = {
     "Roteiros e textos publicitários (copywriting)",
   ],
   paraQuem:
-    "Para marcas independentes, pequenos e médios negócios, empreendedores e empresas que querem fortalecer sua identidade, melhorar a comunicação digital e construir uma presença autêntica no mercado. Tenho interesse especial em moda, gastronomia, lifestyle e beleza.",
+    "Para marcas independentes, pequenos, médios e grandes negócios, empreendedores e empresas que querem fortalecer sua identidade, melhorar a comunicação e a presença digital e construir uma presença autêntica no mercado. Tenho interesse especial em moda, gastronomia, lifestyle e beleza.",
 } as const;
