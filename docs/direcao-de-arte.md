@@ -1,6 +1,6 @@
 # Direção de arte (Fase 0)
 
-Fonte: PDF de direção de arte da Nicole + 5 referências (decisões em `docs/decisoes.md`). Conceito: **editorial pessoal, entre o minimalismo e a expressão**. Palavras-chave: editorial, contemporâneo, minimalista, expressivo, sofisticado, autoral.
+Fonte: `portfolio_direcao_de_arte_nicole_cortes.pdf` (enviado pelo Brenno em 2026-11-30, com 5 imagens de referência). Decisões em `docs/decisoes.md`. O PDF `docs/referencias.pdf` (30 referências do v1) não é mais a base visual. Conceito: **editorial pessoal, entre o minimalismo e a expressão**. Palavras-chave: editorial, contemporâneo, minimalista, expressivo, sofisticado, autoral.
 
 As referências inspiram atmosfera e composição. Não copiar logos, textos ou marcas delas.
 
@@ -46,9 +46,11 @@ Rolagem vertical; horizontal só em galerias.
 | 01 | Abertura | Nome em Bodoni Moda (~45% da largura), a frase da Nicole ("Acredito no poder das ideias…"), foto editorial, menu mínimo, círculo vinho, indicação de scroll. Sem cargo, sem idade. |
 | 02 | Sobre | Foto P&B (~35%), texto (40–45%) na voz dela: Publicidade e Propaganda, interesses, família na confecção e pais empreendedores, modelo desde os 16. Sem tom de currículo. Detalhes só do que consta em `docs/contexto.md`. |
 | 03 | Projetos | Galeria numerada: nome, rótulo honesto (acadêmico, em equipe, simulado), imagem, descrição curta. Proporções alternadas. |
+| 03b | Fotografia e moda | Galeria horizontal de ensaios, com crédito de função de cada ensaio (ex.: Halloween: maquiagem e edição). Só imagens com autorização de imagem registrada. PENDENTE até a Nicole confirmar. |
 | 04 | Página de projeto | Capa, nome e categoria, contexto, conceito, solução, peças (galeria horizontal), conclusão. Papel e créditos conforme skill `case-study`. |
 | 05 | Processo | Moodboards, referências, estudos. Aqui entra a colagem. Só material real da Nicole. |
 | 06 | Experiência e habilidades | Lista dos projetos com o papel informado por ela. Habilidades em blocos de texto, sem barras de nível. PENDENTE onde faltar dado. |
+| 06b | O que posso criar | Serviços como texto real, no tom "o que posso criar para você": lista de `docs/contexto.md` seção 4, sem preços, sem prazos, sem números. |
 | 07 | Contato | Nome grande, convite curto, WhatsApp, Instagram, e-mail (LinkedIn só se ela informar), círculo vinho, muito espaço. WhatsApp fixo em todas as telas. |
 
 Além do pedido no PDF: `/sobre-em-texto`, JSON-LD, sitemap, robots e llms.txt seguem `CLAUDE.md`.
