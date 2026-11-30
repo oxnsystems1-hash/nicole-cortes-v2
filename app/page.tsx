@@ -4,7 +4,7 @@ import { projetos, sobre } from "@/content/sobre";
 
 export default function Home() {
   return (
-    <main>
+    <main id="conteudo">
       <Abertura />
 
       <section id="sobre" className="grid-editorial py-24 md:py-40">

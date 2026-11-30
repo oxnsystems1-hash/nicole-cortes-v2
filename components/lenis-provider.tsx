@@ -18,6 +18,11 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     () => window.matchMedia(query).matches,
     () => true,
   );
-  if (reduzido) return <>{children}</>;
-  return <ReactLenis root>{children}</ReactLenis>;
+  // Lenis fica como irmão (sem envolver os filhos) para não remontar a página.
+  return (
+    <>
+      {!reduzido && <ReactLenis root />}
+      {children}
+    </>
+  );
 }

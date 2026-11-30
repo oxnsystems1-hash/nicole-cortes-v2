@@ -10,7 +10,7 @@ export function Menu() {
       <ul className="flex gap-6">
         {site.menu.map((item) => (
           <li key={item.href}>
-            <a href={item.href} className="hover:text-vinho">
+            <a href={item.href} className="underline-offset-4 hover:text-vinho hover:underline">
               {item.rotulo}
             </a>
           </li>

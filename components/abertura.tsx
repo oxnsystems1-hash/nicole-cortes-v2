@@ -15,8 +15,8 @@ export function Abertura() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap
           .timeline({ defaults: { ease: "power2.out" } })
-          .from("[data-anim='nome'] > span", { yPercent: 30, opacity: 0, duration: 0.8, stagger: 0.12 })
-          .from("[data-anim='frase']", { y: 16, opacity: 0, duration: 0.6 }, "-=0.3")
+          .from("[data-anim='nome'] > span", { yPercent: 30, duration: 0.8, stagger: 0.12 })
+          .from("[data-anim='frase']", { y: 16, duration: 0.6 }, "-=0.3")
           .from("[data-anim='circulo']", { scale: 0, opacity: 0, duration: 0.5 }, "-=0.4")
           .from("[data-anim='foto']", { opacity: 0, duration: 0.8 }, "-=0.5");
       });
@@ -53,10 +53,10 @@ export function Abertura() {
         data-anim="foto"
         className="col-span-4 mt-10 flex aspect-[4/5] items-start bg-areia p-4 md:col-span-5 md:col-start-8 md:row-span-2 md:mt-16"
       >
-        <p className="text-xs">{site.fotoAbertura.nota}</p>
+        <p className="text-sm">{site.fotoAbertura.nota}</p>
       </div>
 
-      <p className="col-span-4 mt-10 self-end border-t border-areia pt-3 text-xs uppercase tracking-widest md:col-span-7">
+      <p className="col-span-4 mt-10 self-end border-t border-areia pt-3 text-sm uppercase tracking-widest md:col-span-7">
         Role para continuar
       </p>
     </header>
