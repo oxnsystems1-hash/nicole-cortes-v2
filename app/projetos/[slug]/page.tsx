@@ -7,6 +7,14 @@ import { GaleriaEnsaio } from "@/components/galeria-ensaio";
 import { VideosProjeto } from "@/components/videos-projeto";
 import { ProximoProjeto } from "@/components/proximo-projeto";
 
+const slugsFotografia = new Set([
+  "fotografia-de-moda",
+  "ensaio-de-halloween",
+  "projeto-vela-para-todos",
+  "pijamas-infantis",
+  "brasilia",
+]);
+
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
 }
@@ -76,7 +84,7 @@ export default async function PaginaProjeto({
             className="col-span-4 mt-10 md:col-span-full md:mt-16"
           >
             <h2 id="fotos-titulo" className="titulo-secao">
-              {c.slug === "fotografia" ? "Fotos do projeto" : "Material do projeto"}
+              {slugsFotografia.has(c.slug) ? "Fotos do projeto" : "Material do projeto"}
             </h2>
             <div className="mt-8 grid grid-cols-1">
               {c.ensaios?.map((e, i) => (

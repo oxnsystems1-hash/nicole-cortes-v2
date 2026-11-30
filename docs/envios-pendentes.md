@@ -19,4 +19,4 @@ O desenvolvimento do site está concluído. Todo o material do Drive entrou (pá
 ## Já resolvido
 - Anos: Casa Madá, Capivarinha, Otherside, F-word e pôster em 2026; fotografia em 2025 e 2026.
 - Otherside: projeto acadêmico em equipe. Casa Madá: projeto acadêmico para cliente real, vídeos da Nicole. Capivarinha: projeto acadêmico da disciplina de tráfego pago. Pôster: exercício acadêmico de anúncios criado por ela. F-word: artigo "Brasil: mercado de moda sem identidade?" e todos os posts.
-- Fotografia: 50 fotos no site (moda 29, Halloween 8, vela para todos 10, pijamas infantis 2, Brasília 1).
+- Fotografia: cada ensaio é um projeto próprio no site (Fotografia de moda 29 fotos, Ensaio de Halloween 8, Projeto vela para todos 10, Pijamas infantis 2, Brasília 1).

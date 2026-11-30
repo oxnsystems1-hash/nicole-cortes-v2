@@ -77,6 +77,44 @@ export type Case = {
   pendencias: string[];
 };
 
+/** Monta um projeto a partir de um ensaio de fotografia (cada ensaio é um projeto próprio). */
+function caseDeEnsaio(
+  id: string,
+  d: {
+    slug: string;
+    rotulo: string;
+    papel: string;
+    resumo: (fotos: number) => string;
+    descricao: string[];
+    pendencias: string[];
+    criadoraUnica?: boolean;
+    autores?: string[];
+  },
+): Case {
+  const ensaio = ensaiosFotografia.find((e) => e.id === id);
+  if (!ensaio) throw new Error(`Ensaio não encontrado: ${id}`);
+  const n = ensaio.midia.length;
+  return {
+    slug: d.slug,
+    titulo: ensaio.titulo,
+    ano: "2025 e 2026",
+    rotulo: d.rotulo,
+    papel: d.papel,
+    creditos: [],
+    criadoraUnica: d.criadoraUnica,
+    autores: d.autores,
+    resumo: d.resumo(n),
+    descricao: d.descricao,
+    destaques: {
+      titulo: "Sobre o ensaio",
+      itens: [`${n} ${n === 1 ? "foto" : "fotos"}`, ...Array.from(new Set(ensaio.midia.map((m) => m.credito)))],
+    },
+    midia: [],
+    ensaios: [{ ...ensaio, descricao: undefined }],
+    pendencias: d.pendencias,
+  };
+}
+
 export const cases: Case[] = [
   {
     slug: "casa-mada",
@@ -247,39 +285,58 @@ export const cases: Case[] = [
       "Confirmar se partiu de um modelo pronto (o arquivo se chama Red and Beige Bold Simple Music Concert Poster).",
     ],
   },
-  {
-    slug: "fotografia",
-    titulo: "Fotografia",
-    ano: "2025 e 2026",
-    rotulo: "Ensaios fotográficos",
-    criadoraUnica: false,
+  caseDeEnsaio("moda", {
+    slug: "fotografia-de-moda",
+    rotulo: "Ensaio fotográfico de moda",
     papel:
-      "Fotografei os ensaios de moda, vela para todos, pijamas infantis e Brasília. No ensaio de Halloween, o trabalho foi em conjunto: fiz a maquiagem e a edição das fotos.",
-    creditos: [],
-    resumo:
-      "Ensaios de moda, Halloween, projeto vela para todos, pijamas infantis e Brasília.",
+      "Fotografei e participei de todas as etapas: planejamento, criação e edição. A modelo é uma colega de trabalho, que autorizou o uso das imagens.",
+    resumo: (n) => `Ensaio de moda fotografado por Nicole, com ${n} fotos.`,
     descricao: [
-      "Série de ensaios fotográficos. Nos ensaios de moda, a modelo é uma colega de trabalho da Nicole, que autorizou o uso das imagens.",
-      "No ensaio de Halloween, o trabalho foi em conjunto, e a Nicole ficou com a maquiagem e a edição das fotos.",
+      "Ensaio de moda fotografado por Nicole. A modelo é uma colega de trabalho, que autorizou o uso das imagens.",
+      "Nicole participou de todas as etapas: planejamento, criação, fotografia e edição das imagens.",
     ],
-    destaques: {
-      titulo: "Ensaios",
-      itens: [
-        "Fotografia de moda",
-        "Ensaio de Halloween",
-        "Projeto vela para todos",
-        "Pijamas infantis",
-        "Brasília",
-      ],
-    },
-    midia: [],
-    ensaios: ensaiosFotografia,
-    pendencias: [
-      "Confirmar com a Nicole o rótulo do case (encomenda, projeto pessoal ou acadêmico).",
-      "Vídeo do projeto vela para todos: versão leve.",
-      "Halloween 01 é um recorte horizontal baixo (1179x334): confirmar se a Nicole tem a versão inteira.",
+    pendencias: [],
+  }),
+  caseDeEnsaio("halloween", {
+    slug: "ensaio-de-halloween",
+    rotulo: "Ensaio fotográfico em conjunto",
+    papel: "Trabalho em conjunto: fiz a maquiagem e a edição das fotos.",
+    resumo: (n) => `Ensaio de Halloween feito em conjunto, com ${n} fotos. Nicole fez a maquiagem e a edição.`,
+    descricao: [
+      "Ensaio de Halloween feito em conjunto. Nicole ficou com a maquiagem e a edição das fotos.",
     ],
-  },
+    pendencias: ["Quem fotografou, para creditar (o ensaio foi em conjunto)."],
+    criadoraUnica: false,
+    autores: ["Nicole Côrtes"],
+  }),
+  caseDeEnsaio("vela-para-todos", {
+    slug: "projeto-vela-para-todos",
+    rotulo: "Projeto fotográfico",
+    papel: "Fotografei e participei de todas as etapas: planejamento, criação e edição.",
+    resumo: (n) => `Projeto vela para todos, fotografado por Nicole, com ${n} fotos.`,
+    descricao: [
+      "Série de fotos do projeto vela para todos, fotografada por Nicole, que participou de todas as etapas: planejamento, criação e edição.",
+    ],
+    pendencias: ["Vídeo do projeto (Nicole é a autora): versão leve para publicar."],
+  }),
+  caseDeEnsaio("pijamas-infantis", {
+    slug: "pijamas-infantis",
+    rotulo: "Ensaio fotográfico",
+    papel: "Fotografei e participei de todas as etapas: planejamento, criação e edição.",
+    resumo: (n) => `Ensaio de pijamas infantis fotografado por Nicole, com ${n} fotos.`,
+    descricao: [
+      "Ensaio de pijamas infantis fotografado por Nicole, que participou de todas as etapas: planejamento, criação e edição.",
+    ],
+    pendencias: [],
+  }),
+  caseDeEnsaio("brasilia", {
+    slug: "brasilia",
+    rotulo: "Fotografia",
+    papel: "Fotografei e participei de todas as etapas: criação e edição.",
+    resumo: () => "Fotografia de Brasília feita por Nicole.",
+    descricao: ["Fotografia de Brasília feita por Nicole, que participou de todas as etapas: criação e edição."],
+    pendencias: [],
+  }),
 ];
 
 /** Todas as imagens do case, na ordem (usado na faixa de visualização da lista de projetos). */

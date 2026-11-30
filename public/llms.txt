@@ -9,6 +9,6 @@ Páginas:
 - /projetos/otherside: brandbook de marca de moda (projeto acadêmico em equipe).
 - /projetos/revista-f-word: artigo e posts de moda para a Revista F-word.
 - /projetos/poster-de-show: pôster de divulgação de show (exercício acadêmico).
-- /projetos/fotografia: ensaios fotográficos (moda, Halloween, vela para todos, pijamas infantis e Brasília).
+- /projetos/fotografia-de-moda, /projetos/ensaio-de-halloween, /projetos/projeto-vela-para-todos, /projetos/pijamas-infantis, /projetos/brasilia: um projeto fotográfico por página.
 
 Cada projeto informa o tipo de trabalho, o papel de Nicole e os créditos de quem participou.
