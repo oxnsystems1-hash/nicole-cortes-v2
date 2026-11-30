@@ -8,8 +8,8 @@ export default function Home() {
     <main id="conteudo">
       <Abertura />
 
-      <section id="sobre" className="grid-editorial py-24 md:py-40">
-        <h2 className="titulo-secao col-span-4 md:col-span-5">{sobre.titulo}</h2>
+      <section id="sobre" aria-labelledby="sobre-titulo" className="grid-editorial py-24 md:py-40">
+        <h2 id="sobre-titulo" className="titulo-secao col-span-4 md:col-span-5">{sobre.titulo}</h2>
         <div className="col-span-4 mt-8 space-y-5 md:col-span-5 md:col-start-8 md:mt-0">
           {sobre.paragrafos.map((p) => (
             <p key={p}>{p}</p>
@@ -20,8 +20,8 @@ export default function Home() {
 
       <Projetos />
 
-      <section id="contato" className="grid-editorial pb-40 pt-24 md:pt-40">
-        <h2 className="titulo-secao col-span-4 md:col-span-5">Contato</h2>
+      <section id="contato" aria-labelledby="contato-titulo" className="grid-editorial pb-40 pt-24 md:pt-40">
+        <h2 id="contato-titulo" className="titulo-secao col-span-4 md:col-span-5">Contato</h2>
         <ul className="col-span-4 mt-8 space-y-3 md:col-span-5 md:col-start-8 md:mt-0">
           <li>
             WhatsApp: <a className="underline underline-offset-4 hover:text-vinho" href={site.contato.whatsappLink}>{site.contato.whatsappExibicao}</a>

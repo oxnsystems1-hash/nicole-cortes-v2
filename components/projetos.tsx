@@ -41,7 +41,9 @@ export function Projetos() {
                 </p>
                 <Link
                   href={`/projetos/${c.slug}`}
-                  className="mt-5 inline-block text-sm underline underline-offset-4 hover:text-vinho"
+                  aria-hidden
+                  tabIndex={-1}
+                  className="mt-5 inline-block py-2 text-sm underline underline-offset-4 hover:text-vinho"
                 >
                   Ver o projeto {c.titulo}
                 </Link>

@@ -47,7 +47,7 @@ export default async function PaginaProjeto({
       />
       <div className="grid-editorial">
         <nav
-          aria-label="Principal"
+          aria-label="Navegação do projeto"
           className="col-span-full flex items-center justify-between border-b border-areia py-5 text-sm"
         >
           <Link href="/" className="font-titulo text-base">
