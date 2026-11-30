@@ -2,8 +2,8 @@
 > Portfólio de Nicole de Souza Côrtes, de Brasília, DF: criação de conteúdo, redes sociais, branding e direção criativa. Contato: WhatsApp (61) 99237-3663, Instagram @nic_cortes_, nicoledscortes@gmail.com.
 
 Páginas:
-- /: abertura, sobre, projetos e contato.
-- /sobre-em-texto: resumo em texto simples (sobre, projetos, contato).
+- /: abertura, sobre, projetos, serviços e contato.
+- /sobre-em-texto: resumo em texto simples (sobre, projetos, serviços, contato).
 - /projetos/casa-mada, /projetos/capivarinha, /projetos/otherside, /projetos/revista-f-word, /projetos/poster-de-show, /projetos/fotografia: um projeto por página, com tipo, papel e créditos.
 
 Leia nesta ordem (repositório de trabalho):

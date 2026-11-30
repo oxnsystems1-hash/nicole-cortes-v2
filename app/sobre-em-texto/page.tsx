@@ -3,6 +3,8 @@ import Link from "next/link";
 import { cases } from "@/content/cases";
 import { site } from "@/content/site";
 import { sobre } from "@/content/sobre";
+import { servicos } from "@/content/servicos";
+import { mostrarPendentes } from "@/content/site";
 
 export const metadata: Metadata = {
   title: `Resumo em texto | ${site.nome}`,
@@ -23,7 +25,7 @@ export default function SobreEmTexto() {
         </p>
       ))}
 
-      <p className="mt-4 text-sm">{sobre.pendente}</p>
+      {mostrarPendentes && <p className="mt-4 text-sm">{sobre.pendente}</p>}
 
       <h2 className="mt-10 font-titulo text-2xl">Projetos</h2>
       {cases.map((c) => (
@@ -39,6 +41,14 @@ export default function SobreEmTexto() {
           <p>{c.resumo}</p>
         </section>
       ))}
+
+      <h2 className="mt-10 font-titulo text-2xl">{servicos.titulo}</h2>
+      <p className="mt-3">{servicos.paraQuem}</p>
+      <ul className="mt-3 list-disc space-y-1 pl-5">
+        {servicos.itens.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
 
       <h2 className="mt-10 font-titulo text-2xl">Contato</h2>
       <ul className="mt-3 space-y-1">

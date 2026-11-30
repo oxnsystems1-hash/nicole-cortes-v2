@@ -18,6 +18,7 @@ export const site = {
   menu: [
     { rotulo: "Sobre", href: "#sobre" },
     { rotulo: "Projetos", href: "#projetos" },
+    { rotulo: "Serviços", href: "#servicos" },
     { rotulo: "Contato", href: "#contato" },
   ],
   // Foto original, com fundo (pedido da Nicole: a versão recortada não ficou boa).
@@ -28,3 +29,9 @@ export const site = {
     alt: "Retrato de Nicole Côrtes: cabelo cacheado escuro e longo, olhar direto para a câmera e sorriso discreto.",
   },
 } as const;
+
+// Avisos PENDENTE visíveis na página. Preview mostra; produção define NEXT_PUBLIC_MOSTRAR_PENDENTES=0.
+export const mostrarPendentes = process.env.NEXT_PUBLIC_MOSTRAR_PENDENTES !== "0";
+
+// Convite do Contato: rascunho, precisa da aprovação da Nicole.
+export const convite = "Tem uma marca, uma ideia ou um projeto em mente? Vamos conversar.";

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bodoni_Moda, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
+import { servicos } from "@/content/servicos";
 import { LenisProvider } from "@/components/lenis-provider";
 import { WhatsappFixo } from "@/components/whatsapp-fixo";
 
@@ -39,6 +40,7 @@ const jsonLd = {
   email: site.contato.email,
   homeLocation: { "@type": "Place", name: "Brasília, DF" },
   sameAs: [site.contato.instagramLink],
+  knowsAbout: servicos.itens,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -145,8 +145,8 @@ export const cases: Case[] = [
   {
     slug: "otherside",
     titulo: "Otherside",
-    ano: "PENDENTE",
-    rotulo: "Projeto em equipe",
+    ano: "2026",
+    rotulo: "Projeto acadêmico em equipe",
     papel: "Conversas com a marca e análise SWOT.",
     creditos: [
       "João Lucas Peixoto",
