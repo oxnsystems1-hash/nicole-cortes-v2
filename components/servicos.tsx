@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { servicos } from "@/content/servicos";
 import { ensaiosFotografia } from "@/content/fotografia";
-import { Listras } from "./listras";
 import { Revelar } from "./revelar";
 
 // Especialidade (o que posso criar para você): seção bordô com a foto de Brasília, como no Canva.
@@ -13,7 +12,6 @@ export function Servicos() {
       aria-labelledby="servicos-titulo"
       className="secao-escura relative bg-bordo text-off-white"
     >
-      <Listras altura="clamp(1.5rem, 4vh, 3rem)" inv />
       {brasilia && (
         <div className="grid-editorial pt-10">
           <div className="relative col-span-full aspect-[21/8] overflow-hidden rounded-[2rem] border-4 border-off-white">

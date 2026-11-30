@@ -60,7 +60,6 @@ body { font-family: var(--font-texto); font-size: 1rem; line-height: 1.5; letter
   --w: clamp(0.9rem, 2.6vw, 2rem);
   height: var(--h, 4rem);
   background: repeating-linear-gradient(90deg, var(--color-bordo) 0 var(--w), var(--color-off-white) var(--w) calc(var(--w) * 2));
-  filter: url(#carimbo);
 }
 .listras-inv {
   background: repeating-linear-gradient(90deg, var(--color-off-white) 0 var(--w), var(--color-bordo) var(--w) calc(var(--w) * 2));

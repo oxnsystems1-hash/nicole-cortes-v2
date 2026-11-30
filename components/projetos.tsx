@@ -1,5 +1,4 @@
 import { cases, todasAsImagens } from "@/content/cases";
-import { Listras } from "./listras";
 import { Revelar } from "./revelar";
 import { FaixaTrabalho } from "./faixa-trabalho";
 import { CartaoSlides } from "./cartao-slides";
@@ -12,7 +11,6 @@ import { TituloDuplo, partesDoTitulo } from "./titulo-duplo";
 export function Projetos() {
   return (
     <section id="projetos" aria-labelledby="projetos-titulo" className="relative">
-      <Listras altura="clamp(3rem, 9vh, 6rem)" />
       <div className="grid-editorial py-14 text-center md:py-20">
         <div className="col-span-full">
           <h2 id="projetos-titulo" className="titulo-script text-[clamp(4rem,14vw,8.5rem)] leading-none">
@@ -23,7 +21,6 @@ export function Projetos() {
           </p>
         </div>
       </div>
-      <Listras altura="clamp(3rem, 9vh, 6rem)" />
 
       <ol>
         {cases.map((c) => {
@@ -54,7 +51,6 @@ export function Projetos() {
                   <div className="col-span-4 md:col-span-6 md:col-start-7 [&>div]:mt-0">{corpo}</div>
                   <FaixaTrabalho titulo={c.titulo} midia={imagens} />
                 </Revelar>
-                <Listras altura="clamp(1rem, 3vh, 1.75rem)" />
               </li>
             );
           }

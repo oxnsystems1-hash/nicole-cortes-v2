@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cases, pegarCase } from "@/content/cases";
 import { site } from "@/content/site";
-import { Listras } from "@/components/listras";
 import { TituloDuplo, partesDoTitulo } from "@/components/titulo-duplo";
 import { GaleriaEnsaio } from "@/components/galeria-ensaio";
 import { VideosProjeto } from "@/components/videos-projeto";
@@ -62,7 +61,6 @@ export default async function PaginaProjeto({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Listras altura="clamp(2rem, 6vh, 3.5rem)" />
       <div className="grid-editorial">
         <nav
           aria-label="Navegação do projeto"

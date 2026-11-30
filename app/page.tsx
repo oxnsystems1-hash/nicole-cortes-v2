@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Abertura } from "@/components/abertura";
-import { Listras } from "@/components/listras";
 import { Projetos } from "@/components/projetos";
 import { Revelar } from "@/components/revelar";
 import { Servicos } from "@/components/servicos";
@@ -23,7 +22,6 @@ export default function Home() {
         <Abertura />
 
         <section id="sobre" aria-labelledby="sobre-titulo" className="relative">
-          <Listras altura="clamp(3rem, 9vh, 6rem)" />
           <div className="grid-editorial items-center gap-y-10 py-14 md:py-24">
             <Revelar className="col-span-4 md:col-span-7">
               <TituloDuplo
@@ -54,7 +52,6 @@ export default function Home() {
               </div>
             </Revelar>
           </div>
-          <Listras altura="clamp(3rem, 9vh, 6rem)" />
         </section>
 
         <Projetos />
@@ -66,7 +63,6 @@ export default function Home() {
           aria-labelledby="contato-titulo"
           className="secao-escura relative bg-bordo text-off-white"
         >
-          <Listras altura="clamp(3rem, 9vh, 6rem)" inv />
           <div className="grid-editorial py-16 text-center md:py-28">
             <Revelar className="col-span-full">
               <h2 id="contato-titulo" className="leading-none">
@@ -91,7 +87,6 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <Listras altura="clamp(3rem, 9vh, 6rem)" inv />
         </section>
       </main>
 
