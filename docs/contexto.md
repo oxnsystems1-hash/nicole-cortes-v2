@@ -131,6 +131,8 @@ Pontos a conferir com ela, para o texto ficar preciso:
 
 ## 7. Direção de arte
 
+> **Substituída na Fase 0 (2026-11-30).** A direção vigente está em `docs/direcao-de-arte.md` (paleta off-white, carvão, cinza areia e vinho; Bodoni Moda e Manrope). Paleta bordô, dourado e tipografia desta seção são do v1 e não valem mais.
+
 A fonte da verdade visual é o `referencias-portfolio-nicole.pdf`. Resumo:
 
 **Essência:** um palco íntimo em tons de vinho. Objetos de outra época (vinil, telefone, TV, microfone), tecidos pesados (veludo, chiffon), papel (cartas, selos, etiquetas) e luz dramática. Tema recorrente: **convite e revelação** (cortinas, envelopes, papel rasgado, cartões em branco, luvas).
@@ -157,6 +159,8 @@ A fonte da verdade visual é o `referencias-portfolio-nicole.pdf`. Resumo:
 ---
 
 ## 8. Experiência e motion
+
+> **Substituída na Fase 0 (2026-11-30).** O motion vigente está em `docs/motion.md` (discreto, sem cenas de espetáculo). O mapa abaixo é do v1. Continuam valendo: celular primeiro, WhatsApp sempre à mão e `prefers-reduced-motion`.
 
 O movimento **acompanha o scroll**. A pessoa desce a página e a história acontece. Mapa de partida (detalhes no PDF, última página):
 

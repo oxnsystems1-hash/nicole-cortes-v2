@@ -1,7 +1,11 @@
 # Decisões do Brenno (v2)
 
-Direção de arte e layout ainda NÃO definidos: aguardando as referências da Nicole. Não herdar decisões do portfólio de teste (v1) sem ele pedir.
+Direção de arte definida na Fase 0 (ver `docs/direcao-de-arte.md` e `docs/motion.md`). Não herdar decisões do portfólio de teste (v1) sem o Brenno pedir.
 
 - 2026-11-30: projeto recomeçado em repositório novo. Mesmo conteúdo e regras de honestidade (`docs/contexto.md`); direção de arte e motion mais fortes.
-- Ainda abertas: referências da Nicole, modelos de estrutura web, domínio, conceito de motion.
+- Ainda abertas: modelos de estrutura web, domínio, material da Nicole (fotos, PDFs dos cases, vídeos).
 - 2026-11-30: o site também precisa ser lido por IAs (empresas usam IA para filtrar candidatos). Regras em CLAUDE.md: HTML com texto real, JSON-LD honesto, sitemap, robots, llms.txt público e página de texto simples.
+- 2026-11-30 (Fase 0): paleta do PDF de direção de arte da Nicole: off-white #F2F0EA, preto carvão #242321, cinza areia #D8D3C9 e vinho #722F3D só como acento. Substitui o bordô, o creme e o dourado do v1.
+- 2026-11-30 (Fase 0): motion discreto (títulos que aparecem ao rolar, trocas suaves de imagem, escala sutil no hover, galerias horizontais). Substitui o "espetáculo" do v1 (cortina, papel rasgado, telefone).
+- 2026-11-30 (Fase 0): tipografia Bodoni Moda (títulos) e Manrope (texto), via `next/font`.
+- 2026-11-30 (Fase 0): onde o PDF de arte conflita com `CLAUDE.md` (cargo, barras de habilidade, LinkedIn), valem as regras do `CLAUDE.md`: sem cargo, sem barras de nível, LinkedIn só se a Nicole informar.
